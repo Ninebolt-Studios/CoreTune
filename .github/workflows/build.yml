@@ -3,7 +3,9 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths-ignore: ["site/**"]
   pull_request:
+    paths-ignore: ["site/**"]
 jobs:
   build:
     runs-on: windows-latest

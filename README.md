@@ -31,6 +31,19 @@ dotnet publish src/CoreTune -c Release -o dist
 
 To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.3.0` builds a release on GitHub.
 
+## Website
+
+The site is in `site/` and runs on Cloudflare Workers. It reads the tweak list from `Catalog.cs` when it builds.
+
+```
+cd site
+npm install
+npm run dev
+npm run deploy
+```
+
+## Undo data
+
 Undo data is stored in `%LocalAppData%\CoreTune\undo.json`.
 
 ## License
