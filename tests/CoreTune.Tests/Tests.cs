@@ -1,0 +1,234 @@
+using Xunit;
+using Microsoft.Win32;
+using CoreTune.Core;
+
+namespace CoreTune.Tests;
+
+public sealed class EngineTests : IDisposable
+{
+    readonly FakeHost _host = new();
+    readonly string _dir = Directory.CreateTempSubdirectory("coretune").FullName;
+    string UndoFile => Path.Combine(_dir, "undo.json");
+    Engine NewEngine() => new(_host, new UndoStore(UndoFile));
+    static Tweak T(string id) => Catalog.All.Single(t => t.Id == id);
+    public void Dispose() { _host.Dispose(); Directory.Delete(_dir, true); }
+
+    public static TheoryData<string> Ids => [.. Catalog.All.Select(t => t.Id)];
+
+    [Theory, MemberData(nameof(Ids))]
+    public void Every_tweak_applies_and_undoes_exactly(string id)
+    {
+        var t = T(id);
+        var before = t.Ops.Select(o => o.Capture(_host)).ToList();
+        Assert.Equal(Status.Off, NewEngine().GetStatus(t));
+        NewEngine().Apply(t);
+        Assert.Equal(Status.On, NewEngine().GetStatus(t));
+        NewEngine().Revert(t); // A new engine each time, so this also covers saving to disk.
+        Assert.Equal(before, t.Ops.Select(o => o.Capture(_host)));
+        Assert.False(NewEngine().HasUndo(t));
+    }
+
+    [Theory, MemberData(nameof(Ids))]
+    public void Every_tweak_can_be_turned_off_without_a_record(string id)
+    {
+        foreach (var op in T(id).Ops) op.Apply(_host);
+        NewEngine().Revert(T(id));
+        Assert.Equal(Status.Off, NewEngine().GetStatus(T(id)));
+    }
+
+    [Fact]
+    public void Undo_restores_custom_values_with_their_type()
+    {
+        const string mouse = @"HKCU\Control Panel\Mouse";
+        _host.Registry.Set(mouse, "MouseSpeed", new(RegistryValueKind.ExpandString, "2"));
+        _host.Registry.Set(FakeHost.ServiceKey("DiagTrack"), "Start", RegValue.Dword(3));
+        var e = NewEngine();
+        foreach (var id in new[] { "mouse-accel", "telemetry" }) { e.Apply(T(id)); e.Revert(T(id)); }
+        Assert.Equal(new(RegistryValueKind.ExpandString, "2"), _host.Registry.Get(mouse, "MouseSpeed"));
+        Assert.Equal("3", _host.Registry.Get(FakeHost.ServiceKey("DiagTrack"), "Start")!.Data);
+    }
+
+    [Fact]
+    public void Reapplying_after_an_outside_change_keeps_the_first_record()
+    {
+        const string key = @"HKCU\Control Panel\Mouse";
+        _host.Registry.Set(key, "MouseSpeed", RegValue.Text("2"));
+        var e = NewEngine();
+        e.Apply(T("mouse-accel"));
+        _host.Registry.Set(key, "MouseSpeed", RegValue.Text("1"));
+        e.Apply(T("mouse-accel"));
+        e.Revert(T("mouse-accel"));
+        Assert.Equal("2", _host.Registry.Get(key, "MouseSpeed")!.Data);
+    }
+
+    [Fact]
+    public void A_failed_step_rolls_back_the_ones_before_it()
+    {
+        var t = new Tweak("x", Category.Gaming, "", "", [new RegistryOp(@"HKCU\A\B", "v", RegValue.Dword(1)), new FailingOp()]);
+        Assert.Throws<InvalidOperationException>(() => NewEngine().Apply(t));
+        Assert.Null(_host.Registry.Get(@"HKCU\A\B", "v"));
+        Assert.False(NewEngine().HasUndo(t));
+    }
+
+    sealed class FailingOp : Op
+    {
+        public override string Target => "fail";
+        public override bool IsApplied(IHost h) => false;
+        public override string Capture(IHost h) => "";
+        public override void Apply(IHost h) => throw new InvalidOperationException("no");
+        public override void Restore(IHost h, string? c) { }
+    }
+
+    [Fact]
+    public void A_failed_undo_keeps_the_record()
+    {
+        var e = NewEngine();
+        e.Apply(T("telemetry"));
+        _host.FailTools.Add("sc");
+        Assert.Throws<InvalidOperationException>(() => e.Revert(T("telemetry")));
+        Assert.True(NewEngine().HasUndo(T("telemetry")));
+        _host.FailTools.Clear();
+        NewEngine().Revert(T("telemetry"));
+        Assert.Equal("2", _host.Registry.Get(FakeHost.ServiceKey("DiagTrack"), "Start")!.Data);
+    }
+
+    [Fact]
+    public void List_values_keep_their_other_entries()
+    {
+        const string key = @"HKCU\Software\Microsoft\DirectX\UserGpuPreferences", name = "DirectXUserGlobalSettings";
+        _host.Registry.Set(key, name, RegValue.Text("VRROptimizeEnable=0;SwapEffectUpgradeEnable=0;"));
+        var e = NewEngine();
+        e.Apply(T("windowed-opt"));
+        Assert.Equal("VRROptimizeEnable=0;SwapEffectUpgradeEnable=1;", _host.Registry.Get(key, name)!.Data);
+        e.Revert(T("windowed-opt"));
+        Assert.Equal("VRROptimizeEnable=0;SwapEffectUpgradeEnable=0;", _host.Registry.Get(key, name)!.Data);
+    }
+
+    [Fact]
+    public void Tweaks_that_share_a_list_value_undo_separately()
+    {
+        const string key = @"HKCU\Software\Microsoft\DirectX\UserGpuPreferences", name = "DirectXUserGlobalSettings";
+        var e = NewEngine();
+        e.Apply(T("windowed-opt"));
+        e.Apply(T("vrr-windowed"));
+        e.Revert(T("windowed-opt"));
+        Assert.Equal("VRROptimizeEnable=1;", _host.Registry.Get(key, name)!.Data);
+        e.Revert(T("vrr-windowed"));
+        Assert.Null(_host.Registry.Get(key, name));
+    }
+
+    [Fact]
+    public void Old_builds_and_missing_services_are_unavailable()
+    {
+        _host.Build = 19045;
+        Assert.Equal(Status.Unavailable, NewEngine().GetStatus(T("classic-menu")));
+        _host.Registry.Delete(FakeHost.ServiceKey("Spooler"), "Start");
+        Assert.Equal(Status.Unavailable, NewEngine().GetStatus(T("print-spooler")));
+    }
+
+    [Fact]
+    public void Unreadable_tasks_are_unavailable()
+    {
+        _host.BlankTaskOutput = true;
+        Assert.Equal(Status.Unavailable, NewEngine().GetStatus(T("telemetry-tasks")));
+    }
+
+    [Fact]
+    public void Undoing_the_classic_menu_removes_its_key()
+    {
+        var op = (RegistryOp)T("classic-menu").Ops[0];
+        NewEngine().Apply(T("classic-menu"));
+        NewEngine().Revert(T("classic-menu"));
+        Assert.False(_host.Registry.KeyExists(op.Path));
+    }
+
+    [Fact]
+    public void Deleting_never_removes_a_key_directly_under_the_hive()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Needs the Windows registry.");
+        var top = $"CoreTuneTest_{Guid.NewGuid():N}";
+        try
+        {
+            var registry = new WindowsRegistry();
+            registry.Set($@"HKCU\{top}\Child", "v", RegValue.Dword(1));
+            registry.Delete($@"HKCU\{top}\Child", "v");
+            Assert.False(registry.KeyExists($@"HKCU\{top}\Child"));
+            Assert.True(registry.KeyExists($@"HKCU\{top}"));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(top, throwOnMissingSubKey: false); }
+    }
+
+    [Fact]
+    public void Undo_history_from_Redline_is_taken_over_once()
+    {
+        void Write(string app, string id)
+        {
+            Directory.CreateDirectory(Path.Combine(_dir, app));
+            File.WriteAllText(Path.Combine(_dir, app, "undo.json"), $"{{\"{id}\":{{}}}}");
+        }
+        Write("Redline", "old");
+        Assert.Equal(["old"], UndoStore.Open(_dir).TweakIds);
+        Write("CoreTune", "new");
+        Write("Redline", "old");
+        Assert.Equal(["new"], UndoStore.Open(_dir).TweakIds);
+    }
+
+    [Fact]
+    public void A_damaged_undo_file_is_set_aside()
+    {
+        File.WriteAllText(UndoFile, "{oops");
+        Assert.Empty(new UndoStore(UndoFile).TweakIds);
+        Assert.True(File.Exists(UndoFile + ".damaged"));
+    }
+
+    [Fact]
+    public void Catalog_is_consistent()
+    {
+        Assert.Equal(Catalog.All.Count, Catalog.All.DistinctBy(t => t.Id).Count());
+        var targets = Catalog.All.SelectMany(t => t.Ops).Select(o => o.Target).ToList();
+        Assert.Equal(targets.Count, targets.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public void Startup_apps_can_be_switched()
+    {
+        _host.Registry.Set(@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "Demo", RegValue.Text("demo.exe"));
+        var s = new StartupApps(_host);
+        StartupApp Demo() => s.List().Single(a => a.Name == "Demo");
+        Assert.True(Demo().Enabled);
+        s.SetEnabled(Demo(), false);
+        Assert.False(Demo().Enabled);
+        s.SetEnabled(Demo(), true);
+        Assert.True(Demo().Enabled);
+    }
+
+    [Fact]
+    public void Cleaner_deletes_old_files_but_not_new_ones_or_through_links()
+    {
+        var old = DateTime.UtcNow.AddDays(-3);
+        string Make(string folder, bool aged)
+        {
+            Directory.CreateDirectory(folder);
+            var f = Path.Combine(folder, "f.bin");
+            File.WriteAllBytes(f, new byte[100]);
+            if (aged) { File.SetCreationTimeUtc(f, old); File.SetLastWriteTimeUtc(f, old); }
+            return f;
+        }
+        var temp = Path.Combine(_dir, "temp");
+        var aged = Make(Path.Combine(temp, "a"), true);
+        var fresh = Make(Path.Combine(temp, "b"), false);
+        var outside = Make(Path.Combine(_dir, "outside"), true);
+        
+        try { Directory.CreateSymbolicLink(Path.Combine(temp, "link"), Path.Combine(_dir, "outside")); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // Needs a privilege on Windows.
+
+        var target = new CleanTarget("t", "", [temp]);
+        // Linux derives creation time from the write time, but not on every file system.
+        Assert.SkipUnless(File.GetCreationTimeUtc(aged) < DateTime.UtcNow.AddDays(-1), "Cannot set the creation time here.");
+        Assert.Equal(100, Cleaner.Measure(target));
+        Assert.Equal(new CleanResult(100, 0), Cleaner.Clean(target));
+        Assert.False(File.Exists(aged));
+        Assert.True(File.Exists(fresh));
+        Assert.True(File.Exists(outside));
+    }
+}

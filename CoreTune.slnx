@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CoreTune.Core/CoreTune.Core.csproj" />
+    <Project Path="src/CoreTune/CoreTune.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CoreTune.Tests/CoreTune.Tests.csproj" />
+  </Folder>
+</Solution>
