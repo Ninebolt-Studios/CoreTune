@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.CompilerServices;
 using CoreTune.Core;
 
@@ -50,6 +51,11 @@ public sealed class Page(string title, string intro) : Observable
     public required Func<Page, Task> Load { get; init; }
     public Func<Page, Task>? Action { get; init; }
     public bool HasAction => Action is not null;
+    /// <summary>For actions that don't depend on which rows are ticked.</summary>
+    public bool AlwaysReady { get; init; }
+    public string? SecondText { get; init; }
+    public bool HasSecond => SecondText is not null;
+    public Func<Page, Task>? Second { get; init; }
     public string? ActionText { get => _actionText; set => Set(ref _actionText, value); }
     /// <summary>What the action button works on. Normally the rows that are ticked.</summary>
     public Func<Row, bool> Picks { get; init; } = r => r.IsOn;
@@ -65,14 +71,21 @@ public sealed class MainViewModel : Observable
     readonly Engine _engine;
     readonly StartupApps _startup;
     readonly StoreApps _store;
+    readonly Measurements _measurements;
     readonly HashSet<Needs> _pending = [];
-    Page _page;
+    readonly Page _results;
+    IReadOnlyList<Tweak>? _setup;
+    string _search = "";
+    int _searchTurn;
+    Page _page, _beforeSearch;
     bool _idle = true;
     string _message = "";
 
     public MainViewModel()
     {
-        _engine = new(_host, UndoStore.Open(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)));
+        var appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        _engine = new(_host, UndoStore.Open(appData));
+        _measurements = new(Path.Combine(appData, "CoreTune", "measurements.json"));
         _startup = new(_host);
         _store = new(_host);
         Pages =
@@ -95,16 +108,41 @@ public sealed class MainViewModel : Observable
             new("Remove apps", "Uninstalls preinstalled apps for your account. Get them back from the Microsoft Store.")
                 { Load = LoadApps, Action = RemoveApps, ActionLabel = (_, n) => n == 1 ? "Remove 1 app" : $"Remove {n} apps" },
             new("Clean up", "Files from the last 24 hours and files in use are kept.") { Load = LoadCleanup, Action = Clean, ActionLabel = (_, _) => "Clean selected" },
+            new("Before and after", "See what your tweaks changed. Measure once before you start, then again after a restart.")
+            {
+                Load = LoadMeasurements, Action = Measure, AlwaysReady = true, Second = StartOver, SecondText = "Start over",
+                ActionLabel = (_, _) => _measurements.Before is null ? "Measure now" : "Measure again"
+            },
         ];
-        _page = Pages[0];
+        _results = new("Search results", "Tweaks from every page that match what you typed.") { Load = LoadResults };
+        _page = _beforeSearch = Pages[0];
     }
 
     public IReadOnlyList<Page> Pages { get; }
-    public Page Page { get => _page; set { if (value is not null && Set(ref _page, value)) { UpdateAction(); _ = Open(); } } }
-    public bool Idle { get => _idle; private set { Set(ref _idle, value); Raise(nameof(CanAct)); } }
+    public Page Page
+    {
+        get => _page;
+        set
+        {
+            if (value is null || !Set(ref _page, value)) return;
+            Raise(nameof(MenuPage));
+            if (value != _results)
+            {
+                _beforeSearch = value;
+                Set(ref _search, "", nameof(Search)); // Leaving the results ends the search.
+            }
+            UpdateAction();
+            _ = Open();
+        }
+    }
+    /// <summary>The page to mark in the menu. None while searching, so that every page can be clicked.</summary>
+    public Page? MenuPage { get => _page == _results ? null : _page; set { if (value is not null) Page = value; } }
+    public string Search { get => _search; set { if (Set(ref _search, value)) _ = ShowResults(); } }
+    public bool Idle { get => _idle; private set { Set(ref _idle, value); Raise(nameof(CanAct)); Raise(nameof(CanStartOver)); } }
     public string Message { get => _message; private set => Set(ref _message, value); }
     public bool ExplorerPending => _pending.Contains(Needs.Explorer);
-    public bool CanAct => Idle && Page.Selected.Any();
+    public bool CanAct => Idle && (Page.AlwaysReady || Page.Selected.Any());
+    public bool CanStartOver => Idle && _measurements.Before is not null;
 
     /// <summary>Runs one job at a time. Shows its result, or the error if it fails.</summary>
     async Task Busy(string doing, Func<Task<string?>> work)
@@ -119,6 +157,83 @@ public sealed class MainViewModel : Observable
 
     public Task Open() => Busy("Loading...", async () => { await Page.Load(Page); return Page.Status; });
     public Task Act() => Page.Action?.Invoke(Page) ?? Task.CompletedTask;
+
+    public Task ActSecond() => Page.Second?.Invoke(Page) ?? Task.CompletedTask;
+
+    // Search
+
+    async Task ShowResults()
+    {
+        // Wait for a pause in typing, and for the previous search, because reading the settings takes a moment.
+        var turn = ++_searchTurn;
+        do await Task.Delay(250); while (!Idle && turn == _searchTurn);
+        if (turn != _searchTurn) return;
+        if (Search.Trim().Length == 0) { if (Page == _results) Page = _beforeSearch; }
+        else if (Page == _results) await Open();
+        else Page = _results;
+    }
+
+    async Task LoadResults(Page page)
+    {
+        var words = Search.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        await LoadTweaks(page, Catalog.All.Where(t => words.All(w => Matches(t, w))));
+        page.Status = page.Rows.Count == 1 ? "1 tweak found." : $"{page.Rows.Count} tweaks found.";
+        if (page.Rows.Count == 0) page.Rows.Add(new("Nothing found", "Try another word, such as mouse, Wi-Fi or Edge.") { CanChange = false });
+    }
+
+    static bool Matches(Tweak t, string word) =>
+        new[] { t.Name, t.Description, t.Tradeoff, t.Gpu?.ToString() }.Concat(t.Ops.Select(o => o.Change))
+            .Any(text => text?.Contains(word, StringComparison.OrdinalIgnoreCase) == true);
+
+    // Before and after
+
+    static readonly TimeSpan MeasureTime = TimeSpan.FromSeconds(8);
+
+    Task LoadMeasurements(Page page)
+    {
+        page.Rows.Clear();
+        foreach (var line in _measurements.Compare())
+        {
+            var row = new Row(line.Name, line.Description) { CanChange = false };
+            row.Note = line.Change;
+            page.Rows.Add(row);
+        }
+        if (page.Rows.Count == 0) page.Rows.Add(new("No measurement yet", "It counts processes, memory and background CPU use for a few seconds. Nothing is sent anywhere.") { CanChange = false });
+        page.Status = _measurements.Before is null ? null : _measurements.Caution;
+        return Task.CompletedTask;
+    }
+
+    Task Measure(Page page) => Busy("Measuring. Leave the PC alone for a few seconds...", async () =>
+    {
+        _measurements.Add(await Task.Run(() => Measurement.Take(MeasureTime)));
+        await LoadMeasurements(page);
+        return page.Status ?? "Done.";
+    });
+
+    Task StartOver(Page page) => Busy("", async () =>
+    {
+        _measurements.Clear();
+        await LoadMeasurements(page);
+        return "Cleared. The next measurement counts as the one before your tweaks.";
+    });
+
+    // Setups
+
+    public Task SaveSetup(string file) => Busy("Saving your setup...", async () =>
+    {
+        var on = await Task.Run(() => Catalog.All.Where(t => _engine.TryGetStatus(t) == Status.On).ToList());
+        await File.WriteAllTextAsync(file, Setup.Write(on));
+        return $"Saved {on.Count} tweaks to {Path.GetFileName(file)}. Open it with \"Load a setup\" on your other PC.";
+    });
+
+    public Task LoadSetup(string file) => Busy("Reading the setup...", async () =>
+    {
+        var (tweaks, unknown) = Setup.Read(await File.ReadAllTextAsync(file));
+        _setup = tweaks;
+        await LoadQuick(Page);
+        return $"{tweaks.Count} tweaks in this setup. Listed here: the ones that are still off on this PC. Check them, then apply." +
+            (unknown > 0 ? $" {unknown} are unknown to this version of CoreTune." : "");
+    });
 
     string PendingText() =>
         _pending.Contains(Needs.Reboot) ? "Restart your PC to finish applying your changes." :
@@ -206,19 +321,25 @@ public sealed class MainViewModel : Observable
 
     async Task LoadQuick(Page page)
     {
-        var off = await Task.Run(() => Catalog.All.Where(t => t.Preset != Preset.Optional && _engine.TryGetStatus(t) == Status.Off).ToList());
+        var wanted = _setup ?? Catalog.All.Where(t => t.Preset != Preset.Optional).ToList();
+        var off = await Task.Run(() => wanted.Where(t => _engine.TryGetStatus(t) == Status.Off).ToList());
         page.Rows.Clear();
         foreach (var t in off)
         {
             var row = new Row(t.Name, t.Description) { Tradeoff = t.Tradeoff, Item = t, Changed = _ => UpdateAction() };
-            row.Show(t.Preset == Preset.Recommended);
+            row.Show(_setup is not null || t.Preset == Preset.Recommended);
             page.Rows.Add(row);
         }
-        if (off.Count == 0) page.Rows.Add(new("All tuned", "Every preset tweak that works on this PC is on.") { CanChange = false });
+        if (off.Count == 0) page.Rows.Add(new("All tuned", _setup is null ? "Every preset tweak that works on this PC is on." : "Every tweak in this setup that works on this PC is on.") { CanChange = false });
     }
 
-    public void Select(Preset preset)
+    public async Task Select(Preset preset)
     {
+        if (_setup is not null)
+        {
+            _setup = null;
+            await Open();
+        }
         foreach (var r in Page.Rows) if (r.Item is Tweak t) r.Show(t.Preset >= preset);
         UpdateAction();
     }
@@ -226,7 +347,13 @@ public sealed class MainViewModel : Observable
     Task ApplySelected(Page page) => Busy("Applying...", async () =>
     {
         var chosen = page.Selected.Select(r => (Tweak)r.Item!).ToList();
+        if (page == Pages[0] && _measurements.Before is null)
+        {
+            Message = "Measuring your PC first, so you can compare later...";
+            _measurements.Add(await Task.Run(() => Measurement.Take(MeasureTime)));
+        }
         var failed = await ForEach(chosen, t => t.Name, t => _engine.Apply(t), t => AddPending(t.Needs));
+        _setup = null;
         await page.Load(page);
         return Summary("Applied", chosen.Count - failed.Count, failed) + " " + PendingText();
     });

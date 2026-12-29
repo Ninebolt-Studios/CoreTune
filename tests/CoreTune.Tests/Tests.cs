@@ -263,6 +263,61 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void Setups_round_trip_and_ignore_unknown_names()
+    {
+        var text = Setup.Write([T("game-mode"), T("nv-power")]);
+        Assert.Equal(["game-mode", "nv-power"], Setup.Read(text).Tweaks.Select(t => t.Id));
+        var (tweaks, unknown) = Setup.Read(text.Replace("nv-power", "from-the-future"));
+        Assert.Equal(["game-mode"], tweaks.Select(t => t.Id));
+        Assert.Equal(1, unknown);
+    }
+
+    [Theory, InlineData(""), InlineData("{}"), InlineData("[1]"), InlineData("null"), InlineData("""{"App":"Other","Format":1,"Tweaks":[]}"""),
+     InlineData("""{"App":"CoreTune","Format":2,"Tweaks":[]}""")]
+    public void Other_files_are_not_setups(string text) => Assert.Throws<InvalidDataException>(() => Setup.Read(text));
+
+    static Measurement M(int processes, long memory, double cpu, int minutes = 5) => new(DateTime.UtcNow, processes, processes / 2, memory, cpu, minutes);
+
+    [Fact]
+    public void Measurements_keep_the_first_and_the_latest()
+    {
+        var file = Path.Combine(_dir, "m.json");
+        var m = new Measurements(file);
+        Assert.Empty(m.Compare());
+        m.Add(M(180, 6144, 4.2));
+        m.Add(M(150, 6000, 4.2));
+        m.Add(M(120, 5120, 1.1));
+        m = new(file);
+        Assert.Equal((180, 120), (m.Before!.Processes, m.After!.Processes));
+        Assert.Equal(["60 fewer", "30 fewer", "1.0 GB less", "3.1% less"], m.Compare().Select(l => l.Change));
+        Assert.Equal("Before: 180. Now: 120", m.Compare()[0].Description);
+        m.Clear();
+        Assert.Null(new Measurements(file).Before);
+    }
+
+    [Fact]
+    public void Measurements_say_same_and_warn_when_unfair()
+    {
+        var m = new Measurements(Path.Combine(_dir, "m.json"));
+        m.Add(M(100, 5000, 2));
+        m.Add(M(110, 5001, 2));
+        Assert.Equal(["10 more", "5 more", "Same", "Same"], m.Compare().Select(l => l.Change));
+        Assert.Null(m.Caution);
+        m.Add(M(110, 5001, 2, minutes: 0));
+        Assert.NotNull(m.Caution);
+    }
+
+    [Fact]
+    public void Measuring_gives_believable_numbers()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Needs Windows.");
+        var m = Measurement.Take(TimeSpan.FromMilliseconds(300));
+        Assert.InRange(m.Processes, 1, 5000);
+        Assert.InRange(m.MemoryMb, 1, 1 << 24);
+        Assert.InRange(m.CpuPercent, 0, 100);
+    }
+
+    [Fact]
     public void Startup_apps_can_be_switched()
     {
         _host.Registry.Set(@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "Demo", RegValue.Text("demo.exe"));

@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace CoreTune.Core;
 
 public enum Category { Gaming, Graphics, Network, Processes, Privacy, Background, Look }
@@ -25,14 +23,12 @@ public sealed record Tweak(string Id, Category Category, string Name, string Des
 public sealed class UndoStore
 {
     readonly string _file;
-    readonly Dictionary<string, Dictionary<string, string>> _data = [];
+    readonly Dictionary<string, Dictionary<string, string>> _data;
 
     public UndoStore(string file)
     {
         _file = file;
-        if (!File.Exists(file)) return;
-        try { _data = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(file)) ?? []; }
-        catch (JsonException) { File.Move(file, file + ".damaged", overwrite: true); }
+        _data = JsonFile.Load<Dictionary<string, Dictionary<string, string>>>(file) ?? [];
     }
 
     /// <summary>Opens the undo file in the app's folder. Takes over the one from Redline, the app's name up to 0.2.</summary>
@@ -53,13 +49,7 @@ public sealed class UndoStore
     public void Put(string id, Dictionary<string, string> state) { _data[id] = state; Save(); }
     public void Remove(string id) { if (_data.Remove(id)) Save(); }
 
-    void Save()
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(_file)!);
-        var temp = _file + ".tmp";
-        File.WriteAllText(temp, JsonSerializer.Serialize(_data, new JsonSerializerOptions { WriteIndented = true }));
-        File.Move(temp, _file, overwrite: true);
-    }
+    void Save() => JsonFile.Save(_file, _data);
 }
 
 public sealed class Engine(IHost host, UndoStore undo)

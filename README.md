@@ -9,6 +9,8 @@ A free, open source tweaker for Windows 10 and 11. Faster games, less bloat, and
 - **Network:** fewer lag spikes and drops on Wi-Fi and Ethernet. Drivers only get values they say they support.
 - **Processes:** fewer background processes and services, with a live count.
 - **Gaming, Privacy, Background, Look and feel:** switches for single tweaks. Each one says what you give up, if anything.
+- **Before and after:** measures processes, memory and background CPU use, so you can see what changed on your PC.
+- **Setups:** save your tweaks to a file and load them on another PC. A setup only ticks tweaks, and you still check and apply them yourself.
 - **Startup apps:** turn off programs that open at sign-in, the same way Task Manager does.
 - **Remove apps:** uninstall preinstalled Store apps for your account.
 - **Clean up:** delete temporary files, update downloads, crash dumps and the thumbnail cache.
@@ -32,7 +34,7 @@ dotnet test
 dotnet publish src/CoreTune -c Release -o dist
 ```
 
-To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.4.0` builds a release on GitHub.
+To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.5.0` builds a release on GitHub.
 
 ## Website
 
