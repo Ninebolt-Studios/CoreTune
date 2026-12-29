@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
+using Microsoft.Win32;
 
 namespace CoreTune.Core;
 
@@ -9,6 +10,8 @@ public abstract class Op
 {
     /// <summary>Names what is changed. Used as the key in the undo file, so keep it stable.</summary>
     public abstract string Target { get; }
+    /// <summary>What turning it on does, in one line. Shown on the website.</summary>
+    public abstract string Change { get; }
     public virtual bool Applicable(IHost host) => true;
     public abstract bool IsApplied(IHost host);
     /// <summary>The current state, in a form that <see cref="Restore"/> understands.</summary>
@@ -22,6 +25,8 @@ public sealed class RegistryOp(string path, string name, RegValue value, RegValu
 {
     public string Path => path;
     public override string Target => $@"{path}\{name}";
+    public override string Change =>
+        $@"{path}\{(name.Length == 0 ? "(Default)" : name)} = {(value.Kind == RegistryValueKind.String ? $"\"{value.Data}\"" : value.Data)}";
     public override bool IsApplied(IHost host) => host.Registry.Get(path, name) == value;
     public override string Capture(IHost host) => JsonSerializer.Serialize(host.Registry.Get(path, name));
     public override void Apply(IHost host) => host.Registry.Set(path, name, value);
@@ -38,6 +43,7 @@ public sealed class RegistryOp(string path, string name, RegValue value, RegValu
 public sealed class RegistryListOp(string path, string name, string entry, string value) : Op
 {
     public override string Target => $@"{path}\{name}#{entry}";
+    public override string Change => $@"{path}\{name}: {entry}={value}";
 
     List<KeyValuePair<string, string>> Read(IHost host) =>
         (host.Registry.Get(path, name)?.Data ?? "")
@@ -69,6 +75,7 @@ public sealed class ServiceOp(string service, string windowsDefault) : Op
 {
     string Key => $@"HKLM\SYSTEM\CurrentControlSet\Services\{service}";
     public override string Target => $"service:{service}";
+    public override string Change => $"Service {service}: disabled";
     public override bool Applicable(IHost host) => host.Registry.Get(Key, "Start") is not null;
     public override bool IsApplied(IHost host) => Capture(host) == "disabled";
 
@@ -96,6 +103,7 @@ public sealed class ServiceOp(string service, string windowsDefault) : Op
 public sealed class ScheduledTaskOp(string task) : Op
 {
     public override string Target => $"task:{task}";
+    public override string Change => $"Scheduled task {task}: disabled";
 
     bool? Enabled(IHost host)
     {
@@ -125,6 +133,7 @@ public sealed class PowerPlanOp : Op
     const string Schemes = @"HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes";
 
     public override string Target => "powerplan";
+    public override string Change => "Power plan: a copy of Ultimate Performance";
     public override string Capture(IHost host) => host.Registry.Get(Schemes, "ActivePowerScheme")?.Data ?? Balanced;
 
     public override bool IsApplied(IHost host) =>
@@ -159,6 +168,7 @@ public sealed class HibernationOp : Op
         (host.Registry.Get(Power, "HibernateEnabled") ?? host.Registry.Get(Power, "HibernateEnabledDefault"))?.Data;
 
     public override string Target => "hibernation";
+    public override string Change => "powercfg /hibernate off";
     public override bool Applicable(IHost host) => State(host) is not null;
     public override bool IsApplied(IHost host) => State(host) == "0";
     public override string Capture(IHost host) => IsApplied(host) ? "off" : "on";

@@ -33,14 +33,16 @@ To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover
 
 ## Website
 
-[coretune.cookielauncher.org](https://coretune.cookielauncher.org) is built from `site/`. It reads the tweak list from `Catalog.cs` when it builds. A Cloudflare Worker (`site/worker.js`) serves the built copy in `site/live`; see the README there for how to update it.
+[coretune.cookielauncher.org](https://coretune.cookielauncher.org) is built from `site/`. A Cloudflare Worker (`site/worker.js`) serves the built copy in `site/live` from the main branch, so pushing it updates the site within about five minutes.
 
 ```
 cd site
 npm install
 npm run dev
-npm run build
+npm run publish-site
 ```
+
+After changing a tweak, run `dotnet run --project tools/ExportCatalog` in the root folder first. It updates the list the site uses, and a test fails if you forget.
 
 ## Undo data
 

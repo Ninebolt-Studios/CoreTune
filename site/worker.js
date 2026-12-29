@@ -1,10 +1,8 @@
-// Serves the built site in site/live from one fixed commit of the public repository.
-// A fixed commit never changes, so Cloudflare can keep the files for as long as it likes.
-const COMMIT = "5f27c6c39207af8a659ef6c2631754d90e8085ba";
-// The second one is used when the first one fails.
+// Serves the built site in site/live from the main branch of the public repository, so a push updates the site.
+// The second source is used when the first one fails.
 const SOURCES = [
-  `https://cdn.jsdelivr.net/gh/Ninebolt-Studios/CoreTune@${COMMIT}/site/live`,
-  `https://raw.githubusercontent.com/Ninebolt-Studios/CoreTune/${COMMIT}/site/live`,
+  "https://raw.githubusercontent.com/Ninebolt-Studios/CoreTune/main/site/live",
+  "https://cdn.jsdelivr.net/gh/Ninebolt-Studios/CoreTune@main/site/live",
 ];
 
 const TYPES = {
@@ -20,9 +18,11 @@ const HEADERS = {
 const FILE = /^\/(favicon\.svg|og\.png|assets\/[\w-]+\.(?:css|js|woff2))$/;
 
 async function load(path) {
+  // The names of files in assets change with their content, so those can be kept for a year.
+  const keep = path.startsWith("/assets/") ? 31536000 : 60;
   for (const source of SOURCES) {
     try {
-      const file = await fetch(source + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 31536000, "300-599": 0 } } });
+      const file = await fetch(source + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": keep, "300-599": 0 } } });
       if (file.ok) return file;
       await file.body?.cancel();
     } catch {} // Try the next source.
@@ -44,8 +44,8 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     const { hostname, pathname } = new URL(request.url);
     if (hostname.endsWith(".workers.dev")) return Response.redirect(`https://coretune.cookielauncher.org${pathname}`, 301);
-    if (pathname === "/" || pathname === "/index.html") return serve("/index.html", 200, "public, max-age=300");
+    if (pathname === "/" || pathname === "/index.html") return serve("/index.html", 200, "public, max-age=60");
     if (!FILE.test(pathname)) return serve("/404.html", 404, "no-store");
-    return serve(pathname, 200, pathname.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "public, max-age=86400");
+    return serve(pathname, 200, pathname.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "public, max-age=3600");
   },
 };

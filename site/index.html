@@ -21,7 +21,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
-    <nav aria-label="Main"><a href="#undo">Undo</a><a href="#tweaks">Tweaks</a><a href="#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <nav aria-label="Main"><a href="#presets">Presets</a><a href="#tweaks">Tweaks</a><a href="#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
   </header>
 
   <main id="content">
@@ -52,54 +52,66 @@
       </div>
     </section>
 
+    <section class="presets" id="presets">
+      <div class="pair">
+        <div class="up">
+          <h2>Recommended</h2>
+          <p class="big">%RECOMMENDED% tweaks</p>
+          <p>The safe wins for games, privacy and background load. On a laptop, untick the power plan: it drains the battery.</p>
+        </div>
+        <div class="up max">
+          <h2>Max performance</h2>
+          <p class="big">%MAX% tweaks</p>
+          <p>Everything in Recommended, plus %EXTRA% that go further. One of them, turning off Memory Integrity, trades some security for speed.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="tweaks" id="tweaks">
-      <h2 class="up">All %COUNT% tweaks, with the catch</h2>
-      <p class="lead up">If a tweak costs you something, it says so here and in the app.</p>
+      <h2 class="up">All %COUNT% tweaks</h2>
+      <p class="lead up">Open one to see what it does, what it costs you, and exactly which settings it changes.</p>
       <div class="tools">
-        <div class="tabs" role="group" aria-label="Filter by area"><!--tabs--></div>
-        <input id="find" type="search" placeholder="Find a tweak" aria-label="Find a tweak" autocomplete="off">
+        <div class="tabs" role="group" aria-label="Filter by area">%TABS%</div>
+        <input id="find" type="search" placeholder="Find a tweak or setting" aria-label="Find a tweak" autocomplete="off">
       </div>
       <p class="none" role="status" hidden>No tweak matches that.</p>
-      <div class="list"><!--tweaks--></div>
+      <div class="list">%TWEAKS%</div>
     </section>
 
     <section class="more">
-      <h2 class="up">Also in the box</h2>
-      <dl>
-        <div class="up"><dt>Startup apps</dt><dd>See what opens when you sign in and turn off what you don't need, the same way Task Manager does.</dd></div>
-        <div class="up"><dt>Remove apps</dt><dd>Uninstall preinstalled apps like Clipchamp, Solitaire and Copilot. Get them back from the Microsoft Store.</dd></div>
-        <div class="up"><dt>Clean up</dt><dd>Clear temporary files, old update downloads and crash dumps. Files from the last 24 hours are kept.</dd></div>
-      </dl>
-    </section>
-
-    <section class="wont">
-      <h2 class="up">What it won't do</h2>
-      <ul>
-        <li class="up"><strong>Turn off Windows Update or Defender.</strong> Same for the CPU's security fixes. The one security trade-off, Memory Integrity, is clearly marked.</li>
-        <li class="up"><strong>Sell you snake oil.</strong> No RAM cleaner and no network registry magic. They don't measurably help.</li>
-        <li class="up"><strong>Promise you a number.</strong> The gain depends on your PC and your game. Measure before and after.</li>
-        <li class="up"><strong>Phone home.</strong> The app collects nothing and sends nothing.</li>
-      </ul>
+      <div>
+        <h2 class="up">Also in the box</h2>
+        <ul>
+          <li class="up"><strong>Startup apps.</strong> Turn off programs that open when you sign in.</li>
+          <li class="up"><strong>Remove apps.</strong> Uninstall any of %APPCOUNT% preinstalled apps, like Clipchamp, Solitaire and Copilot.</li>
+          <li class="up"><strong>Clean up.</strong> Clear temporary files, old update downloads and crash dumps.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="up">What it won't do</h2>
+        <ul>
+          <li class="up"><strong>Turn off Windows Update or Defender.</strong> Nor the CPU's security fixes.</li>
+          <li class="up"><strong>Promise you a number.</strong> The gain depends on your PC and game. Compare before and after.</li>
+          <li class="up"><strong>Phone home.</strong> The app collects nothing and sends nothing.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="questions" id="questions">
       <h2 class="up">Questions</h2>
       <div>
+        <details><summary>What do I need, and what do I do first?</summary><p>Windows 10 or 11 (64-bit) and an administrator account. It's one file of about 60 MB, with nothing to install. This is an early version, so click "Create restore point" first, apply Recommended, then restart.</p></details>
         <details><summary>Why does Windows warn me when I open it?</summary><p>CoreTune isn't code-signed, because certificates cost money and this is free. The full source is on GitHub, so you can read it or build it yourself.</p></details>
-        <details><summary>Why does it need admin rights?</summary><p>Many of these settings apply to the whole PC, and Windows only lets administrators change them.</p></details>
-        <details><summary>What can't it undo?</summary><p>Removed apps and cleaned files. You can reinstall apps from the Microsoft Store. Every tweak can be undone.</p></details>
-        <details><summary>Is it ready for my main PC?</summary><p>It's an early version. Click "Create restore point" in the app before your first run, and start with the recommended preset.</p></details>
+        <details><summary>How does undo work?</summary><p>CoreTune saves the old value of each setting on your PC before it changes it, and writes it back when you undo. Removed apps and cleaned files are the exception: you can reinstall apps from the Microsoft Store, but cleaned files are gone.</p></details>
+        <details><summary>Does it keep running in the background?</summary><p>No. You can close it, or even delete it, and the tweaks stay. A big Windows update can reset some of them. Open CoreTune again and Quick tune lists the preset tweaks that are off.</p></details>
         <details><summary>Will an anti-cheat mind?</summary><p>CoreTune only changes Windows settings and never touches games. Some anti-cheats do require Memory Integrity, so leave that tweak off if a game complains.</p></details>
       </div>
     </section>
 
-    <section class="last">
-      <h2 class="up">Free, open source, one file.</h2>
-      <p class="actions up"><a class="button light" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a></p>
-    </section>
   </main>
 
   <footer>
+    <a class="button" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a>
     <p>CoreTune by Ninebolt Studios. MIT license.</p>
     <p><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a></p>
     <p>Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>

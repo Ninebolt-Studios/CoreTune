@@ -73,6 +73,7 @@ public sealed class EngineTests : IDisposable
     sealed class FailingOp : Op
     {
         public override string Target => "fail";
+        public override string Change => "";
         public override bool IsApplied(IHost h) => false;
         public override string Capture(IHost h) => "";
         public override void Apply(IHost h) => throw new InvalidOperationException("no");
@@ -187,6 +188,16 @@ public sealed class EngineTests : IDisposable
         Assert.Equal(Catalog.All.Count, Catalog.All.DistinctBy(t => t.Id).Count());
         var targets = Catalog.All.SelectMany(t => t.Ops).Select(o => o.Target).ToList();
         Assert.Equal(targets.Count, targets.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public void Website_list_is_up_to_date()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "CoreTune.slnx"))) root = root.Parent;
+        Assert.SkipWhen(root is null, "Not running inside the repository.");
+        var saved = File.ReadAllText(Path.Combine(root.FullName, "site", "catalog.json")).ReplaceLineEndings("\n");
+        Assert.True(CatalogExport.ToJson() == saved, "Run: dotnet run --project tools/ExportCatalog");
     }
 
     [Fact]

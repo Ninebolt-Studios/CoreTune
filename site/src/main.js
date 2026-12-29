@@ -9,16 +9,16 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   const tabs = [...document.querySelectorAll(".tabs button")];
   const find = document.querySelector("#find");
   const none = document.querySelector(".none");
-  let area = "";
+  let area = "Gaming"; // Opening on one area keeps the page short.
 
   function filter() {
-    const words = find.value.trim().toLowerCase().split(/\s+/);
+    const words = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const group of groups) {
       let inGroup = 0;
-      for (const item of group.querySelectorAll("li")) {
+      for (const item of group.querySelectorAll(".tweak")) {
         const text = item.textContent.toLowerCase();
-        const match = (!area || group.dataset.area === area) && words.every((w) => text.includes(w));
+        const match = (words.length || !area || group.dataset.area === area) && words.every((w) => text.includes(w));
         item.hidden = !match;
         if (match) inGroup++;
       }
@@ -26,13 +26,16 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
       shown += inGroup;
     }
     none.hidden = shown > 0;
+    // A search looks through every area.
+    for (const t of tabs) t.setAttribute("aria-pressed", String(t.dataset.area === (words.length ? "" : area)));
   }
   for (const tab of tabs) tab.addEventListener("click", () => {
     area = tab.dataset.area;
-    for (const t of tabs) t.setAttribute("aria-pressed", String(t === tab));
+    find.value = "";
     filter();
   });
   find.addEventListener("input", filter);
+  filter();
 }
 
 // Motion. The page is complete without it, so people who prefer less motion get the plain version.
@@ -70,7 +73,7 @@ function start() {
       step(".f2", { opacity: 0 }, { opacity: 1 }, 0.44, 0.49),
       step(".f2 > b", { opacity: 1 }, { opacity: 0 }, 0.66, 0.7),
       step(".f3", { opacity: 0 }, { opacity: 1 }, 0.87, 0.92),
-    ], { start: 0, end: -2.4 }); // From the moment it pins until just before it lets go.
+    ], { start: 0, end: -1.25 }); // From the moment it pins until just before it lets go.
   }
 
   let endDemo = buildDemo();
