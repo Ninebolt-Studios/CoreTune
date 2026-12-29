@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>CoreTune: free Windows tweaker with undo</title>
-  <meta name="description" content="A free, open source tweaker for Windows 10 and 11. %COUNT% tweaks for games, privacy and clutter, with an undo for every one.">
-  <meta name="theme-color" content="#cf352d">
+  <meta name="description" content="A free, open source tweaker for Windows 10 and 11. %COUNT% tweaks for games, graphics cards, Wi-Fi and background clutter, with an undo for every one.">
+  <meta name="theme-color" content="#ffc933">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CoreTune: free Windows tweaker with undo">
-  <meta property="og:description" content="%COUNT% tweaks for games, privacy and clutter, with an undo for every one.">
+  <meta property="og:description" content="%COUNT% tweaks for games, graphics cards, Wi-Fi and background clutter, with an undo for every one.">
   <meta property="og:url" content="https://coretune.cookielauncher.org/">
   <meta property="og:image" content="https://coretune.cookielauncher.org/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,55 +21,37 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
-    <nav aria-label="Main"><a href="#presets">Presets</a><a href="#tweaks">Tweaks</a><a href="#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <nav aria-label="Main"><a href="#packs">GPU packs</a><a href="#tweaks">Tweaks</a><a href="#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
   </header>
 
   <main id="content">
-    <section class="hero">
-      <div class="pitch">
-        <h1>Get Windows out of your game's way.</h1>
-        <p class="lead">CoreTune is a free tweaker for Windows 10 and 11. It has %COUNT% tweaks for games, privacy and clutter, and an undo for every one.</p>
-        <p class="actions"><a class="button light" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a><a class="button line" href="https://github.com/Ninebolt-Studios/CoreTune">View the source</a></p>
-        <p class="fine">64-bit. One file, no installer. No account, no ads, no paid tier.</p>
-      </div>
-      <div class="stage"><div class="app hero-app" role="img" aria-label="The CoreTune window with the recommended preset selected">
-        <div class="side"><strong>CoreTune</strong><span class=on>Quick tune</span><span>Gaming</span><span>Privacy</span><span>Background</span><span>Look and feel</span><span>Startup apps</span><span>Remove apps</span><span>Clean up</span><em>Undo all tweaks</em></div>
-        <div class="main"><div class="head"><div><strong>Quick tune</strong><span>Pick a preset, change what you like, then apply.</span></div><u>Apply 25 tweaks</u></div><div class="rows"><div class="row"><div><strong>Ultimate Performance power plan</strong><span>Keeps the CPU at high clocks and stops it parking cores.</span><span class=warn>More power and heat. Drains laptop batteries.</span></div><i class="check"></i></div><div class="row"><div><strong>Game Mode</strong><span>Gives the game priority and holds back Windows Update while you play.</span></div><i class="check"></i></div><div class="row"><div><strong>Turn off background recording</strong><span>Stops Game Bar from constantly recording your gameplay.</span><span class=warn>Game Bar clips stop working.</span></div><i class="check"></i></div><div class="row"><div><strong>Hardware-accelerated GPU scheduling</strong><span>Lets the GPU manage its own queue.</span></div><i class="check"></i></div><div class="row"><div><strong>Optimizations for windowed games</strong><span>Older games in a window get the same low latency as fullscreen.</span></div><i class="check"></i></div><div class="row"><div><strong>Turn off mouse acceleration</strong><span>The pointer moves the same distance for the same hand movement.</span></div><i class="check"></i></div><div class="row"><div><strong>Turn off the Sticky Keys shortcut</strong><span>Pressing Shift five times no longer pulls you out of the game.</span></div><i class="check"></i></div></div><div class="foot"></div></div>
-      </div></div>
-    </section>
-
-    <section class="demo" id="undo">
+    <section class="tour">
       <div class="pin">
+        <div class="stage" aria-hidden="true"><div class="m1"><div class="m2"><div class="m3"><div class="m4"><div class="z1"><div class="z2"><div class="pc">%PC%</div></div></div></div></div></div></div></div>
         <div class="captions">
-          <div class="cap c1"><h2>Start from a preset.</h2><p>Recommended covers the safe wins. Max performance goes further. Untick anything you want to keep.</p></div>
-          <div class="cap c2"><div><h2>Apply it in one click.</h2><p>CoreTune writes down your current settings first, then flips the switches. If one step fails, it puts that tweak back.</p></div></div>
-          <div class="cap c3"><h2>Changed your mind? Undo it all.</h2><p>You get your own old settings back, not somebody's idea of the Windows defaults.</p></div>
+          <div class="cap c0">
+            <h1>Your PC is faster than Windows lets it be.</h1>
+            <p>CoreTune is a free tweaker for Windows 10 and 11: %COUNT% tweaks for games, graphics cards, Wi-Fi and background clutter. Every one can be undone.</p>
+            <p class="actions"><a class="button" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a><a class="button line" href="https://github.com/Ninebolt-Studios/CoreTune">View the source</a></p>
+            <p class="soon">New in version 0.4, which is out soon: the graphics, network and process tweaks.</p>
+          </div>
+          <div class="cap c1"><div><h2>Graphics card</h2><p>It finds your card and gives you the pack for NVIDIA, AMD or Intel. On NVIDIA, that means high clocks, lower latency, a bigger shader cache and no telemetry.</p></div></div>
+          <div class="cap c2"><div><h2>Wi-Fi and Ethernet</h2><p>No more adapters dozing off in the middle of a match. It only sets values that your own driver says it supports.</p></div></div>
+          <div class="cap c3"><div><h2>Processes</h2><p>Group Windows services together and turn off the ones you never use. The app shows how many are running right now.</p></div></div>
+          <div class="cap c4"><h2>Undo it all</h2><p>One click, and your PC is back to the settings you had before.</p></div>
         </div>
-        <div class="app demo-app" role="img" aria-label="Six switches turn on one after another, then all turn off again">
-        <div class="side"><strong>CoreTune</strong><span class=on>Quick tune</span><span>Gaming</span><span>Privacy</span><span>Background</span><span>Look and feel</span><span>Startup apps</span><span>Remove apps</span><span>Clean up</span><em>Undo all tweaks</em></div>
-        <div class="main"><div class="head"><div><strong>Quick tune</strong><span>Six tweaks from the recommended preset.</span></div></div><div class="rows"><div class="row"><div><strong>Game Mode</strong><span>Gives the game priority while you play.</span></div><i class="sw s1"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div><div class="row"><div><strong>Background recording off</strong><span>Game Bar stops recording all the time.</span></div><i class="sw s2"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div><div class="row"><div><strong>Mouse acceleration off</strong><span>Same hand movement, same distance.</span></div><i class="sw s3"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div><div class="row"><div><strong>Telemetry tasks off</strong><span>No more sudden CPU and disk load.</span></div><i class="sw s4"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div><div class="row"><div><strong>Widgets off</strong><span>Closes the browser processes behind it.</span></div><i class="sw s5"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div><div class="row"><div><strong>Edge background off</strong><span>Edge no longer stays in memory.</span></div><i class="sw s6"><b class="fill"><b></b></b><b class="knob"><b></b></b></i></div></div><div class="foot"><span class="f1">Ready.</span><span class="f2"><b>Applied 6.</b></span><span class="f3">Undid 6. Everything is back the way it was.</span></div></div>
-      </div>
       </div>
     </section>
 
-    <section class="presets" id="presets">
-      <div class="pair">
-        <div class="up">
-          <h2>Recommended</h2>
-          <p class="big">%RECOMMENDED% tweaks</p>
-          <p>The safe wins for games, privacy and background load. On a laptop, untick the power plan: it drains the battery.</p>
-        </div>
-        <div class="up max">
-          <h2>Max performance</h2>
-          <p class="big">%MAX% tweaks</p>
-          <p>Everything in Recommended, plus %EXTRA% that go further. One of them, turning off Memory Integrity, trades some security for speed.</p>
-        </div>
-      </div>
+    <section class="packs" id="packs">
+      <h2 class="up">A pack for your card</h2>
+      <div class="cards">%PACKS%</div>
+      <p class="up">Apply a pack in one click, or pick single settings. The NVIDIA pack changes the same settings as the NVIDIA Control Panel, through NVIDIA's own interface.</p>
     </section>
 
     <section class="tweaks" id="tweaks">
       <h2 class="up">All %COUNT% tweaks</h2>
-      <p class="lead up">Open one to see what it does, what it costs you, and exactly which settings it changes.</p>
+      <p class="lead up">Recommended turns on %RECOMMENDED% of them, Max performance %MAX%. Open one to see what it does, what it costs you, and exactly which settings it changes.</p>
       <div class="tools">
         <div class="tabs" role="group" aria-label="Filter by area">%TABS%</div>
         <input id="find" type="search" placeholder="Find a tweak or setting" aria-label="Find a tweak" autocomplete="off">
@@ -91,7 +73,7 @@
         <h2 class="up">What it won't do</h2>
         <ul>
           <li class="up"><strong>Turn off Windows Update or Defender.</strong> Nor the CPU's security fixes.</li>
-          <li class="up"><strong>Promise you a number.</strong> The gain depends on your PC and game. Compare before and after.</li>
+          <li class="up"><strong>Promise you a number.</strong> The gain depends on your PC and game. A tweak that only helps some PCs says so.</li>
           <li class="up"><strong>Phone home.</strong> The app collects nothing and sends nothing.</li>
         </ul>
       </div>
