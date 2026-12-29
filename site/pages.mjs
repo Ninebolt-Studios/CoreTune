@@ -75,7 +75,7 @@ function presetCard(name, who, does) {
 }
 
 const logo = `<svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>`;
-const links = [["/#presets", "Presets"], ["/#tweaks", "Tweaks"], ["/#questions", "Questions"], [repo, "GitHub"]];
+const links = [["/#presets", "Presets"], ["/#tweaks", "Tweaks"], ["/#partners", "Partners"], ["/#questions", "Questions"], [repo, "GitHub"]];
 const nav = links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
 const getIt = (extra = "") => `<a class="button get" href="${download}">Download for Windows</a><button class="button copy" type="button" data-copy="${site}/">Copy link for your PC</button>${extra}`;
 
@@ -112,7 +112,7 @@ function page({ path, title, description, body, extra = "", robots = "" }) {
 ${body}
   </main>
   <footer>
-    <p>CoreTune is made by the CoreTune team, who also make our partner <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p>CoreTune is made by CoreTune Inc. Our partner <a href="https://cookielauncher.org/">Cookie Launcher</a> hosts this website on its address.</p>
     <p class="links"><a href="${repo}">Source code</a><a href="${repo}/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
     <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
   </footer>
@@ -137,7 +137,7 @@ const home = () => page({
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CoreTune", applicationCategory: "UtilitiesApplication",
     operatingSystem: "Windows 10, Windows 11", softwareVersion: released.version, datePublished: released.date, fileSize: `${Math.round(released.size / 1e6)} MB`,
     url: `${site}/`, downloadUrl: download, releaseNotes: notes, license: "https://opensource.org/license/mit", isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: "CoreTune", url: `${site}/` },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: "CoreTune Inc.", url: `${site}/` },
   }).replace(/</g, "\\u003c")}</script>`,
   body: `
     <section class="tour">
@@ -186,6 +186,19 @@ const home = () => page({
         ${picture("undo", "The message after undoing all tweaks", "Undo all tweaks", "Every setting goes back to your own earlier value.", true)}
       </div>
       ${has("0.5.0") ? "" : `<p class="note">These pictures show version ${soonIn}. Version ${short(released.version)} looks almost the same, but has no search, setups, graphics, network or process pages.</p>`}
+    </section>
+
+    <section class="partner" id="partners">
+      <h2 class="up">Our partners</h2>
+      <div class="card">
+        <div>
+          <p class="who"><img src="/partner/cookie.png" width="40" height="40" alt="">Minecraft launcher</p>
+          <h3>Cookie Launcher</h3>
+          <p>A free Minecraft launcher with its own crystal PvP mods, main menu and skin editor.</p>
+          <p class="actions"><a class="button" href="https://cookielauncher.org/">Visit Cookie Launcher</a></p>
+        </div>
+        <img class="shot" src="/partner/launcher.webp" width="1280" height="800" loading="lazy" alt="The home screen of Cookie Launcher, with a Launch button and Minecraft versions">
+      </div>
     </section>
 
     <section class="presets" id="presets">
@@ -251,18 +264,6 @@ const home = () => page({
       <p class="note up">Sources: <a href="https://winutil.christitus.com/">WinUtil</a>, <a href="https://www.oo-software.com/en/shutup10">O&amp;O ShutUp10</a>, <a href="https://github.com/Parcoil/Sparkle">Sparkle</a>. Something wrong? <a href="${repo}/issues">Tell us</a>.</p>
     </section>
 
-    <section class="partner" id="partner">
-      <div class="card">
-        <div>
-          <p class="who"><img src="/partner/cookie.png" width="40" height="40" alt="">Our partner</p>
-          <h2>Cookie Launcher</h2>
-          <p>A free Minecraft launcher with its own crystal PvP mods, main menu and skin editor. It's made by the same people as CoreTune.</p>
-          <p class="actions"><a class="button" href="https://cookielauncher.org/">Visit Cookie Launcher</a></p>
-        </div>
-        <img class="shot" src="/partner/launcher.webp" width="1280" height="800" loading="lazy" alt="The home screen of Cookie Launcher, with a Launch button and Minecraft versions">
-      </div>
-    </section>
-
     <section class="questions" id="questions">
       <h2 class="up">Questions</h2>
       <div>
@@ -296,7 +297,7 @@ const privacy = () => page({
       <h2>Downloads</h2>
       <p>Downloads come from GitHub, so <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> applies there. If you follow the VirusTotal link, theirs applies.</p>
       <h2>Contact</h2>
-      <p>CoreTune is made by the CoreTune team. Ask us anything in <a href="${repo}/issues">an issue on GitHub</a>. Issues are public, so don't put private details in them.</p>
+      <p>CoreTune is made by CoreTune Inc. Ask us anything in <a href="${repo}/issues">an issue on GitHub</a>. Issues are public, so don't put private details in them.</p>
       <p class="note">Last changed on 29 December 2026.</p>
     </article>`,
 });
