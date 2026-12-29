@@ -1,7 +1,11 @@
-// Serves the built site in site/live from one fixed commit of the public repository, through the jsDelivr CDN.
+// Serves the built site in site/live from one fixed commit of the public repository.
 // A fixed commit never changes, so Cloudflare can keep the files for as long as it likes.
 const COMMIT = "5f27c6c39207af8a659ef6c2631754d90e8085ba";
-const SOURCE = `https://cdn.jsdelivr.net/gh/Ninebolt-Studios/CoreTune@${COMMIT}/site/live`;
+// The second one is used when the first one fails.
+const SOURCES = [
+  `https://cdn.jsdelivr.net/gh/Ninebolt-Studios/CoreTune@${COMMIT}/site/live`,
+  `https://raw.githubusercontent.com/Ninebolt-Studios/CoreTune/${COMMIT}/site/live`,
+];
 
 const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
@@ -15,9 +19,20 @@ const HEADERS = {
 };
 const FILE = /^\/(favicon\.svg|og\.png|assets\/[\w-]+\.(?:css|js|woff2))$/;
 
+async function load(path) {
+  for (const source of SOURCES) {
+    try {
+      const file = await fetch(source + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 31536000, "300-599": 0 } } });
+      if (file.ok) return file;
+      await file.body?.cancel();
+    } catch {} // Try the next source.
+  }
+  return null;
+}
+
 async function serve(path, status, cache) {
-  const file = await fetch(SOURCE + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 31536000, "300-599": 0 } } });
-  if (!file.ok) return new Response("The site is briefly unavailable. Please try again.", { status: file.status === 404 ? 404 : 502, headers: HEADERS });
+  const file = await load(path);
+  if (!file) return new Response("The site is briefly unavailable. Please try again.", { status: 502, headers: { ...HEADERS, "Cache-Control": "no-store" } });
   return new Response(file.body, {
     status,
     headers: { ...HEADERS, "Content-Type": TYPES[path.split(".").pop()], "Cache-Control": cache },
