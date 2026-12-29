@@ -112,7 +112,7 @@ function page({ path, title, description, body, extra = "", robots = "" }) {
 ${body}
   </main>
   <footer>
-    <p>CoreTune is made by CoreTune Inc. Our partner <a href="https://cookielauncher.org/">Cookie Launcher</a> hosts this website on its address.</p>
+    <p>CoreTune is made by the CoreTune team. Our partner <a href="https://cookielauncher.org/">Cookie Launcher</a> hosts this website on its address.</p>
     <p class="links"><a href="${repo}">Source code</a><a href="${repo}/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
     <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
   </footer>
@@ -137,7 +137,7 @@ const home = () => page({
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CoreTune", applicationCategory: "UtilitiesApplication",
     operatingSystem: "Windows 10, Windows 11", softwareVersion: released.version, datePublished: released.date, fileSize: `${Math.round(released.size / 1e6)} MB`,
     url: `${site}/`, downloadUrl: download, releaseNotes: notes, license: "https://opensource.org/license/mit", isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: "CoreTune Inc.", url: `${site}/` },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: "CoreTune", url: `${site}/` },
   }).replace(/</g, "\\u003c")}</script>`,
   body: `
     <section class="tour">
@@ -297,7 +297,7 @@ const privacy = () => page({
       <h2>Downloads</h2>
       <p>Downloads come from GitHub, so <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> applies there. If you follow the VirusTotal link, theirs applies.</p>
       <h2>Contact</h2>
-      <p>CoreTune is made by CoreTune Inc. Ask us anything in <a href="${repo}/issues">an issue on GitHub</a>. Issues are public, so don't put private details in them.</p>
+      <p>CoreTune is made by the CoreTune team. Ask us anything in <a href="${repo}/issues">an issue on GitHub</a>. Issues are public, so don't put private details in them.</p>
       <p class="note">Last changed on 29 December 2026.</p>
     </article>`,
 });
