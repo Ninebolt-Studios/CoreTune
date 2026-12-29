@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>How to reduce Windows processes safely</title>
+  <meta name="description" content="Why Windows shows so many processes, which ones you can safely group or turn off, and what that really gains you.">
+  <meta name="theme-color" content="#ffc933">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to reduce Windows processes safely">
+  <meta property="og:description" content="Why Windows shows so many processes, which ones you can safely group or turn off, and what that really gains you.">
+  <meta property="og:url" content="https://coretune.cookielauncher.org/reduce-windows-processes/">
+  <meta property="og:image" content="https://coretune.cookielauncher.org/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://coretune.cookielauncher.org/reduce-windows-processes/">
+  <link rel="icon" href="/favicon.svg">
+  <script type="module" crossorigin src="/assets/main-BXTPufF6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u6QdHca0.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
+    <nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <a class="button small" href="/#download">Download</a>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a><a href="/#download">Download</a></nav></details>
+  </header>
+  <main id="content">
+    <article class="text">
+      <h1>Reduce Windows processes safely</h1>
+      <p>A fresh Windows PC runs well over a hundred processes. That looks bad, but most of them sleep and use no CPU at all. Fewer processes mostly means some memory back and fewer things that can wake up during a game. It rarely means more FPS.</p>
+      <h2>Why there are so many</h2>
+      <p>Since Windows 10 version 1703, PCs with more than 3.5 GB of memory run most services in a process of their own, called svchost.exe. Before that, services shared a few. <a href="https://learn.microsoft.com/windows/application-management/svchost-service-refactoring">Microsoft explains why</a>: if one service crashes, it doesn't take others with it.</p>
+      <h2>Group the services again</h2>
+      <p>This makes the biggest difference to the number. The value <code>SvcHostSplitThresholdInKB</code> under <code>HKLM\SYSTEM\<wbr>CurrentControlSet\<wbr>Control</code> decides from how much memory Windows splits services up. Set it higher than the memory you have, and restart. The downside is the one Microsoft names: one crash can stop several services.</p>
+      <h2>Turn off what you don't use</h2>
+      <ul><li><strong>Startup apps</strong> are the best place to begin. Open Task Manager and look at the Startup page.</li>
+        <li><strong>Services for things you don't have,</strong> such as Bluetooth, smart cards, Xbox or a printer. Each one has a price if you do use it.</li>
+        <li><strong>Edge in the background.</strong> It can stay in memory after you close it.</li></ul>
+      <h2>Leave these alone</h2>
+      <p>Windows Update, Defender, Windows Audio, DHCP, DNS and anything whose name you don't know. Lists that promise "under 40 processes" break these sooner or later.</p>
+      <h2>Do it in CoreTune</h2>
+      <p>The Processes page has a switch for each of these, with its downside next to it. It is coming in version 0.5. The before and after check shows what it gained on your PC.</p>
+      <p class="actions"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button></p>
+    </article>
+  </main>
+  <footer>
+    <p>CoreTune is made by Ninebolt Studios, who also make <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p class="links"><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
+    <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
+  </footer>
+</body>
+</html>

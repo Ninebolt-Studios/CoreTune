@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coretune.cookielauncher.org/sitemap.xml

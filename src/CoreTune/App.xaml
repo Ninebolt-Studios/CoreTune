@@ -101,7 +101,7 @@
       <Setter Property="Foreground" Value="{StaticResource Muted}"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-        <Border x:Name="B" Background="Transparent" CornerRadius="4" Padding="12,9" Margin="0,1"><ContentPresenter/></Border>
+        <Border x:Name="B" Background="Transparent" CornerRadius="4" Padding="12,7" Margin="0,1"><ContentPresenter/></Border>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Fg}"/></Trigger>
           <Trigger Property="IsSelected" Value="True">

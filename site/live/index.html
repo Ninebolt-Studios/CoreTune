@@ -3,387 +3,550 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <title>CoreTune: free Windows tweaker with undo</title>
-  <meta name="description" content="A free, open source tweaker for Windows 10 and 11. 105 tweaks for games, graphics cards, Wi-Fi and background clutter, with an undo for every one.">
+  <title>CoreTune: free Windows tweaker for games, with undo</title>
+  <meta name="description" content="A free, open source tweaker for Windows 10 and 11. 72 tweaks for games, privacy and clutter. Every tweak can be undone.">
   <meta name="theme-color" content="#ffc933">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CoreTune: free Windows tweaker with undo">
-  <meta property="og:description" content="105 tweaks for games, graphics cards, Wi-Fi and background clutter, with an undo for every one.">
+  <meta property="og:title" content="CoreTune: free Windows tweaker for games, with undo">
+  <meta property="og:description" content="A free, open source tweaker for Windows 10 and 11. 72 tweaks for games, privacy and clutter. Every tweak can be undone.">
   <meta property="og:url" content="https://coretune.cookielauncher.org/">
   <meta property="og:image" content="https://coretune.cookielauncher.org/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://coretune.cookielauncher.org/">
   <link rel="icon" href="/favicon.svg">
-  <script type="module" crossorigin src="/assets/index-mZD4hEpa.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-BUI6qlXH.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoreTune","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"0.3.0","datePublished":"2026-12-29","fileSize":"62 MB","url":"https://coretune.cookielauncher.org/","downloadUrl":"https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe","releaseNotes":"https://github.com/Ninebolt-Studios/CoreTune/releases/tag/v0.3.0","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ninebolt Studios","url":"https://github.com/Ninebolt-Studios"}}</script>
+  <script type="module" crossorigin src="/assets/main-BXTPufF6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u6QdHca0.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
-    <nav aria-label="Main"><a href="#packs">GPU packs</a><a href="#tweaks">Tweaks</a><a href="#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <a class="button small" href="/#download">Download</a>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a><a href="/#download">Download</a></nav></details>
   </header>
-
   <main id="content">
+
     <section class="tour">
       <div class="pin">
         <div class="stage" aria-hidden="true"><div class="pc"><svg viewBox="0 0 1000 1000" aria-hidden="true"><ellipse cx="520" cy="962" rx="430" ry="26" fill="#d9a417"/><rect x="180" y="926" width="90" height="34" rx="8" fill="#33313a"/><rect x="770" y="926" width="90" height="34" rx="8" fill="#33313a"/><rect x="130" y="60" width="780" height="876" rx="26" fill="#fbf7ee"/><path d="M884 60a26 26 0 0 1 26 26v824a26 26 0 0 1-26 26z" fill="#e2d9c6"/><rect x="130" y="906" width="780" height="30" rx="15" fill="#e2d9c6"/><rect x="166" y="98" width="706" height="800" rx="12" fill="#33313a"/><path d="M166 110a12 12 0 0 1 12-12h682l-60 34H200v766h-22a12 12 0 0 1-12-12z" fill="#29272f"/><rect x="200" y="132" width="440" height="596" rx="10" fill="#4b4956"/><path d="M230 440H600V250" fill="none" stroke="#5e5b6b" stroke-width="5"/><path d="M500 440V620H620" fill="none" stroke="#5e5b6b" stroke-width="5"/><path d="M240 160H470V190" fill="none" stroke="#5e5b6b" stroke-width="5"/><path d="M230 740V620" fill="none" stroke="#5e5b6b" stroke-width="5"/><rect x="218" y="196" width="40" height="170" rx="6" fill="#67646f"/><rect x="300" y="146" width="150" height="32" rx="6" fill="#67646f"/><rect x="270" y="180" width="208" height="246" rx="8" fill="#3c3a45"/><rect x="496" y="186" width="18" height="230" rx="4" fill="#c9c5bd"/><rect x="496" y="186" width="18" height="26" rx="4" fill="#8f8b84"/><rect x="522" y="186" width="18" height="230" rx="4" fill="#c9c5bd"/><rect x="522" y="186" width="18" height="26" rx="4" fill="#8f8b84"/><rect x="548" y="186" width="18" height="230" rx="4" fill="#c9c5bd"/><rect x="548" y="186" width="18" height="26" rx="4" fill="#8f8b84"/><rect x="574" y="186" width="18" height="230" rx="4" fill="#c9c5bd"/><rect x="574" y="186" width="18" height="26" rx="4" fill="#8f8b84"/><rect x="500" y="652" width="120" height="26" rx="4" fill="#67646f"/><rect x="510" y="658" width="30" height="14" rx="2" fill="#24222a"/><rect x="550" y="658" width="30" height="14" rx="2" fill="#24222a"/><rect x="690" y="140" width="146" height="146" rx="12" fill="#3c3a45"/><circle cx="763" cy="212" r="62" fill="#24222a"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(0)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(51.42857142857143)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(102.85714285714286)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(154.28571428571428)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(205.71428571428572)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(257.14285714285717)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 212) rotate(308.57142857142856)" fill="#67646f"/><circle cx="763" cy="212" r="14.879999999999999" fill="#8f8b84"/><rect x="690" y="300" width="146" height="146" rx="12" fill="#3c3a45"/><circle cx="763" cy="372" r="62" fill="#24222a"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(0)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(51.42857142857143)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(102.85714285714286)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(154.28571428571428)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(205.71428571428572)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(257.14285714285717)" fill="#67646f"/><path d="M0 0C15.5 -18.599999999999998 12.4 -49.6 34.1 -44.64C49.6 -27.900000000000002 31 -3.1 0 0Z" transform="translate(763 372) rotate(308.57142857142856)" fill="#67646f"/><circle cx="763" cy="372" r="14.879999999999999" fill="#8f8b84"/><rect x="676" y="640" width="170" height="42" rx="6" fill="#c9c5bd"/><rect x="676" y="690" width="170" height="42" rx="6" fill="#c9c5bd"/><rect x="690" y="654" width="60" height="14" rx="3" fill="#8f8b84"/><rect x="690" y="704" width="60" height="14" rx="3" fill="#8f8b84"/><rect x="166" y="756" width="706" height="10" rx="0" fill="#4b4956"/><rect x="200" y="780" width="300" height="104" rx="8" fill="#67646f"/><rect x="200" y="780" width="300" height="14" rx="7" fill="#8f8b84"/><rect x="226" y="814" width="120" height="48" rx="4" fill="#4b4956"/><path d="M500 820C600 820 580 700 640 640S660 540 700 520" fill="none" stroke="#24222a" stroke-width="16" stroke-linecap="round"/><rect x="205" y="478" width="560" height="132" rx="12" fill="#d3cec4"/><rect x="205" y="478" width="560" height="16" rx="8" fill="#efeae0"/><circle cx="300" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(0)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(51.42857142857143)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(102.85714285714286)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(154.28571428571428)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(205.71428571428572)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(257.14285714285717)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(308.57142857142856)" fill="#8f8b84"/><circle cx="300" cy="552" r="12" fill="#c9c5bd"/><circle cx="460" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(0)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(51.42857142857143)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(102.85714285714286)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(154.28571428571428)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(205.71428571428572)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(257.14285714285717)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(308.57142857142856)" fill="#8f8b84"/><circle cx="460" cy="552" r="12" fill="#c9c5bd"/><circle cx="620" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(0)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(51.42857142857143)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(102.85714285714286)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(154.28571428571428)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(205.71428571428572)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(257.14285714285717)" fill="#8f8b84"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(308.57142857142856)" fill="#8f8b84"/><circle cx="620" cy="552" r="12" fill="#c9c5bd"/><rect x="690" y="520" width="56" height="10" rx="5" fill="#efeae0"/><rect x="690" y="540" width="56" height="10" rx="5" fill="#efeae0"/><rect x="690" y="560" width="34" height="10" rx="5" fill="#efeae0"/><rect x="286" y="196" width="176" height="214" rx="8" fill="#c9c5bd"/><rect x="286" y="208" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="223.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="239" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="254.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="270" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="285.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="301" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="316.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="332" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="347.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="363" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="378.5" width="176" height="5" rx="0" fill="#a8a49c"/><rect x="286" y="394" width="176" height="5" rx="0" fill="#a8a49c"/><circle cx="374" cy="303" r="74" fill="#24222a"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(0)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(51.42857142857143)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(102.85714285714286)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(154.28571428571428)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(205.71428571428572)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(257.14285714285717)" fill="#8f8b84"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(308.57142857142856)" fill="#8f8b84"/><circle cx="374" cy="303" r="17.759999999999998" fill="#c9c5bd"/><rect x="205" y="640" width="268" height="62" rx="8" fill="#c9c5bd"/><rect x="205" y="640" width="268" height="10" rx="5" fill="#efeae0"/><rect x="300" y="662" width="46" height="28" rx="4" fill="#67646f"/><rect x="366" y="662" width="28" height="28" rx="4" fill="#67646f"/><rect x="96" y="646" width="34" height="12" rx="4" fill="#efeae0"/><rect x="96" y="682" width="34" height="12" rx="4" fill="#efeae0"/><rect x="70" y="560" width="16" height="104" rx="8" fill="#c9c5bd"/><rect x="42" y="596" width="16" height="104" rx="8" fill="#c9c5bd"/><rect x="74" y="646" width="30" height="12" rx="4" fill="#c9c5bd"/><rect x="46" y="682" width="58" height="12" rx="4" fill="#c9c5bd"/></svg><i class="lit gpu" style="left:20%;top:47.2%;width:57%;height:14.4%"><svg viewBox="200 472 570 144" aria-hidden="true"><rect x="205" y="478" width="560" height="132" rx="12" fill="#d8382e"/><rect x="205" y="478" width="560" height="16" rx="8" fill="#ff7a63"/><circle cx="300" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(0)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(51.42857142857143)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(102.85714285714286)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(154.28571428571428)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(205.71428571428572)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(257.14285714285717)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(300 552) rotate(308.57142857142856)" fill="#ffd9cf"/><circle cx="300" cy="552" r="12" fill="#fff"/><circle cx="460" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(0)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(51.42857142857143)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(102.85714285714286)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(154.28571428571428)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(205.71428571428572)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(257.14285714285717)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(460 552) rotate(308.57142857142856)" fill="#ffd9cf"/><circle cx="460" cy="552" r="12" fill="#fff"/><circle cx="620" cy="552" r="50" fill="#24222a"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(0)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(51.42857142857143)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(102.85714285714286)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(154.28571428571428)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(205.71428571428572)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(257.14285714285717)" fill="#ffd9cf"/><path d="M0 0C12.5 -15 10 -40 27.500000000000004 -36C40 -22.5 25 -2.5 0 0Z" transform="translate(620 552) rotate(308.57142857142856)" fill="#ffd9cf"/><circle cx="620" cy="552" r="12" fill="#fff"/><rect x="690" y="520" width="56" height="10" rx="5" fill="#ff7a63"/><rect x="690" y="540" width="56" height="10" rx="5" fill="#ff7a63"/><rect x="690" y="560" width="34" height="10" rx="5" fill="#ff7a63"/></svg></i><i class="lit net" style="left:-1.6%;top:47.6%;width:50%;height:23.6%"><svg viewBox="-16 476 500 236" aria-hidden="true"><path d="M43.2 539.88A26 26 0 0 1 84.8 539.88" fill="none" stroke="#d8382e" stroke-width="9" stroke-linecap="round"/><path d="M25.599999999999994 526.24A48 48 0 0 1 102.4 526.24" fill="none" stroke="#d8382e" stroke-width="9" stroke-linecap="round"/><path d="M8 512.6A70 70 0 0 1 120 512.6" fill="none" stroke="#d8382e" stroke-width="9" stroke-linecap="round"/><rect x="205" y="640" width="268" height="62" rx="8" fill="#d8382e"/><rect x="205" y="640" width="268" height="10" rx="5" fill="#ff7a63"/><rect x="300" y="662" width="46" height="28" rx="4" fill="#7e1711"/><rect x="366" y="662" width="28" height="28" rx="4" fill="#7e1711"/><rect x="96" y="646" width="34" height="12" rx="4" fill="#ff7a63"/><rect x="96" y="682" width="34" height="12" rx="4" fill="#ff7a63"/><rect x="70" y="560" width="16" height="104" rx="8" fill="#d8382e"/><rect x="42" y="596" width="16" height="104" rx="8" fill="#d8382e"/><rect x="74" y="646" width="30" height="12" rx="4" fill="#d8382e"/><rect x="46" y="682" width="58" height="12" rx="4" fill="#d8382e"/></svg></i><i class="lit cpu" style="left:28%;top:19%;width:18.8%;height:22.6%"><svg viewBox="280 190 188 226" aria-hidden="true"><rect x="286" y="196" width="176" height="214" rx="8" fill="#d8382e"/><rect x="286" y="208" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="223.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="239" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="254.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="270" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="285.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="301" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="316.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="332" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="347.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="363" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="378.5" width="176" height="5" rx="0" fill="#a82219"/><rect x="286" y="394" width="176" height="5" rx="0" fill="#a82219"/><circle cx="374" cy="303" r="74" fill="#24222a"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(0)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(51.42857142857143)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(102.85714285714286)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(154.28571428571428)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(205.71428571428572)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(257.14285714285717)" fill="#ffd9cf"/><path d="M0 0C18.5 -22.2 14.8 -59.2 40.7 -53.28C59.2 -33.300000000000004 37 -3.7 0 0Z" transform="translate(374 303) rotate(308.57142857142856)" fill="#ffd9cf"/><circle cx="374" cy="303" r="17.759999999999998" fill="#fff"/></svg></i></div></div>
         <div class="captions">
           <div class="cap c0">
-            <h1>Your PC is faster than Windows lets it be.</h1>
-            <p>CoreTune is a free tweaker for Windows 10 and 11: 105 tweaks for games, graphics cards, Wi-Fi and background clutter. Every one can be undone.</p>
-            <p class="actions"><a class="button" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a><a class="button line" href="https://github.com/Ninebolt-Studios/CoreTune">View the source</a></p>
+            <h1>Tune Windows for games. Undo it any time.</h1>
+            <p>A free, open source tweaker with 72 tweaks for games, privacy and background clutter. Every tweak can be undone. Removed apps and deleted files can't.</p>
+            <p class="actions"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button><a class="button line" href="https://github.com/Ninebolt-Studios/CoreTune">View the source</a></p>
+            <p class="fine"><strong>Early version 0.3.</strong> Create a restore point first. <a href="#download">Why Windows warns you</a></p>
           </div>
-          <div class="cap c1"><h2>Graphics card</h2><p>It finds your card and gives you the pack for NVIDIA, AMD or Intel. On NVIDIA, that means high clocks, lower latency, a bigger shader cache and no telemetry.</p></div>
-          <div class="cap c2"><h2>Wi-Fi and Ethernet</h2><p>No more adapters dozing off in the middle of a match. It only sets values that your own driver says it supports.</p></div>
-          <div class="cap c3"><h2>Processes</h2><p>Group Windows services together and turn off the ones you never use. The app shows how many are running right now.</p></div>
-          <div class="cap c4"><h2>Undo it all</h2><p>One click, and your PC is back to the settings you had before.</p></div>
+          <div class="cap c1"><h2>Graphics card</h2><p>It finds your card and gives you the pack for NVIDIA, AMD or Intel, through the driver's own settings. <span class="soon">Coming in 0.5</span></p></div>
+          <div class="cap c2"><h2>Wi-Fi and Ethernet</h2><p>No more adapters dozing off in the middle of a match. It only sets values that your own driver offers. <span class="soon">Coming in 0.5</span></p></div>
+          <div class="cap c3"><h2>Processes</h2><p>Group Windows services together and turn off the ones you never use. <span class="soon">Coming in 0.5</span></p></div>
+          <div class="cap c4"><h2>Undo all tweaks</h2><p>One click, and your settings are back to what they were before.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="packs" id="packs">
-      <h2 class="up">A pack for your card</h2>
-      <div class="cards"><div class="up"><h3>NVIDIA</h3><ul><li>Prefer maximum performance</li><li>Low latency mode</li><li>Texture filtering for speed</li><li>Unlimited shader cache</li><li>Turn off NVIDIA telemetry</li></ul></div><div class="up"><h3>AMD</h3><ul><li>Turn off ultra low power state</li><li>Texture filtering for speed</li><li>Shader cache always on</li><li>Turn off AMD's User Experience Program</li></ul></div><div class="up"><h3>Intel</h3><ul><li>Maximum performance for Intel graphics</li><li>Turn off adaptive dimming</li><li>Turn off Intel's Computing Improvement Program</li></ul></div></div>
-      <p class="up">Apply a pack in one click, or pick single settings. The NVIDIA pack changes the same settings as the NVIDIA Control Panel, through NVIDIA's own interface.</p>
-      <p class="up soon">Out soon with version 0.5: these packs, the network and process tweaks, and the before and after check.</p>
+    <section class="download" id="download">
+      <div>
+        <h2>Download</h2>
+        <p class="actions"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button></p>
+        <dl>
+          <div><dt>Version</dt><dd>0.3.0, an early version</dd></div>
+          <div><dt>Released</dt><dd>29 December 2026. <a href="https://github.com/Ninebolt-Studios/CoreTune/releases/tag/v0.3.0">What's new</a></dd></div>
+          <div><dt>Size</dt><dd>About 60 MB. One file, nothing to install</dd></div>
+          <div><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+          <div><dt>SHA-256</dt><dd><code>1b071ccc18575031a65c060fb3b9fa859932866627b22d118315a579b7df70ea</code> <button class="plain" type="button" data-copy="1b071ccc18575031a65c060fb3b9fa859932866627b22d118315a579b7df70ea">Copy</button><br><a href="https://www.virustotal.com/gui/file/1b071ccc18575031a65c060fb3b9fa859932866627b22d118315a579b7df70ea">Look it up on VirusTotal</a></dd></div>
+        </dl>
+      </div>
+      <ol>
+        <li><strong>Create a restore point first.</strong> The button is at the bottom left of the app. If anything goes wrong, even outside CoreTune, Windows can go back to it.</li>
+        <li><strong>Windows will warn you.</strong> CoreTune isn't code-signed, because certificates cost money and this is free. Check that the SHA-256 matches, then choose "More info" and "Run anyway".</li>
+        <li><strong>It asks for administrator rights.</strong> Many of these settings apply to the whole PC, and Windows only lets administrators change them.</li>
+      </ol>
+    </section>
+
+    <section class="app" id="app">
+      <h2 class="up">What it looks like</h2>
+      <div class="shots" tabindex="0" role="group" aria-label="Pictures of the app">
+        <figure><img src="/app/quick-tune.png" width="1968" height="1362" loading="lazy" alt="The Quick tune page with a list of tweaks and checkboxes"><figcaption><strong>Quick tune</strong><br>Pick a preset, untick what you don't want, apply.</figcaption></figure>
+        <figure><img src="/app/gpu-pack.png" width="1968" height="1362" loading="lazy" alt="The Graphics card page with four AMD tweaks and a button to apply the pack"><figcaption><strong>Graphics card pack</strong> <span class="soon">Coming in 0.5</span><br>One click for your card. Shown with a Radeon.</figcaption></figure>
+        <figure><img src="/app/before-and-after.png" width="1968" height="1362" loading="lazy" alt="The Before and after page with process, memory and CPU numbers"><figcaption><strong>Before and after</strong> <span class="soon">Coming in 0.5</span><br>Measured on your own PC. The numbers here come from a busy test server without a restart, so they prove nothing.</figcaption></figure>
+        <figure><img src="/app/undo.png" width="1968" height="1362" loading="lazy" alt="The message after undoing all tweaks"><figcaption><strong>Undo all tweaks</strong><br>Every setting goes back to your own earlier value.</figcaption></figure>
+      </div>
+      <p class="note">These pictures show version 0.5. Version 0.3 looks almost the same, but has no search, setups, graphics, network or process pages.</p>
+    </section>
+
+    <section class="presets" id="presets">
+      <h2 class="up">Two presets</h2>
+      <div class="pair">
+        <div class="up recommended">
+    <h3>Recommended</h3><p class="big">25 tweaks</p>
+    <p>Turns on Game Mode and GPU scheduling, and turns off background recording, mouse acceleration, ads and tracking.</p><p><strong>For:</strong> any PC you play on.</p>
+    
+    <p class="alert"><strong>On a laptop:</strong> untick Ultimate Performance power plan. It uses more battery. From 0.5 that happens by itself.</p>
+    <details><summary>What it changes, and the downsides</summary>
+      <ul><li>Gaming: 9</li><li>Privacy: 12</li><li>Background: 4</li></ul>
+      <ul class="bad"><li><strong>Ultimate Performance power plan</strong> <span class="tag battery">Uses more battery</span><br>More power and heat. Drains laptop batteries.</li><li><strong>Turn off background recording</strong> <span class="tag feature">Turns off a feature</span><br>Game Bar clips stop working. OBS and GPU recorders are not affected.</li><li><strong>Stop Edge running in the background</strong> <span class="tag small">Small downside</span><br>Edge says it is managed by your organization.</li></ul></details>
+    <p class="note">26 tweaks in 0.5.</p>
+  </div>
+        <div class="up max">
+    <h3>Max performance</h3><p class="big">31 tweaks</p>
+    <p>Everything in Recommended, plus less power saving, no animations and no Store apps in the background.</p><p><strong>For:</strong> desktop PCs, if you accept the downsides.</p>
+    <p class="alert"><strong>Lowers security.</strong> In version 0.3, this preset turns off Memory Integrity, a Windows security feature. Untick it before you apply, unless you're sure you want that. From 0.5 it is in no preset.</p>
+    <p class="alert"><strong>On a laptop:</strong> untick Ultimate Performance power plan and Turn off power throttling. They use more battery. From 0.5 that happens by itself.</p>
+    <details><summary>What it changes, and the downsides</summary>
+      <ul><li>Gaming: 11</li><li>Privacy: 12</li><li>Background: 6</li><li>Look and feel: 2</li></ul>
+      <ul class="bad"><li><strong>Turn off Memory Integrity</strong> <span class="tag security">Lowers security</span><br>Less protection against malicious drivers. Some anti-cheats require it on.</li><li><strong>Ultimate Performance power plan</strong> <span class="tag battery">Uses more battery</span><br>More power and heat. Drains laptop batteries.</li><li><strong>Turn off power throttling</strong> <span class="tag battery">Uses more battery</span><br>Shorter battery life on laptops.</li><li><strong>Turn off background recording</strong> <span class="tag feature">Turns off a feature</span><br>Game Bar clips stop working. OBS and GPU recorders are not affected.</li><li><strong>Block Store apps in the background</strong> <span class="tag feature">Turns off a feature</span><br>Notifications from closed Store apps stop, including alarms and mail.</li><li><strong>Stop Edge running in the background</strong> <span class="tag small">Small downside</span><br>Edge says it is managed by your organization.</li></ul></details>
+    <p class="note">41 tweaks in 0.5.</p>
+  </div>
+      </div>
     </section>
 
     <section class="tweaks" id="tweaks">
-      <h2 class="up">All 105 tweaks</h2>
-      <p class="lead up">Recommended turns on 26 of them, Max performance 42. Open one to see what it does, what it costs you, and exactly which settings it changes.</p>
+      <h2 class="up">All 72 tweaks, and 33 more coming in 0.5</h2>
+      <p class="lead up">Open one to see what it does, what it costs you, and exactly which settings it changes.</p>
       <div class="tools">
-        <div class="tabs" role="group" aria-label="Filter by area"><button type="button" data-area="" aria-pressed="true">All <span>105</span></button><button type="button" data-area="Gaming" aria-pressed="false">Gaming <span>17</span></button><button type="button" data-area="Graphics" aria-pressed="false">Graphics card <span>13</span></button><button type="button" data-area="Network" aria-pressed="false">Network <span>10</span></button><button type="button" data-area="Processes" aria-pressed="false">Processes <span>11</span></button><button type="button" data-area="Privacy" aria-pressed="false">Privacy <span>20</span></button><button type="button" data-area="Background" aria-pressed="false">Background <span>9</span></button><button type="button" data-area="Look" aria-pressed="false">Look and feel <span>25</span></button></div>
-        <input id="find" type="search" placeholder="Find a tweak or setting" aria-label="Find a tweak" autocomplete="off">
+        <div class="tabs" role="group" aria-label="Area"><button type="button" data-area="" aria-pressed="true">All <span>105</span></button><button type="button" data-area="Gaming" aria-pressed="false">Gaming <span>17</span></button><button type="button" data-area="Graphics" aria-pressed="false">Graphics card <span>13</span></button><button type="button" data-area="Network" aria-pressed="false">Network <span>9</span></button><button type="button" data-area="Processes" aria-pressed="false">Processes <span>7</span></button><button type="button" data-area="Privacy" aria-pressed="false">Privacy <span>20</span></button><button type="button" data-area="Background" aria-pressed="false">Background <span>14</span></button><button type="button" data-area="Look" aria-pressed="false">Look and feel <span>25</span></button></div>
+        <div class="filters">
+          <input id="find" type="search" placeholder="Find a tweak or setting" aria-label="Find a tweak or setting" autocomplete="off">
+          <select id="show" aria-label="Show"><option value="">Every tweak</option><option value="recommended">In Recommended</option><option value="max">In Max performance</option><option value="none">No downsides</option><option value="laptop">Laptop-friendly</option></select>
+          <select id="windows" aria-label="Windows version"><option value="">Windows 10 and 11</option><option value="10">Works on Windows 10</option><option value="11">Windows 11 only</option></select>
+        </div>
       </div>
       <p class="none" role="status" hidden>No tweak matches that.</p>
-      <div class="list"><section class="group" data-area="Gaming"><h3>Gaming</h3><ul><li class="tweak"><details><summary>Ultimate Performance power plan <span class="tag">Has a catch</span></summary>
+      <section class="group" data-area="Gaming"><h3>Gaming</h3><ul><li class="tweak" id="tweak-ultimate-power" data-preset="Recommended" data-cost="Battery" data-build="0"><details>
+    <summary>Ultimate Performance power plan <span class="tag battery">Uses more battery</span></summary>
     <p>Keeps the CPU at high clocks and stops it parking cores, which cuts latency spikes.</p><p class="cost">More power and heat. Drains laptop batteries.</p>
     <ul><li><code>Power plan: a copy of Ultimate Performance</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Game Mode</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-ultimate-power">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-game-mode" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Game Mode </summary>
     <p>Gives the game priority and holds back Windows Update while you play.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>GameBar\<wbr>AutoGameModeEnabled = 1</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>GameBar\<wbr>AllowAutoGameMode = 1</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off background recording <span class="tag">Has a catch</span></summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-game-mode">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-game-dvr" data-preset="Recommended" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off background recording <span class="tag feature">Turns off a feature</span></summary>
     <p>Stops Game Bar from constantly recording your gameplay, which costs GPU time.</p><p class="cost">Game Bar clips stop working. OBS and GPU recorders are not affected.</p>
     <ul><li><code>HKCU\<wbr>System\<wbr>GameConfigStore\<wbr>GameDVR_Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>GameDVR\<wbr>AppCaptureEnabled = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>GameDVR\<wbr>AllowGameDVR = 0</code></li></ul>
-    <p>Preset: Recommended. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Hardware-accelerated GPU scheduling</summary>
+    <p>Preset: Recommended. Sign out to finish.</p><p><a class="share" href="#tweak-game-dvr">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-hags" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Hardware-accelerated GPU scheduling </summary>
     <p>Lets the GPU manage its own queue. Needed for DLSS Frame Generation.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>GraphicsDrivers\<wbr>HwSchMode = 2</code></li></ul>
-    <p>Preset: Recommended. Restart to finish.</p></details></li><li class="tweak"><details><summary>Optimizations for windowed games</summary>
+    <p>Preset: Recommended. Restart to finish.</p><p><a class="share" href="#tweak-hags">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-windowed-opt" data-preset="Recommended" data-cost="None" data-build="22000"><details>
+    <summary>Optimizations for windowed games </summary>
     <p>Gives older DirectX 10 and 11 games in a window the same low latency as fullscreen.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>DirectX\<wbr>UserGpuPreferences\<wbr>DirectXUserGlobalSettings: SwapEffectUpgradeEnable=1</code></li></ul>
-    <p>Preset: Recommended. Windows 11.</p></details></li><li class="tweak"><details><summary>Turn off mouse acceleration</summary>
+    <p>Preset: Recommended. Windows 11.</p><p><a class="share" href="#tweak-windowed-opt">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-mouse-accel" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off mouse acceleration </summary>
     <p>Makes the pointer move the same distance for the same hand movement.</p>
-    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseSpeed = "0"</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseThreshold1 = "0"</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseThreshold2 = "0"</code></li></ul>
-    <p>Preset: Recommended. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Turn off the Sticky Keys shortcut</summary>
+    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseSpeed = &quot;0&quot;</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseThreshold1 = &quot;0&quot;</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Mouse\<wbr>MouseThreshold2 = &quot;0&quot;</code></li></ul>
+    <p>Preset: Recommended. Sign out to finish.</p><p><a class="share" href="#tweak-mouse-accel">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-sticky-keys" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off the Sticky Keys shortcut </summary>
     <p>Pressing Shift five times no longer pulls you out of the game.</p>
-    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>StickyKeys\<wbr>Flags = "506"</code></li></ul>
-    <p>Preset: Recommended. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Turn off power throttling <span class="tag">Has a catch</span></summary>
+    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>StickyKeys\<wbr>Flags = &quot;506&quot;</code></li></ul>
+    <p>Preset: Recommended. Sign out to finish.</p><p><a class="share" href="#tweak-sticky-keys">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-power-throttling" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>Turn off power throttling <span class="tag battery">Uses more battery</span></summary>
     <p>Stops Windows from slowing down programs it considers to be in the background.</p><p class="cost">Shorter battery life on laptops.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>Power\<wbr>PowerThrottling\<wbr>PowerThrottlingOff = 1</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Turn off Memory Integrity <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-power-throttling">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-memory-integrity" data-preset="Max" data-cost="Security" data-build="0"><details>
+    <summary>Turn off Memory Integrity <span class="tag security">Lowers security</span></summary>
     <p>Removes virtualization overhead. Often the biggest gain here for CPU-limited games.</p><p class="cost">Less protection against malicious drivers. Some anti-cheats require it on.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>DeviceGuard\<wbr>Scenarios\<wbr>HypervisorEnforcedCodeIntegrity\<wbr>Enabled = 0</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Variable refresh rate for windowed games</summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-memory-integrity">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-vrr-windowed" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Variable refresh rate for windowed games </summary>
     <p>Lets G-Sync and FreeSync screens match the frame rate in games that lack support for it.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>DirectX\<wbr>UserGpuPreferences\<wbr>DirectXUserGlobalSettings: VRROptimizeEnable=1</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off Filter Keys and Toggle Keys shortcuts</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-vrr-windowed">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-key-shortcuts" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off Filter Keys and Toggle Keys shortcuts </summary>
     <p>Holding Shift or Num Lock no longer opens a pop-up during a game.</p>
-    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>Keyboard Response\<wbr>Flags = "122"</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>ToggleKeys\<wbr>Flags = "58"</code></li></ul>
-    <p>Preset: Recommended. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Stop controllers opening Game Bar</summary>
+    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>Keyboard Response\<wbr>Flags = &quot;122&quot;</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Accessibility\<wbr>ToggleKeys\<wbr>Flags = &quot;58&quot;</code></li></ul>
+    <p>Preset: Recommended. Sign out to finish.</p><p><a class="share" href="#tweak-key-shortcuts">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-controller-guide" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Stop controllers opening Game Bar </summary>
     <p>The Xbox button no longer pops up Game Bar. Handy with Steam.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>GameBar\<wbr>UseNexusForGameBarEnabled = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off fullscreen optimizations <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-controller-guide">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-fullscreen-opt" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off fullscreen optimizations <span class="tag small">Small downside</span></summary>
     <p>Older fullscreen games take full control of the screen. Try it if one stutters.</p><p class="cost">Slower Alt+Tab. Many games run just as well with it on.</p>
     <ul><li><code>HKCU\<wbr>System\<wbr>GameConfigStore\<wbr>GameDVR_FSEBehaviorMode = 2</code></li><li><code>HKCU\<wbr>System\<wbr>GameConfigStore\<wbr>GameDVR_HonorUserFSEBehaviorMode = 1</code></li><li><code>HKCU\<wbr>System\<wbr>GameConfigStore\<wbr>GameDVR_DXGIHonorFSEWindowsCompatible = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off multiplane overlay <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-fullscreen-opt">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-mpo" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off multiplane overlay <span class="tag small">Small downside</span></summary>
     <p>A fix for flickering, black flashes or stutter on some GPUs, mostly with several screens.</p><p class="cost">Can add latency in windowed games. Use it only if you have the problem. Not every Windows build obeys it.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>Dwm\<wbr>OverlayTestMode = 5</code></li><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>GraphicsDrivers\<wbr>DisableOverlays = 1</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>System-wide timer resolution <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-mpo">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-global-timer" data-preset="Optional" data-cost="Battery" data-build="22000"><details>
+    <summary>System-wide timer resolution <span class="tag battery">Uses more battery</span></summary>
     <p>One program's precise timer applies to all programs again, like before Windows 10 2004.</p><p class="cost">Uses more power. Most games see no difference.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>Session Manager\<wbr>kernel\<wbr>GlobalTimerResolutionRequests = 1</code></li></ul>
-    <p>In neither preset. Windows 11. Restart to finish.</p></details></li><li class="tweak"><details><summary>USB devices stay awake <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Windows 11. Restart to finish.</p><p><a class="share" href="#tweak-global-timer">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-usb-suspend" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>USB devices stay awake <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Windows no longer puts idle USB devices to sleep, which can make a mouse, headset or controller cut out.</p><p class="cost">Shorter battery life.</p>
     <ul><li><code>Active power plan: USB selective suspend = Off</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>PCI Express power saving off <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-usb-suspend">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-pcie-power" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>PCI Express power saving off <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The connection to the graphics card and SSD stays at full speed.</p><p class="cost">Shorter battery life.</p>
     <ul><li><code>Active power plan: PCI Express link power saving = Off</code></li></ul>
-    <p>Preset: Max performance.</p></details></li></ul></section><section class="group" data-area="Graphics"><h3>Graphics card</h3><ul><li class="tweak"><details><summary>NVIDIA: Prefer maximum performance <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-pcie-power">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Graphics"><h3>Graphics card</h3><ul><li class="tweak" id="tweak-nv-power" data-preset="Optional" data-cost="Battery" data-build="0"><details>
+    <summary>NVIDIA: Prefer maximum performance <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Holds the card at high clocks in games, so it doesn't slow down in light scenes and stutter back up.</p><p class="cost">More power and heat while a game runs.</p>
     <ul><li><code>NVIDIA Control Panel, global: Power management mode = Prefer maximum performance</code></li></ul>
-    <p>In the NVIDIA pack.</p></details></li><li class="tweak"><details><summary>NVIDIA: Low latency mode <span class="tag">Has a catch</span></summary>
+    <p>In the NVIDIA pack.</p><p><a class="share" href="#tweak-nv-power">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-nv-latency" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>NVIDIA: Low latency mode <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Queues one frame instead of several, so what you see is closer to what you just did.</p><p class="cost">Can cost a little FPS when the CPU is the limit. Games with Reflex already do this better.</p>
     <ul><li><code>NVIDIA Control Panel, global: Maximum pre-rendered frames = 1</code></li></ul>
-    <p>In the NVIDIA pack.</p></details></li><li class="tweak"><details><summary>NVIDIA: Texture filtering for speed <span class="tag">Has a catch</span></summary>
+    <p>In the NVIDIA pack.</p><p><a class="share" href="#tweak-nv-latency">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-nv-texture" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>NVIDIA: Texture filtering for speed <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The driver spends less work on smoothing textures.</p><p class="cost">Slightly less sharp ground and walls in the distance.</p>
     <ul><li><code>NVIDIA Control Panel, global: Texture filtering quality = High performance</code></li><li><code>NVIDIA Control Panel, global: Anisotropic sample optimization = On</code></li></ul>
-    <p>In the NVIDIA pack.</p></details></li><li class="tweak"><details><summary>NVIDIA: Unlimited shader cache <span class="tag">Has a catch</span></summary>
+    <p>In the NVIDIA pack.</p><p><a class="share" href="#tweak-nv-texture">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-nv-cache" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>NVIDIA: Unlimited shader cache <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Keeps compiled shaders instead of throwing old ones away, so games compile and stutter less often.</p><p class="cost">Can grow to many gigabytes on the system drive.</p>
     <ul><li><code>NVIDIA Control Panel, global: Shader cache size = Unlimited</code></li></ul>
-    <p>In the NVIDIA pack.</p></details></li><li class="tweak"><details><summary>NVIDIA: Turn off NVIDIA telemetry</summary>
+    <p>In the NVIDIA pack.</p><p><a class="share" href="#tweak-nv-cache">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-nv-telemetry" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>NVIDIA: Turn off NVIDIA telemetry  <span class="soon">Coming in 0.5</span></summary>
     <p>Opts out of usage reports and stops the old telemetry service if your driver still has it.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>NVIDIA Corporation\<wbr>NvControlPanel2\<wbr>Client\<wbr>OptInOrOutPreference = 0</code></li><li><code>Service NvTelemetryContainer: disabled</code></li></ul>
-    <p>In the NVIDIA pack.</p></details></li><li class="tweak"><details><summary>NVIDIA: Lock the highest clocks all the time <span class="tag">Has a catch</span></summary>
+    <p>In the NVIDIA pack.</p><p><a class="share" href="#tweak-nv-telemetry">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-nv-pstate" data-preset="Optional" data-cost="Battery" data-build="0"><details>
+    <summary>NVIDIA: Lock the highest clocks all the time <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Never lets the card drop to a lower power state, not even on the desktop.</p><p class="cost">Much higher idle power and heat. Not documented by NVIDIA, and some cards ignore it.</p>
     <ul><li><code>NVIDIA card, driver key: DisableDynamicPstate = 1</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>AMD: Turn off ultra low power state <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-nv-pstate">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-amd-ulps" data-preset="Optional" data-cost="Battery" data-build="0"><details>
+    <summary>AMD: Turn off ultra low power state <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Stops the card from going into deep sleep. Fixes slow wake-ups, black screens and unstable overclocks.</p><p class="cost">Slightly higher idle power.</p>
     <ul><li><code>AMD card, driver key: EnableUlps = 0</code></li></ul>
-    <p>In the AMD pack. Restart to finish.</p></details></li><li class="tweak"><details><summary>AMD: Texture filtering for speed <span class="tag">Has a catch</span></summary>
+    <p>In the AMD pack. Restart to finish.</p><p><a class="share" href="#tweak-amd-ulps">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-amd-texture" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>AMD: Texture filtering for speed <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The driver spends less work on smoothing textures.</p><p class="cost">Slightly less sharp ground and walls in the distance.</p>
     <ul><li><code>AMD card settings, driver key: TFQ = 3200</code></li></ul>
-    <p>In the AMD pack. Restart to finish.</p></details></li><li class="tweak"><details><summary>AMD: Shader cache always on</summary>
+    <p>In the AMD pack. Restart to finish.</p><p><a class="share" href="#tweak-amd-texture">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-amd-cache" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>AMD: Shader cache always on  <span class="soon">Coming in 0.5</span></summary>
     <p>Keeps compiled shaders for every game, not only the ones AMD picked, so games stutter less often.</p>
     <ul><li><code>AMD card settings, driver key: ShaderCache = 3200</code></li></ul>
-    <p>In the AMD pack. Restart to finish.</p></details></li><li class="tweak"><details><summary>AMD: Turn off AMD's User Experience Program</summary>
+    <p>In the AMD pack. Restart to finish.</p><p><a class="share" href="#tweak-amd-cache">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-amd-telemetry" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>AMD: Turn off AMD's User Experience Program  <span class="soon">Coming in 0.5</span></summary>
     <p>Stops the program that collects and uploads usage data.</p>
     <ul><li><code>Service AUEPLauncher: disabled</code></li><li><code>Scheduled task \<wbr>StartAUEP: disabled</code></li></ul>
-    <p>In the AMD pack.</p></details></li><li class="tweak"><details><summary>Intel: Maximum performance for Intel graphics <span class="tag">Has a catch</span></summary>
+    <p>In the AMD pack.</p><p><a class="share" href="#tweak-amd-telemetry">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-intel-power" data-preset="Optional" data-cost="Battery" data-build="0"><details>
+    <summary>Intel: Maximum performance for Intel graphics <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Lets built-in Intel graphics run at full speed in the active power plan.</p><p class="cost">Shorter battery life. Intel's own app can set it back.</p>
     <ul><li><code>Active power plan: Intel graphics = Maximum performance</code></li></ul>
-    <p>In the Intel pack.</p></details></li><li class="tweak"><details><summary>Intel: Turn off adaptive dimming <span class="tag">Has a catch</span></summary>
+    <p>In the Intel pack.</p><p><a class="share" href="#tweak-intel-power">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-intel-dimming" data-preset="Optional" data-cost="Battery" data-build="0"><details>
+    <summary>Intel: Turn off adaptive dimming <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Stops the laptop screen from changing brightness and contrast with what is on it.</p><p class="cost">Slightly shorter battery life.</p>
     <ul><li><code>Intel graphics, driver key: FeatureTestControl, bit 0x10 on</code></li></ul>
-    <p>In the Intel pack. Restart to finish.</p></details></li><li class="tweak"><details><summary>Intel: Turn off Intel's Computing Improvement Program</summary>
+    <p>In the Intel pack. Restart to finish.</p><p><a class="share" href="#tweak-intel-dimming">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-intel-telemetry" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Intel: Turn off Intel's Computing Improvement Program  <span class="soon">Coming in 0.5</span></summary>
     <p>Stops the services that collect usage data. They are also known for using CPU in the background.</p>
     <ul><li><code>Service ESRV_SVC_QUEENCREEK: disabled</code></li><li><code>Service USER_ESRV_SVC_QUEENCREEK: disabled</code></li><li><code>Service SystemUsageReportSvc_QUEENCREEK: disabled</code></li></ul>
-    <p>In the Intel pack.</p></details></li></ul></section><section class="group" data-area="Network"><h3>Network</h3><ul><li class="tweak"><details><summary>Keep network adapters awake <span class="tag">Has a catch</span></summary>
+    <p>In the Intel pack.</p><p><a class="share" href="#tweak-intel-telemetry">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Network"><h3>Network</h3><ul><li class="tweak" id="tweak-net-sleep" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>Keep network adapters awake <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Windows no longer turns off Wi-Fi or Ethernet to save power, which can cause drops and lag spikes.</p><p class="cost">Shorter battery life. The PC can't be woken over the network.</p>
     <ul><li><code>Network adapter, driver key: PnPCapabilities = 24</code></li><li><code>Network adapter, driver key: *SelectiveSuspend = 0</code></li><li><code>Network adapter, driver key: *DeviceSleepOnDisconnect = 0</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Wi-Fi at full power <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-net-sleep">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-wifi-power" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>Wi-Fi at full power <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The Wi-Fi card stays at full power in the active power plan. Changes most on battery, because it is usually like this when plugged in.</p><p class="cost">Shorter battery life.</p>
     <ul><li><code>Active power plan: Wireless adapter = Maximum performance</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>Wi-Fi driver power saving off <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-net-wifi-power">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-wifi-driver" data-preset="Max" data-cost="Battery" data-build="0"><details>
+    <summary>Wi-Fi driver power saving off <span class="tag battery">Uses more battery</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Keeps all antennas listening and delivers packets right away instead of in batches.</p><p class="cost">Shorter battery life. Which settings exist depends on your Wi-Fi card.</p>
     <ul><li><code>Network adapter, driver key: MIMOPowerSaveMode = 3</code></li><li><code>Network adapter, driver key: uAPSDSupport = 0</code></li><li><code>Network adapter, driver key: *PacketCoalescing = 0</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Stop looking for other access points <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-net-wifi-driver">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-roaming" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Stop looking for other access points <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The Wi-Fi card stays on its current access point instead of scanning for a better one, which can cause ping spikes.</p><p class="cost">Bad if you walk around: it holds on to a weak signal. Intel cards only.</p>
     <ul><li><code>Network adapter, driver key: RoamAggressiveness = 0</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Ethernet power saving off</summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-net-roaming">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-eee" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>Ethernet power saving off  <span class="soon">Coming in 0.5</span></summary>
     <p>Turns off Energy Efficient Ethernet and Green Ethernet, a known cause of short drops on some routers.</p>
     <ul><li><code>Network adapter, driver key: *EEE = 0</code></li><li><code>Network adapter, driver key: EnableGreenEthernet = 0</code></li><li><code>Network adapter, driver key: EEELinkAdvertisement = 0</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>No network throttling during sound and video</summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-net-eee">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-throttling" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>No network throttling during sound and video  <span class="soon">Coming in 0.5</span></summary>
     <p>Windows limits network traffic while something plays. This lifts the limit.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows NT\<wbr>CurrentVersion\<wbr>Multimedia\<wbr>SystemProfile\<wbr>NetworkThrottlingIndex = -1</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Handle every packet at once <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-net-throttling">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-interrupts" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Handle every packet at once <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The adapter stops grouping packets before it tells the CPU, which saves a fraction of a millisecond.</p><p class="cost">More CPU work. Fast downloads can lower your FPS on a weak CPU.</p>
     <ul><li><code>Network adapter, driver key: *InterruptModeration = 0</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Don't bundle traffic in the adapter <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-net-interrupts">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-offload" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Don't bundle traffic in the adapter <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>The adapter passes data on as it comes instead of collecting bigger pieces first.</p><p class="cost">More CPU work during fast downloads and uploads. The gain is tiny on a modern PC.</p>
     <ul><li><code>Network adapter, driver key: *LsoV2IPv4 = 0</code></li><li><code>Network adapter, driver key: *LsoV2IPv6 = 0</code></li><li><code>Network adapter, driver key: *RscIPv4 = 0</code></li><li><code>Network adapter, driver key: *RscIPv6 = 0</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Send small TCP packets right away <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-net-offload">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-net-nagle" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Send small TCP packets right away <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Windows stops waiting to bundle small packets and confirmations.</p><p class="cost">Only helps games that use TCP, such as some MMOs. Most shooters use UDP and won't notice.</p>
     <ul><li><code>Network connection, driver key: TcpAckFrequency = 1</code></li><li><code>Network connection, driver key: TCPNoDelay = 1</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Don't share updates with other PCs</summary>
-    <p>Stops Windows from using your upload bandwidth to send updates to strangers.</p>
-    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>DeliveryOptimization\<wbr>DODownloadMode = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li></ul></section><section class="group" data-area="Processes"><h3>Processes</h3><ul><li class="tweak"><details><summary>Group Windows services together <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-net-nagle">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Processes"><h3>Processes</h3><ul><li class="tweak" id="tweak-proc-group" data-preset="Max" data-cost="Small" data-build="0"><details>
+    <summary>Group Windows services together <span class="tag small">Small downside</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Services share processes like they did before Windows 10 1703. This is the big one: often dozens fewer processes and some memory back.</p><p class="cost">If one service crashes, the others in its group stop too.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>SvcHostSplitThresholdInKB = 2147483647</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Reserve less CPU for background work</summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-proc-group">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-reserve" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>Reserve less CPU for background work  <span class="soon">Coming in 0.5</span></summary>
     <p>Games and sound that use the Windows multimedia scheduler get 90% of the CPU instead of 80%.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows NT\<wbr>CurrentVersion\<wbr>Multimedia\<wbr>SystemProfile\<wbr>SystemResponsiveness = 10</code></li></ul>
-    <p>Preset: Max performance. Restart to finish.</p></details></li><li class="tweak"><details><summary>Turn off services almost nobody uses <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance. Restart to finish.</p><p><a class="share" href="#tweak-proc-reserve">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-rare" data-preset="Max" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off services almost nobody uses <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Fax, shop demo mode, Insider builds, Wallet and repairing shortcuts to moved files.</p><p class="cost">You can't join the Windows Insider Program until you turn it off again.</p>
     <ul><li><code>Service Fax: disabled</code></li><li><code>Service RetailDemo: disabled</code></li><li><code>Service wisvc: disabled</code></li><li><code>Service WalletService: disabled</code></li><li><code>Service TrkWks: disabled</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>Turn off Xbox services <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-proc-rare">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-xbox" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off Xbox services <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Fewer services if you only play on Steam, Epic or similar.</p><p class="cost">Breaks Game Pass, Xbox sign-in, cloud saves and some Xbox accessories.</p>
     <ul><li><code>Service XblAuthManager: disabled</code></li><li><code>Service XblGameSave: disabled</code></li><li><code>Service XboxNetApiSvc: disabled</code></li><li><code>Service XboxGipSvc: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off Bluetooth <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-proc-xbox">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-bluetooth" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off Bluetooth <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Fewer services if you have no Bluetooth devices.</p><p class="cost">Bluetooth headsets, controllers, mice and keyboards stop working.</p>
     <ul><li><code>Service bthserv: disabled</code></li><li><code>Service BTAGService: disabled</code></li><li><code>Service BthAvctpSvc: disabled</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Turn off smart card services <span class="tag">Has a catch</span></summary>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-proc-bluetooth">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-smartcard" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off smart card services <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Fewer services if you never sign in with a card.</p><p class="cost">Smart cards and some security keys and ID card readers stop working.</p>
     <ul><li><code>Service SCardSvr: disabled</code></li><li><code>Service ScDeviceEnum: disabled</code></li><li><code>Service SCPolicySvc: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off sensor services <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-proc-smartcard">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-proc-sensors" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off sensor services <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
     <p>Fewer services on a desktop PC.</p><p class="cost">No automatic rotation or brightness on laptops and tablets.</p>
     <ul><li><code>Service SensrSvc: disabled</code></li><li><code>Service SensorService: disabled</code></li><li><code>Service SensorDataService: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off search indexing <span class="tag">Has a catch</span></summary>
-    <p>Ends background indexing. Worth it on slow disks or weak CPUs.</p><p class="cost">File search gets much slower, and so does Outlook search.</p>
-    <ul><li><code>Service WSearch: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off SysMain <span class="tag">Has a catch</span></summary>
-    <p>Stops preloading apps into memory. Can help with constant disk use on hard drives.</p><p class="cost">Apps may open slower. Rarely helps on an SSD.</p>
-    <ul><li><code>Service SysMain: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off the print spooler <span class="tag">Has a catch</span></summary>
-    <p>One less service if you never print.</p><p class="cost">Printing stops working, including Print to PDF.</p>
-    <ul><li><code>Service Spooler: disabled</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off the offline maps service</summary>
-    <p>Stops update checks for maps that hardly anyone downloads.</p>
-    <ul><li><code>Service MapsBroker: disabled</code></li></ul>
-    <p>Preset: Recommended.</p></details></li></ul></section><section class="group" data-area="Privacy"><h3>Privacy</h3><ul><li class="tweak"><details><summary>Minimum diagnostic data</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-proc-sensors">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Privacy"><h3>Privacy</h3><ul><li class="tweak" id="tweak-telemetry" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Minimum diagnostic data </summary>
     <p>Sets diagnostic data to the lowest level your edition allows and turns off the service that sends it.</p>
-    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>DataCollection\<wbr>AllowTelemetry = 0</code></li><li><code>Service DiagTrack: disabled</code></li><li><code>Service dmwappushservice: disabled</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off telemetry tasks</summary>
+    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>DataCollection\<wbr>AllowTelemetry = 0</code></li><li><code>Service DiagTrack: disabled</code></li></ul>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-telemetry">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-telemetry-tasks" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off telemetry tasks </summary>
     <p>Stops the compatibility scan and usage reports, which are known for sudden CPU and disk load.</p>
     <ul><li><code>Scheduled task \<wbr>Microsoft\<wbr>Windows\<wbr>Application Experience\<wbr>Microsoft Compatibility Appraiser: disabled</code></li><li><code>Scheduled task \<wbr>Microsoft\<wbr>Windows\<wbr>Customer Experience Improvement Program\<wbr>Consolidator: disabled</code></li><li><code>Scheduled task \<wbr>Microsoft\<wbr>Windows\<wbr>Customer Experience Improvement Program\<wbr>UsbCeip: disabled</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off ads and suggestions</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-telemetry-tasks">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-ads" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off ads and suggestions </summary>
     <p>No suggested apps, tips, lock screen ads or silently installed games.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>AdvertisingInfo\<wbr>Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Privacy\<wbr>TailoredExperiencesWithDiagnosticDataEnabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SilentInstalledAppsEnabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SystemPaneSuggestionsEnabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SoftLandingEnabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-310093Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-338387Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-338388Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-338389Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-338393Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-353694Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>ContentDeliveryManager\<wbr>SubscribedContent-353696Enabled = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off web results in Start</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-ads">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-web-search" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off web results in Start </summary>
     <p>Start search shows only your apps, files and settings, and responds faster.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>Explorer\<wbr>DisableSearchBoxSuggestions = 1</code></li></ul>
-    <p>Preset: Recommended. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Turn off activity history</summary>
+    <p>Preset: Recommended. Restart Explorer to see it.</p><p><a class="share" href="#tweak-web-search">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-activity" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off activity history </summary>
     <p>Windows stops collecting which apps and files you open.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>System\<wbr>PublishUserActivities = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>System\<wbr>UploadUserActivities = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off Recall snapshots</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-activity">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-recall" data-preset="Recommended" data-cost="None" data-build="26100"><details>
+    <summary>Turn off Recall snapshots </summary>
     <p>Blocks the Windows AI feature that saves pictures of your screen.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>WindowsAI\<wbr>DisableAIDataAnalysis = 1</code></li></ul>
-    <p>Preset: Recommended. Windows 11 24H2 or later. Restart to finish.</p></details></li><li class="tweak"><details><summary>Turn off Start and Explorer promotions</summary>
+    <p>Preset: Recommended. Windows 11 24H2 or later. Restart to finish.</p><p><a class="share" href="#tweak-recall">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-start-ads" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off Start and Explorer promotions </summary>
     <p>No recommended apps in Start, OneDrive ads in Explorer or Microsoft account nags.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>Start_IrisRecommendations = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>Start_AccountNotifications = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>ShowSyncProviderNotifications = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>SystemSettings\<wbr>AccountNotifications\<wbr>EnableAccountNotifications = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>UserProfileEngagement\<wbr>ScoobeSystemSettingEnabled = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off search highlights</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-start-ads">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-search-highlights" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off search highlights </summary>
     <p>Removes the daily pictures and trending topics from Windows search.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>SearchSettings\<wbr>IsDynamicSearchBoxEnabled = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>No search history on this device</summary>
-    <p>Windows search stops remembering what you looked for.</p>
-    <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>SearchSettings\<wbr>IsDeviceSearchHistoryEnabled = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Don't collect typing and handwriting</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-search-highlights">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-typing-data" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Don't collect typing and handwriting </summary>
     <p>Windows stops building a personal dictionary from what you type and sending samples.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Input\<wbr>TIPC\<wbr>Enabled = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>InputPersonalization\<wbr>RestrictImplicitTextCollection = 1</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>InputPersonalization\<wbr>RestrictImplicitInkCollection = 1</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>InputPersonalization\<wbr>TrainedDataStore\<wbr>HarvestContacts = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Personalization\<wbr>Settings\<wbr>AcceptedPrivacyPolicy = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>No feedback requests</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-typing-data">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-feedback" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>No feedback requests </summary>
     <p>Windows stops asking what you think of it.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Siuf\<wbr>Rules\<wbr>NumberOfSIUFInPeriod = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Hide your language list from websites</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-feedback">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-language-list" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Hide your language list from websites </summary>
     <p>One less detail that sites can use to recognize you.</p>
     <ul><li><code>HKCU\<wbr>Control Panel\<wbr>International\<wbr>User Profile\<wbr>HttpAcceptLanguageOptOut = 1</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off Remote Assistance</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-language-list">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-remote-assistance" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off Remote Assistance </summary>
     <p>Blocks the old remote help feature. Remote Desktop and Quick Assist are separate.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>Remote Assistance\<wbr>fAllowToGetHelp = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>Turn off online speech recognition <span class="tag">Has a catch</span></summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-remote-assistance">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-speech" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off online speech recognition <span class="tag feature">Turns off a feature</span></summary>
     <p>Your voice is no longer sent to Microsoft for recognition.</p><p class="cost">Voice typing with Win+H stops working.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Speech_OneCore\<wbr>Settings\<wbr>OnlineSpeechPrivacy\<wbr>HasAccepted = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Don't track app launches <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-speech">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-app-tracking" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Don't track app launches <span class="tag feature">Turns off a feature</span></summary>
     <p>Windows stops counting which apps you start.</p><p class="cost">Start can no longer show your most used apps.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>Start_TrackProgs = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off location <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-app-tracking">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-location" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off location <span class="tag feature">Turns off a feature</span></summary>
     <p>No app or website can ask Windows where you are.</p><p class="cost">Breaks Find my device, automatic time zone and local weather.</p>
-    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>CapabilityAccessManager\<wbr>ConsentStore\<wbr>location\<wbr>Value = "Deny"</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off error reporting <span class="tag">Has a catch</span></summary>
+    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>CapabilityAccessManager\<wbr>ConsentStore\<wbr>location\<wbr>Value = &quot;Deny&quot;</code></li></ul>
+    <p>In no preset.</p><p><a class="share" href="#tweak-location">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-error-reporting" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off error reporting <span class="tag small">Small downside</span></summary>
     <p>Crash details stay on your PC.</p><p class="cost">Crashes leave less information to troubleshoot with.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>Windows Error Reporting\<wbr>Disabled = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Quieter Edge <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-error-reporting">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-edge-extras" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Quieter Edge <span class="tag small">Small downside</span></summary>
     <p>Turns off the sidebar, shopping pop-ups, tips and ad personalization in Edge.</p><p class="cost">Edge says it is managed by your organization.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>HubsSidebarEnabled = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>EdgeShoppingAssistantEnabled = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>ShowRecommendationsEnabled = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>PersonalizationReportingEnabled = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off Click to Do</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-edge-extras">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-click-to-do" data-preset="Optional" data-cost="None" data-build="26100"><details>
+    <summary>Turn off Click to Do </summary>
     <p>Removes the AI actions that read what is on your screen.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>WindowsAI\<wbr>DisableClickToDo = 1</code></li></ul>
-    <p>In neither preset. Windows 11 24H2 or later. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Turn off AI in Notepad and Paint</summary>
+    <p>In no preset. Windows 11 24H2 or later. Sign out to finish.</p><p><a class="share" href="#tweak-click-to-do">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-app-ai" data-preset="Optional" data-cost="None" data-build="22621"><details>
+    <summary>Turn off AI in Notepad and Paint </summary>
     <p>Removes the writing and image generation buttons.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>WindowsNotepad\<wbr>DisableAIFeatures = 1</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Policies\<wbr>Paint\<wbr>DisableCocreator = 1</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Policies\<wbr>Paint\<wbr>DisableGenerativeFill = 1</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Policies\<wbr>Paint\<wbr>DisableImageCreator = 1</code></li></ul>
-    <p>In neither preset. Windows 11 22H2 or later.</p></details></li></ul></section><section class="group" data-area="Background"><h3>Background</h3><ul><li class="tweak"><details><summary>Turn off Widgets</summary>
+    <p>In no preset. Windows 11 22H2 or later.</p><p><a class="share" href="#tweak-app-ai">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-search-history" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>No search history on this device  <span class="soon">Coming in 0.5</span></summary>
+    <p>Windows search stops remembering what you looked for.</p>
+    <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>SearchSettings\<wbr>IsDeviceSearchHistoryEnabled = 0</code></li></ul>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-search-history">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Background"><h3>Background</h3><ul><li class="tweak" id="tweak-widgets" data-preset="Recommended" data-cost="None" data-build="22000"><details>
+    <summary>Turn off Widgets </summary>
     <p>Removes the news and weather board along with the browser processes behind it.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Dsh\<wbr>AllowNewsAndInterests = 0</code></li></ul>
-    <p>Preset: Recommended. Windows 11. Restart to finish.</p></details></li><li class="tweak"><details><summary>Stop Edge running in the background <span class="tag">Has a catch</span></summary>
+    <p>Preset: Recommended. Windows 11. Restart to finish.</p><p><a class="share" href="#tweak-widgets">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-edge-background" data-preset="Recommended" data-cost="Small" data-build="0"><details>
+    <summary>Stop Edge running in the background <span class="tag small">Small downside</span></summary>
     <p>Edge no longer preloads at sign-in or stays in memory after you close it.</p><p class="cost">Edge says it is managed by your organization.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>StartupBoostEnabled = 0</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Edge\<wbr>BackgroundModeEnabled = 0</code></li></ul>
-    <p>Preset: Recommended.</p></details></li><li class="tweak"><details><summary>No startup app delay</summary>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-edge-background">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-delivery-opt" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Don't share updates with other PCs </summary>
+    <p>Stops Windows from using your upload bandwidth to send updates to strangers.</p>
+    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>DeliveryOptimization\<wbr>DODownloadMode = 0</code></li></ul>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-delivery-opt">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-startup-delay" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>No startup app delay </summary>
     <p>Startup apps launch right after sign-in instead of being held back.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Serialize\<wbr>StartupDelayInMSec = 0</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>Block Store apps in the background <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-startup-delay">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-background-apps" data-preset="Max" data-cost="Feature" data-build="0"><details>
+    <summary>Block Store apps in the background <span class="tag feature">Turns off a feature</span></summary>
     <p>Store apps run only while they are open.</p><p class="cost">Notifications from closed Store apps stop, including alarms and mail.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>AppPrivacy\<wbr>LetAppsRunInBackground = 2</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>Turn off Fast Startup <span class="tag">Has a catch</span></summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-background-apps">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-fast-startup" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off Fast Startup <span class="tag small">Small downside</span></summary>
     <p>Shutting down becomes a real shutdown, which fixes many odd driver problems.</p><p class="cost">Slightly slower cold boot.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>Session Manager\<wbr>Power\<wbr>HiberbootEnabled = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Faster shutdown <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-fast-startup">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-search-index" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off search indexing <span class="tag small">Small downside</span></summary>
+    <p>Ends background indexing. Worth it on slow disks or weak CPUs.</p><p class="cost">File search gets much slower, and so does Outlook search.</p>
+    <ul><li><code>Service WSearch: disabled</code></li></ul>
+    <p>In no preset.</p><p><a class="share" href="#tweak-search-index">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-sysmain" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Turn off SysMain <span class="tag small">Small downside</span></summary>
+    <p>Stops preloading apps into memory. Can help with constant disk use on hard drives.</p><p class="cost">Apps may open slower. Rarely helps on an SSD.</p>
+    <ul><li><code>Service SysMain: disabled</code></li></ul>
+    <p>In no preset.</p><p><a class="share" href="#tweak-sysmain">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-print-spooler" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off the print spooler <span class="tag feature">Turns off a feature</span></summary>
+    <p>One less service if you never print.</p><p class="cost">Printing stops working, including Print to PDF.</p>
+    <ul><li><code>Service Spooler: disabled</code></li></ul>
+    <p>In no preset.</p><p><a class="share" href="#tweak-print-spooler">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-offline-maps" data-preset="Recommended" data-cost="None" data-build="0"><details>
+    <summary>Turn off the offline maps service </summary>
+    <p>Stops update checks for maps that hardly anyone downloads.</p>
+    <ul><li><code>Service MapsBroker: disabled</code></li></ul>
+    <p>Preset: Recommended.</p><p><a class="share" href="#tweak-offline-maps">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-fast-shutdown" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Faster shutdown <span class="tag feature">Turns off a feature</span></summary>
     <p>Closes hung apps and services after 2 seconds instead of 5 or more.</p><p class="cost">Apps close without asking, so unsaved work is lost if you forget to save.</p>
-    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>AutoEndTasks = "1"</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>WaitToKillAppTimeout = "2000"</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>HungAppTimeout = "2000"</code></li><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>WaitToKillServiceTimeout = "2000"</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li><li class="tweak"><details><summary>Turn off hibernation <span class="tag">Has a catch</span></summary>
+    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>AutoEndTasks = &quot;1&quot;</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>WaitToKillAppTimeout = &quot;2000&quot;</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>HungAppTimeout = &quot;2000&quot;</code></li><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>WaitToKillServiceTimeout = &quot;2000&quot;</code></li></ul>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-fast-shutdown">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-hibernation" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off hibernation <span class="tag feature">Turns off a feature</span></summary>
     <p>Deletes the hibernation file, which frees several gigabytes on the system drive.</p><p class="cost">No hibernate or Fast Startup. A laptop that runs empty while asleep loses open work.</p>
     <ul><li><code>powercfg /hibernate off</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Turn off automatic maintenance <span class="tag">Has a catch</span></summary>
-    <p>Stops the daily scans and clean-ups that can start while the PC is idle.</p><p class="cost">Drives are no longer optimized on schedule, so run Optimize Drives yourself now and then.</p>
-    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows NT\<wbr>CurrentVersion\<wbr>Schedule\<wbr>Maintenance\<wbr>MaintenanceDisabled = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>No drivers from Windows Update <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-hibernation">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-driver-updates" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>No drivers from Windows Update <span class="tag feature">Turns off a feature</span></summary>
     <p>Stops Windows from replacing the GPU driver you installed.</p><p class="cost">You have to update all drivers yourself.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>WindowsUpdate\<wbr>ExcludeWUDriversInQualityUpdate = 1</code></li></ul>
-    <p>In neither preset.</p></details></li></ul></section><section class="group" data-area="Look"><h3>Look and feel</h3><ul><li class="tweak"><details><summary>Turn off transparency</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-driver-updates">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-maintenance" data-preset="Optional" data-cost="Feature" data-build="0"><details>
+    <summary>Turn off automatic maintenance <span class="tag feature">Turns off a feature</span> <span class="soon">Coming in 0.5</span></summary>
+    <p>Stops the daily scans and clean-ups that can start while the PC is idle.</p><p class="cost">Drives are no longer optimized on schedule, so run Optimize Drives yourself now and then.</p>
+    <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows NT\<wbr>CurrentVersion\<wbr>Schedule\<wbr>Maintenance\<wbr>MaintenanceDisabled = 1</code></li></ul>
+    <p>In no preset.</p><p><a class="share" href="#tweak-maintenance">Copy link to this tweak</a></p></details></li></ul></section><section class="group" data-area="Look"><h3>Look and feel</h3><ul><li class="tweak" id="tweak-transparency" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>Turn off transparency </summary>
     <p>Solid taskbar and menus. Saves some GPU work.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Themes\<wbr>Personalize\<wbr>EnableTransparency = 0</code></li></ul>
-    <p>Preset: Max performance.</p></details></li><li class="tweak"><details><summary>Turn off window animations</summary>
+    <p>Preset: Max performance.</p><p><a class="share" href="#tweak-transparency">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-animations" data-preset="Max" data-cost="None" data-build="0"><details>
+    <summary>Turn off window animations </summary>
     <p>Windows and menus appear at once instead of sliding in.</p>
-    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>WindowMetrics\<wbr>MinAnimate = "0"</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>TaskbarAnimations = 0</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>MenuShowDelay = "0"</code></li></ul>
-    <p>Preset: Max performance. Sign out to finish.</p></details></li><li class="tweak"><details><summary>Dark mode</summary>
+    <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>WindowMetrics\<wbr>MinAnimate = &quot;0&quot;</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>TaskbarAnimations = 0</code></li><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>MenuShowDelay = &quot;0&quot;</code></li></ul>
+    <p>Preset: Max performance. Sign out to finish.</p><p><a class="share" href="#tweak-animations">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-dark-mode" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Dark mode </summary>
     <p>Dark theme for Windows and apps.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Themes\<wbr>Personalize\<wbr>AppsUseLightTheme = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Themes\<wbr>Personalize\<wbr>SystemUsesLightTheme = 0</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Classic right-click menu <span class="tag">Has a catch</span></summary>
-    <p>The full Windows 10 menu, without "Show more options".</p><p class="cost">Not supported by Microsoft, so an update can break it.</p>
-    <ul><li><code>HKCU\<wbr>Software\<wbr>Classes\<wbr>CLSID\<wbr>{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\<wbr>InprocServer32\<wbr>(Default) = ""</code></li><li><code>HKCU\<wbr>Software\<wbr>Classes\<wbr>CLSID\<wbr>{51668040-5e31-4023-bbe3-149163bd80f1}\<wbr>InprocServer32\<wbr>(Default) = ""</code></li></ul>
-    <p>In neither preset. Windows 11. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Start button on the left</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-dark-mode">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-classic-menu" data-preset="Optional" data-cost="Small" data-build="22000"><details>
+    <summary>Classic right-click menu <span class="tag small">Small downside</span></summary>
+    <p>The full Windows 10 menu, without &quot;Show more options&quot;.</p><p class="cost">Not supported by Microsoft, so an update can break it.</p>
+    <ul><li><code>HKCU\<wbr>Software\<wbr>Classes\<wbr>CLSID\<wbr>{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\<wbr>InprocServer32\<wbr>(Default) = &quot;&quot;</code></li><li><code>HKCU\<wbr>Software\<wbr>Classes\<wbr>CLSID\<wbr>{51668040-5e31-4023-bbe3-149163bd80f1}\<wbr>InprocServer32\<wbr>(Default) = &quot;&quot;</code></li></ul>
+    <p>In no preset. Windows 11. Restart Explorer to see it.</p><p><a class="share" href="#tweak-classic-menu">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-taskbar-left" data-preset="Optional" data-cost="None" data-build="22000"><details>
+    <summary>Start button on the left </summary>
     <p>Aligns the taskbar to the left, like Windows 10.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>TaskbarAl = 0</code></li></ul>
-    <p>In neither preset. Windows 11.</p></details></li><li class="tweak"><details><summary>Hide the Task View button</summary>
+    <p>In no preset. Windows 11.</p><p><a class="share" href="#tweak-taskbar-left">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-task-view" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Hide the Task View button </summary>
     <p>Win+Tab still works.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>ShowTaskViewButton = 0</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Hide the taskbar search box</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-task-view">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-search-box" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Hide the taskbar search box </summary>
     <p>Open Start and type to search instead.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Search\<wbr>SearchboxTaskbarMode = 0</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>End Task in the taskbar menu</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-search-box">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-end-task" data-preset="Optional" data-cost="None" data-build="22631"><details>
+    <summary>End Task in the taskbar menu </summary>
     <p>Right-click a frozen app on the taskbar to kill it.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>TaskbarDeveloperSettings\<wbr>TaskbarEndTask = 1</code></li></ul>
-    <p>In neither preset. Windows 11 23H2 or later.</p></details></li><li class="tweak"><details><summary>Show file extensions</summary>
+    <p>In no preset. Windows 11 23H2 or later.</p><p><a class="share" href="#tweak-end-task">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-file-extensions" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Show file extensions </summary>
     <p>See the difference between photo.jpg and photo.jpg.exe.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>HideFileExt = 0</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Show hidden files</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-file-extensions">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-hidden-files" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Show hidden files </summary>
     <p>Shows hidden files and folders in Explorer.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>Hidden = 1</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Open Explorer to This PC</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-hidden-files">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-this-pc" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Open Explorer to This PC </summary>
     <p>Start at your drives instead of Home.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>LaunchTo = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Show seconds in the clock <span class="tag">Has a catch</span></summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-this-pc">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-clock-seconds" data-preset="Optional" data-cost="Small" data-build="0"><details>
+    <summary>Show seconds in the clock <span class="tag small">Small downside</span></summary>
     <p>Adds seconds to the taskbar clock.</p><p class="cost">Uses slightly more power.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>ShowSecondsInSystemClock = 1</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Don't combine taskbar buttons</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-clock-seconds">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-never-combine" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Don't combine taskbar buttons </summary>
     <p>Every window gets its own labeled button.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>TaskbarGlomLevel = 2</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Turn off the snap layout pop-up</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-never-combine">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-snap-flyout" data-preset="Optional" data-cost="None" data-build="22000"><details>
+    <summary>Turn off the snap layout pop-up </summary>
     <p>No layout menu when you point at the maximize button. Dragging to an edge still works.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>EnableSnapAssistFlyout = 0</code></li></ul>
-    <p>In neither preset. Windows 11. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>No suggestions when you snap a window</summary>
+    <p>In no preset. Windows 11. Restart Explorer to see it.</p><p><a class="share" href="#tweak-snap-flyout">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-snap-suggest" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>No suggestions when you snap a window </summary>
     <p>Snapping one window no longer offers others for the free space.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>SnapAssist = 0</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Compact view in Explorer</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-snap-suggest">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-compact-view" data-preset="Optional" data-cost="None" data-build="22000"><details>
+    <summary>Compact view in Explorer </summary>
     <p>Less space between files, like Windows 10.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>Advanced\<wbr>UseCompactMode = 1</code></li></ul>
-    <p>In neither preset. Windows 11.</p></details></li><li class="tweak"><details><summary>Full path in the Explorer title</summary>
+    <p>In no preset. Windows 11.</p><p><a class="share" href="#tweak-compact-view">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-full-path" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Full path in the Explorer title </summary>
     <p>Shows the whole folder path in the title.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>CabinetState\<wbr>FullPath = 1</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Hide recent files and folders</summary>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-full-path">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-recent-files" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Hide recent files and folders </summary>
     <p>Explorer stops listing what you opened lately.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>ShowRecent = 0</code></li><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>ShowFrequent = 0</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Remove Gallery from Explorer</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-recent-files">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-gallery" data-preset="Optional" data-cost="None" data-build="22631"><details>
+    <summary>Remove Gallery from Explorer </summary>
     <p>Takes Gallery out of the sidebar. Your photos stay where they are.</p>
     <ul><li><code>HKCU\<wbr>Software\<wbr>Classes\<wbr>CLSID\<wbr>{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}\<wbr>System.IsPinnedToNameSpaceTree = 0</code></li></ul>
-    <p>In neither preset. Windows 11 23H2 or later. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>No "- Shortcut" in new shortcut names</summary>
+    <p>In no preset. Windows 11 23H2 or later. Restart Explorer to see it.</p><p><a class="share" href="#tweak-gallery">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-shortcut-suffix" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>No &quot;- Shortcut&quot; in new shortcut names </summary>
     <p>New shortcuts keep the original name.</p>
-    <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>NamingTemplates\<wbr>ShortcutNameTemplate = "%s.lnk"</code></li></ul>
-    <p>In neither preset. Restart Explorer to see it.</p></details></li><li class="tweak"><details><summary>Full quality wallpaper</summary>
+    <ul><li><code>HKCU\<wbr>Software\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Explorer\<wbr>NamingTemplates\<wbr>ShortcutNameTemplate = &quot;%s.lnk&quot;</code></li></ul>
+    <p>In no preset. Restart Explorer to see it.</p><p><a class="share" href="#tweak-shortcut-suffix">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-wallpaper-quality" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Full quality wallpaper </summary>
     <p>Windows no longer compresses JPEG wallpapers. Set your wallpaper again afterwards.</p>
     <ul><li><code>HKCU\<wbr>Control Panel\<wbr>Desktop\<wbr>JPEGImportQuality = 100</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>No blur on the sign-in screen</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-wallpaper-quality">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-login-blur" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>No blur on the sign-in screen </summary>
     <p>Keeps the background picture sharp.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Policies\<wbr>Microsoft\<wbr>Windows\<wbr>System\<wbr>DisableAcrylicBackgroundOnLogon = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>No startup sound</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-login-blur">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-startup-sound" data-preset="Optional" data-cost="None" data-build="22000"><details>
+    <summary>No startup sound </summary>
     <p>Your PC starts silently.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Authentication\<wbr>LogonUI\<wbr>BootAnimation\<wbr>DisableStartupSound = 1</code></li><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>EditionOverrides\<wbr>UserSetting_DisableStartupSound = 1</code></li></ul>
-    <p>In neither preset. Windows 11.</p></details></li><li class="tweak"><details><summary>Detailed startup and shutdown messages</summary>
-    <p>Shows what Windows is waiting for instead of only "Please wait".</p>
+    <p>In no preset. Windows 11.</p><p><a class="share" href="#tweak-startup-sound">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-verbose-status" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Detailed startup and shutdown messages </summary>
+    <p>Shows what Windows is waiting for instead of only &quot;Please wait&quot;.</p>
     <ul><li><code>HKLM\<wbr>SOFTWARE\<wbr>Microsoft\<wbr>Windows\<wbr>CurrentVersion\<wbr>Policies\<wbr>System\<wbr>VerboseStatus = 1</code></li></ul>
-    <p>In neither preset.</p></details></li><li class="tweak"><details><summary>Technical details on crash screens</summary>
+    <p>In no preset.</p><p><a class="share" href="#tweak-verbose-status">Copy link to this tweak</a></p></details></li><li class="tweak" id="tweak-crash-details" data-preset="Optional" data-cost="None" data-build="0"><details>
+    <summary>Technical details on crash screens </summary>
     <p>Shows the error parameters, which help when you look up a crash.</p>
     <ul><li><code>HKLM\<wbr>SYSTEM\<wbr>CurrentControlSet\<wbr>Control\<wbr>CrashControl\<wbr>DisplayParameters = 1</code></li></ul>
-    <p>In neither preset. Restart to finish.</p></details></li></ul></section></div>
+    <p>In no preset. Restart to finish.</p><p><a class="share" href="#tweak-crash-details">Copy link to this tweak</a></p></details></li></ul></section>
+      <p class="actions after"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button></p>
     </section>
 
     <section class="more">
       <div>
         <h2 class="up">Also in the box</h2>
         <ul>
-          <li class="up"><strong>Before and after.</strong> Compare processes, memory and background CPU use, measured on your own PC.</li>
-          <li class="up"><strong>Setups.</strong> Save your choices to a file and load them on your other PCs.</li>
           <li class="up"><strong>Startup apps.</strong> Turn off programs that open when you sign in.</li>
-          <li class="up"><strong>Remove apps.</strong> Uninstall any of 40 preinstalled apps, like Clipchamp, Solitaire and Copilot.</li>
+          <li class="up"><strong>Remove apps.</strong> Uninstall any of 30 preinstalled apps, like Clipchamp, Solitaire and Copilot.</li>
           <li class="up"><strong>Clean up.</strong> Clear temporary files, old update downloads and crash dumps.</li>
+          <li class="up"><strong>Before and after.</strong> Compare processes, memory and background CPU use on your own PC. <span class="soon">Coming in 0.5</span></li>
+          <li class="up"><strong>Setups.</strong> Save your choices to a file and load them on your other PCs. <span class="soon">Coming in 0.5</span></li>
         </ul>
       </div>
       <div>
@@ -396,24 +559,41 @@
       </div>
     </section>
 
+    <section class="compare" id="compare">
+      <h2 class="up">Compared with others</h2>
+      <p class="lead up">These are good tools too. This is what their own pages say, checked in December 2026.</p>
+      <div class="scroll up"><table>
+        <thead><tr><td></td><th scope="col">CoreTune</th><th scope="col">WinUtil</th><th scope="col">O&amp;O ShutUp10</th><th scope="col">Sparkle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Open source</th><td>Yes, MIT</td><td>Yes, MIT</td><td>Not stated</td><td>Yes, GPL</td></tr>
+          <tr><th scope="row">Price</th><td>Free</td><td>Free</td><td>Free, or a paid Premium edition</td><td>Not stated</td></tr>
+          <tr><th scope="row">Undo</th><td>Every tweak, to your own earlier value</td><td>Nearly every tweak, not always your exact earlier state</td><td>Yes, also to the state of the first start</td><td>Yes, one or all</td></tr>
+          <tr><th scope="row">Exact settings shown</th><td>Yes, for every tweak</td><td>Yes, in its Tweak Explorer</td><td>Not stated</td><td>In its source code</td></tr>
+          <tr><th scope="row">Telemetry in the app</th><td>None</td><td>None</td><td>Not checked</td><td>Not checked</td></tr>
+          <tr><th scope="row">Best at</th><td>Games, with the downside of each tweak</td><td>Setting up a fresh PC and installing programs</td><td>Privacy settings</td><td>General clean-up</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note up">Sources: <a href="https://winutil.christitus.com/">WinUtil</a>, <a href="https://www.oo-software.com/en/shutup10">O&amp;O ShutUp10</a>, <a href="https://github.com/Parcoil/Sparkle">Sparkle</a>. Something wrong? <a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Tell us</a>.</p>
+    </section>
+
     <section class="questions" id="questions">
       <h2 class="up">Questions</h2>
       <div>
-        <details><summary>What do I need, and what do I do first?</summary><p>Windows 10 or 11 (64-bit) and an administrator account. It's one file of about 60 MB, with nothing to install. This is an early version, so click "Create restore point" first, apply Recommended, then restart.</p></details>
-        <details><summary>Why does Windows warn me when I open it?</summary><p>CoreTune isn't code-signed, because certificates cost money and this is free. The full source is on GitHub, so you can read it or build it yourself.</p></details>
-        <details><summary>How does undo work?</summary><p>CoreTune saves the old value of each setting on your PC before it changes it, and writes it back when you undo. Removed apps and cleaned files are the exception: you can reinstall apps from the Microsoft Store, but cleaned files are gone.</p></details>
-        <details><summary>Does it keep running in the background?</summary><p>No. You can close it, or even delete it, and the tweaks stay. A big Windows update can reset some of them. Open CoreTune again and Quick tune lists the preset tweaks that are off.</p></details>
-        <details><summary>Will an anti-cheat mind?</summary><p>CoreTune only changes Windows settings and never touches games. Some anti-cheats do require Memory Integrity, so leave that tweak off if a game complains.</p></details>
+        <details><summary>How does undo work?</summary><p>CoreTune saves the old value of each setting on your PC before it changes it, and writes it back when you undo. Removed apps and deleted files are the exception: you can reinstall apps from the Microsoft Store, but cleaned files are gone. <a href="/undo/">More about undo</a></p></details>
+        <details><summary>Should I undo the tweaks before I delete CoreTune?</summary><p>Yes, if you want your old settings back. The tweaks stay when you delete the app, because they are ordinary Windows settings.</p></details>
+        <details><summary>How do I remove CoreTune?</summary><p>Delete CoreTune.exe. To remove the undo history too, delete the folder %LocalAppData%\CoreTune. There is no uninstaller, because nothing gets installed.</p></details>
+        <details><summary>How do I update it?</summary><p>Download the new version and replace the old file. Your undo history stays. The app doesn't look for updates, because it never goes online.</p></details>
+        <details><summary>What if Windows won't start?</summary><p>Switch the PC off while Windows is loading, three times in a row. Windows then opens its repair screen. Choose Troubleshoot, Advanced options, System Restore, and pick the restore point you made. You can also start Safe Mode from Startup Settings, open CoreTune and choose "Undo all tweaks".</p></details>
+        <details><summary>Does it keep running in the background?</summary><p>No. You can close it and the tweaks stay. A big Windows update can reset some of them. Open CoreTune again, and Quick tune lists the preset tweaks that are off.</p></details>
+        <details><summary>Can I use it on a work or school PC?</summary><p>Please don't, unless your IT department says so. Those PCs are managed for a reason, and these settings can clash with their rules.</p></details>
+        <details><summary>Will an anti-cheat mind?</summary><p>CoreTune only changes Windows settings and never touches games. Some anti-cheats do require Memory Integrity, so leave that on if a game complains.</p></details>
       </div>
     </section>
-
   </main>
-
   <footer>
-    <a class="button" href="https://github.com/Ninebolt-Studios/CoreTune/releases/latest">Download for Windows</a>
-    <p>CoreTune by Ninebolt Studios. MIT license.</p>
-    <p><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a></p>
-    <p>Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
+    <p>CoreTune is made by Ninebolt Studios, who also make <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p class="links"><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
+    <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
   </footer>
 </body>
 </html>

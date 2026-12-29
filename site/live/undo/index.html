@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>How to undo CoreTune tweaks</title>
+  <meta name="description" content="Undo one tweak or all of them, what can't be undone, and what to do if you already deleted CoreTune.">
+  <meta name="theme-color" content="#ffc933">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to undo CoreTune tweaks">
+  <meta property="og:description" content="Undo one tweak or all of them, what can't be undone, and what to do if you already deleted CoreTune.">
+  <meta property="og:url" content="https://coretune.cookielauncher.org/undo/">
+  <meta property="og:image" content="https://coretune.cookielauncher.org/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://coretune.cookielauncher.org/undo/">
+  <link rel="icon" href="/favicon.svg">
+  <script type="module" crossorigin src="/assets/main-BXTPufF6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u6QdHca0.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
+    <nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <a class="button small" href="/#download">Download</a>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a><a href="/#download">Download</a></nav></details>
+  </header>
+  <main id="content">
+    <article class="text">
+      <h1>How to undo CoreTune</h1>
+      <p>Before CoreTune changes a setting, it saves the value you had. Undo writes that value back. If the setting didn't exist before, undo removes it again.</p>
+      <h2>Undo everything</h2>
+      <p>Open CoreTune and choose <strong>Undo all tweaks</strong> at the bottom left. Restart your PC afterwards, because some settings are only read when Windows starts.</p>
+      <h2>Undo one tweak</h2>
+      <p>Open its page and turn the switch off.</p>
+      <h2>What can't be undone</h2>
+      <ul><li><strong>Removed apps.</strong> Install them again from the Microsoft Store.</li><li><strong>Deleted files.</strong> Clean up removes files for good. It keeps temporary files from the last 24 hours.</li></ul>
+      <h2>If you already deleted CoreTune</h2>
+      <p>Download it again. The undo history is in the folder %LocalAppData%\CoreTune, and the app finds it by itself. If you deleted that folder too, turning a switch off sets the Windows default instead of your own old value.</p>
+      <h2>If Windows won't start</h2>
+      <p>Switch the PC off while Windows is loading, three times in a row, to get the repair screen. Then choose Troubleshoot, Advanced options, System Restore, and pick the restore point you made.</p>
+      <p class="actions"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button></p>
+    </article>
+  </main>
+  <footer>
+    <p>CoreTune is made by Ninebolt Studios, who also make <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p class="links"><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
+    <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
+  </footer>
+</body>
+</html>

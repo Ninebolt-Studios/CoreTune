@@ -1,2 +1,8 @@
 node_modules/
 dist/
+/index.html
+/404.html
+/privacy/
+/undo/
+/nvidia-settings/
+/reduce-windows-processes/

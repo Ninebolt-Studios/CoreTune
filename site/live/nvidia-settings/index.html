@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>NVIDIA Control Panel settings for games, explained</title>
+  <meta name="description" content="Which global NVIDIA settings help in games, what each one costs, and how to set them by hand or with CoreTune.">
+  <meta name="theme-color" content="#ffc933">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NVIDIA Control Panel settings for games, explained">
+  <meta property="og:description" content="Which global NVIDIA settings help in games, what each one costs, and how to set them by hand or with CoreTune.">
+  <meta property="og:url" content="https://coretune.cookielauncher.org/nvidia-settings/">
+  <meta property="og:image" content="https://coretune.cookielauncher.org/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://coretune.cookielauncher.org/nvidia-settings/">
+  <link rel="icon" href="/favicon.svg">
+  <script type="module" crossorigin src="/assets/main-BXTPufF6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u6QdHca0.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="10"/><circle cx="22" cy="10" r="6.5"/></svg>CoreTune</a>
+    <nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a></nav>
+    <a class="button small" href="/#download">Download</a>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="/#presets">Presets</a><a href="/#tweaks">Tweaks</a><a href="/#questions">Questions</a><a href="https://github.com/Ninebolt-Studios/CoreTune">GitHub</a><a href="/#download">Download</a></nav></details>
+  </header>
+  <main id="content">
+    <article class="text">
+      <h1>NVIDIA settings for games</h1>
+      <p>These are the settings in CoreTune's NVIDIA pack, which is coming in version 0.5. You can also set them yourself: open the NVIDIA Control Panel and go to <strong>Manage 3D settings</strong>, <strong>Global settings</strong>.</p>
+      <h2>Prefer maximum performance</h2>
+      <p>Holds the card at high clocks in games, so it doesn't slow down in light scenes and stutter back up.</p>
+      <ul><li><strong>Power management mode = Prefer maximum performance</strong></li></ul>
+      <p><strong>Downside:</strong> More power and heat while a game runs.</p>
+      <h2>Low latency mode</h2>
+      <p>Queues one frame instead of several, so what you see is closer to what you just did.</p>
+      <ul><li><strong>Maximum pre-rendered frames = 1</strong></li></ul>
+      <p><strong>Downside:</strong> Can cost a little FPS when the CPU is the limit. Games with Reflex already do this better.</p>
+      <h2>Texture filtering for speed</h2>
+      <p>The driver spends less work on smoothing textures.</p>
+      <ul><li><strong>Texture filtering quality = High performance</strong></li><li><strong>Anisotropic sample optimization = On</strong></li></ul>
+      <p><strong>Downside:</strong> Slightly less sharp ground and walls in the distance.</p>
+      <h2>Unlimited shader cache</h2>
+      <p>Keeps compiled shaders instead of throwing old ones away, so games compile and stutter less often.</p>
+      <ul><li><strong>Shader cache size = Unlimited</strong></li></ul>
+      <p><strong>Downside:</strong> Can grow to many gigabytes on the system drive.</p>
+      <h2>What to expect</h2>
+      <p>These settings make frame times steadier more often than they raise the average FPS. If your graphics card is already fully busy, "Prefer maximum performance" changes little. Try one at a time in a game you know well.</p>
+      <h2>To go back</h2>
+      <p>In the NVIDIA Control Panel, choose <strong>Restore</strong> on the same page. In CoreTune, turn the switch off, and your own earlier choice comes back.</p>
+      <p class="actions"><a class="button get" href="https://github.com/Ninebolt-Studios/CoreTune/releases/download/v0.3.0/CoreTune.exe">Download for Windows</a><button class="button copy" type="button" data-copy="https://coretune.cookielauncher.org/">Copy link for your PC</button></p>
+    </article>
+  </main>
+  <footer>
+    <p>CoreTune is made by Ninebolt Studios, who also make <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p class="links"><a href="https://github.com/Ninebolt-Studios/CoreTune">Source code</a><a href="https://github.com/Ninebolt-Studios/CoreTune/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
+    <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
+  </footer>
+</body>
+</html>

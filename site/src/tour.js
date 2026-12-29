@@ -47,7 +47,7 @@ export function startTour(tour) {
       return { zoom, x: s.x + (s.w - zoom) / 2, y };
     };
     if (!stacked) { // The menu is above the first picture.
-      const menu = document.querySelector(".top").offsetHeight - 8;
+      const menu = document.querySelector(".top").offsetHeight + 6;
       spaces[0].y += menu;
       spaces[0].h -= menu;
     }

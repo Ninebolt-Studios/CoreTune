@@ -40,6 +40,8 @@ To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover
 
 [coretune.cookielauncher.org](https://coretune.cookielauncher.org) is built from `site/`. A Cloudflare Worker (`site/worker.js`) serves the built copy in `site/live` from the main branch, so pushing it updates the site within about five minutes.
 
+The site describes the version in `site/released.json`. Tweaks that are only in `site/catalog.json` are marked as coming. Publishing a release updates both by itself.
+
 ```
 cd site
 npm install
@@ -47,7 +49,11 @@ npm run dev
 npm run publish-site
 ```
 
-After changing a tweak, run `dotnet run --project tools/ExportCatalog` in the root folder first. It updates the list the site uses, and a test fails if you forget.
+After changing a tweak, run `dotnet run --project tools/ExportCatalog` in the root folder. It updates `site/catalog.json`, and a test fails if you forget.
+
+## Checks on real Windows
+
+`tools/WindowsCheck` turns every tweak on and off again and compares all settings. GitHub runs it on Windows Server 2022 and 2025, the server versions of Windows 10 and 11. Never run it on a PC you use.
 
 ## Undo data
 
