@@ -109,10 +109,10 @@
       "id": "memory-integrity",
       "category": "Gaming",
       "name": "Turn off Memory Integrity",
-      "description": "Removes virtualization overhead, which can help games that are limited by the CPU. In no preset, because it turns off a Windows security feature.",
+      "description": "Removes virtualization overhead. Often the biggest gain here for CPU-limited games.",
       "tradeoff": "Less protection against malicious drivers and malware that hides in Windows. Some anti-cheats require it on.",
       "cost": "Security",
-      "preset": "Optional",
+      "preset": "Max",
       "needs": "Reboot",
       "changes": [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity\\Enabled = 0"

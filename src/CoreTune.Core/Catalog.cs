@@ -60,9 +60,9 @@ public static class Catalog
             [D(Control + @"\Power\PowerThrottling", "PowerThrottlingOff", 1)])
             { Preset = Preset.Max, Needs = Needs.Reboot, Cost = Cost.Battery, Tradeoff = "Shorter battery life on laptops." },
         new("memory-integrity", Gaming, "Turn off Memory Integrity",
-            "Removes virtualization overhead, which can help games that are limited by the CPU. In no preset, because it turns off a Windows security feature.",
+            "Removes virtualization overhead. Often the biggest gain here for CPU-limited games.",
             [D(Control + @"\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity", "Enabled", 0, 1)])
-            { Needs = Needs.Reboot, Cost = Cost.Security, Tradeoff = "Less protection against malicious drivers and malware that hides in Windows. Some anti-cheats require it on." },
+            { Preset = Preset.Max, Needs = Needs.Reboot, Cost = Cost.Security, Tradeoff = "Less protection against malicious drivers and malware that hides in Windows. Some anti-cheats require it on." },
         new("vrr-windowed", Gaming, "Variable refresh rate for windowed games",
             "Lets G-Sync and FreeSync screens match the frame rate in games that lack support for it.",
             [new RegistryListOp(@"HKCU\Software\Microsoft\DirectX\UserGpuPreferences", "DirectXUserGlobalSettings", "VRROptimizeEnable", "1")])

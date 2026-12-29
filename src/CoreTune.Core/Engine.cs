@@ -17,8 +17,8 @@ public sealed record Tweak(string Id, Category Category, string Name, string Des
     public Cost Cost { get; init; }
     public int MinBuild { get; init; }
 
-    /// <summary>Presets leave out what costs battery on a PC that has one.</summary>
-    public bool IsIn(Preset preset, bool hasBattery) => Preset != Preset.Optional && Preset >= preset && !(hasBattery && Cost == Cost.Battery);
+    /// <summary>Max performance includes everything in Recommended.</summary>
+    public bool IsIn(Preset preset) => Preset != Preset.Optional && Preset >= preset;
 
     /// <summary>The graphics card brand it is for, if it is for one.</summary>
     public Gpu? Gpu { get; init; }

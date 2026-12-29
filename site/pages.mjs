@@ -65,8 +65,8 @@ function presetCard(name, who, does) {
   return `<div class="up ${name.toLowerCase()}">
     <h3>${lookup(presets, name)}</h3><p class="big">${count(items.length, "tweak")}</p>
     <p>${does}</p><p><strong>For:</strong> ${who}</p>
-    ${risky.length && !has("0.5.0") ? `<p class="alert"><strong>Lowers security.</strong> In version ${short(released.version)}, this preset turns off Memory Integrity, a Windows security feature. Untick it before you apply, unless you're sure you want that. From 0.5 it is in no preset.</p>` : ""}
-    ${drains.length ? `<p class="${has("0.5.0") ? "" : "alert"}"><strong>On a laptop:</strong> ${has("0.5.0") ? "tweaks that use more battery are left out by themselves." : `untick ${drains.map((t) => text(t.name)).join(" and ")}. ${drains.length > 1 ? "They use" : "It uses"} more battery. From 0.5 that happens by itself.`}</p>` : ""}
+    ${risky.length ? `<p class="alert"><strong>Lowers security.</strong> This preset turns off Memory Integrity, a Windows security feature that can slow games down. Untick it if you want to keep it.</p>` : ""}
+    ${drains.length ? `<p class="alert"><strong>On a laptop:</strong> ${drains.length > 3 ? `${drains.length} of these use more battery. Untick them if that matters to you.` : `untick ${drains.map((t) => text(t.name)).join(" and ")} to save battery.`}</p>` : ""}
     <details><summary>What it changes, and the downsides</summary>
       <ul>${list(byArea(items).map(([label, n]) => `${label}: ${n}`))}</ul>
       <ul class="bad">${list(bad.map((t) => `<strong>${text(t.name)}</strong> ${costTag(t)}<br>${text(t.tradeoff)}`))}</ul></details>

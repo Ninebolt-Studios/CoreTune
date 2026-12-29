@@ -257,12 +257,13 @@ public sealed class EngineTests : IDisposable
         Assert.All(Catalog.All, t => Assert.Equal(t.Tradeoff is null, t.Cost == Cost.None));
 
     [Fact]
-    public void Presets_never_lower_security_and_spare_the_battery()
+    public void Presets_build_on_each_other()
     {
-        Assert.DoesNotContain(Catalog.All, t => t.Cost == Cost.Security && t.IsIn(Preset.Max, false));
-        Assert.DoesNotContain(Catalog.All, t => t.Cost == Cost.Battery && t.IsIn(Preset.Max, true));
-        Assert.True(T("ultimate-power").IsIn(Preset.Recommended, false));
-        Assert.False(T("proc-xbox").IsIn(Preset.Max, false));
+        Assert.True(T("ultimate-power").IsIn(Preset.Recommended));
+        Assert.True(T("ultimate-power").IsIn(Preset.Max));
+        Assert.False(T("memory-integrity").IsIn(Preset.Recommended));
+        Assert.True(T("memory-integrity").IsIn(Preset.Max));
+        Assert.False(T("proc-xbox").IsIn(Preset.Max));
     }
 
     [Fact]

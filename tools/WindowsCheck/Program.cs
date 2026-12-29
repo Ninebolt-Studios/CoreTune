@@ -13,8 +13,8 @@ var file = Path.Combine(Path.GetTempPath(), $"coretune-check-{Guid.NewGuid():N}.
 var report = new List<string> { $"## Windows build {host.Build}", "", "| Tweaks | Tried | Turned on | Fully undone |", "|---|---|---|---|" };
 var problems = new List<string>();
 
-Check("Recommended", t => t.IsIn(Preset.Recommended, hasBattery: false));
-Check("Max performance", t => t.IsIn(Preset.Max, hasBattery: false));
+Check("Recommended", t => t.IsIn(Preset.Recommended));
+Check("Max performance", t => t.IsIn(Preset.Max));
 Check("In no preset", t => t.Preset == Preset.Optional);
 
 report.AddRange(["", .. problems.Select(p => $"- {p}")]);

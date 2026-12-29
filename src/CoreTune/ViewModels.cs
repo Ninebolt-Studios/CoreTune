@@ -330,16 +330,11 @@ public sealed class MainViewModel : Observable
         foreach (var t in off)
         {
             var row = new Row(t.Name, t.Description) { Tradeoff = Downside(t), Item = t, Changed = _ => UpdateAction() };
-            row.Show(_setup is not null || t.IsIn(Preset.Recommended, _host.HasBattery));
+            row.Show(_setup is not null || t.IsIn(Preset.Recommended));
             page.Rows.Add(row);
         }
-        page.Status = _setup is null ? LaptopNote() : null;
         if (off.Count == 0) page.Rows.Add(new("All tuned", _setup is null ? "Every preset tweak that works on this PC is on." : "Every tweak in this setup that works on this PC is on.") { CanChange = false });
     }
-
-    /// <summary>Says why some rows are not ticked on a laptop.</summary>
-    string? LaptopNote() => _host.HasBattery && Pages[0].Rows.Any(r => r is { IsOn: false, Item: Tweak { Cost: Cost.Battery } })
-        ? "This PC has a battery, so tweaks that use more of it are not ticked." : null;
 
     public async Task Select(Preset preset)
     {
@@ -348,8 +343,7 @@ public sealed class MainViewModel : Observable
             _setup = null;
             await Open();
         }
-        foreach (var r in Page.Rows) if (r.Item is Tweak t) r.Show(t.IsIn(preset, _host.HasBattery));
-        if (LaptopNote() is { } note) Message = note;
+        foreach (var r in Page.Rows) if (r.Item is Tweak t) r.Show(t.IsIn(preset));
         UpdateAction();
     }
 
