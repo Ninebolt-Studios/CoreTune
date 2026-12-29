@@ -1,6 +1,6 @@
 // Serves the built site in site/live from one fixed commit of the public repository, through the jsDelivr CDN.
 // A fixed commit never changes, so Cloudflare can keep the files for as long as it likes.
-const COMMIT = "8978f3461c8d781f1a1ee048b4a76a256f9d046b";
+const COMMIT = "5f27c6c39207af8a659ef6c2631754d90e8085ba";
 const SOURCE = `https://cdn.jsdelivr.net/gh/Ninebolt-Studios/CoreTune@${COMMIT}/site/live`;
 
 const TYPES = {
@@ -27,7 +27,8 @@ async function serve(path, status, cache) {
 export default {
   async fetch(request) {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
-    const { pathname } = new URL(request.url);
+    const { hostname, pathname } = new URL(request.url);
+    if (hostname.endsWith(".workers.dev")) return Response.redirect(`https://coretune.cookielauncher.org${pathname}`, 301);
     if (pathname === "/" || pathname === "/index.html") return serve("/index.html", 200, "public, max-age=300");
     if (!FILE.test(pathname)) return serve("/404.html", 404, "no-store");
     return serve(pathname, 200, pathname.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "public, max-age=86400");
