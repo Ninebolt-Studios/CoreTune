@@ -120,6 +120,7 @@ public sealed class MainViewModel : Observable
     }
 
     public IReadOnlyList<Page> Pages { get; }
+    public string Version { get; } = $"Version {typeof(MainViewModel).Assembly.GetName().Version?.ToString(3)}";
     public Page Page
     {
         get => _page;

@@ -44,7 +44,8 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
 
     <DockPanel Background="{StaticResource Side}">
-      <TextBlock DockPanel.Dock="Top" Text="CoreTune" FontSize="20" FontWeight="Bold" Margin="24,22,0,12"/>
+      <TextBlock DockPanel.Dock="Top" Text="CoreTune" FontSize="20" FontWeight="Bold" Margin="24,18,0,0"/>
+      <TextBlock DockPanel.Dock="Top" Text="{Binding Version}" FontSize="12" Foreground="{StaticResource Muted}" Margin="24,0,0,10"/>
       <Grid DockPanel.Dock="Top" Margin="12,0,12,8">
         <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search tweaks" ToolTip="Ctrl+F"/>
         <TextBlock Text="Search tweaks" Foreground="{StaticResource Muted}" Margin="20,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">

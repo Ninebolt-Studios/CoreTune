@@ -112,7 +112,7 @@ function page({ path, title, description, body, extra = "", robots = "" }) {
 ${body}
   </main>
   <footer>
-    <p>CoreTune is made by Ninebolt Studios, who also make <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
+    <p>CoreTune is made by Ninebolt Studios, who also make our partner <a href="https://cookielauncher.org/">Cookie Launcher</a>, a free Minecraft launcher. That's why the two share an address.</p>
     <p class="links"><a href="${repo}">Source code</a><a href="${repo}/issues">Report a problem</a><a href="/undo/">How undo works</a><a href="/nvidia-settings/">NVIDIA settings</a><a href="/reduce-windows-processes/">Fewer processes</a><a href="/privacy/">Privacy</a></p>
     <p>MIT license. Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
   </footer>
@@ -249,6 +249,18 @@ const home = () => page({
         </tbody>
       </table></div>
       <p class="note up">Sources: <a href="https://winutil.christitus.com/">WinUtil</a>, <a href="https://www.oo-software.com/en/shutup10">O&amp;O ShutUp10</a>, <a href="https://github.com/Parcoil/Sparkle">Sparkle</a>. Something wrong? <a href="${repo}/issues">Tell us</a>.</p>
+    </section>
+
+    <section class="partner" id="partner">
+      <div class="card">
+        <div>
+          <p class="who"><img src="/partner/cookie.png" width="40" height="40" alt="">Our partner</p>
+          <h2>Cookie Launcher</h2>
+          <p>A free Minecraft launcher with its own crystal PvP mods, main menu and skin editor. It's made by the same people as CoreTune.</p>
+          <p class="actions"><a class="button" href="https://cookielauncher.org/">Visit Cookie Launcher</a></p>
+        </div>
+        <img class="shot" src="/partner/launcher.webp" width="1280" height="800" loading="lazy" alt="The home screen of Cookie Launcher, with a Launch button and Minecraft versions">
+      </div>
     </section>
 
     <section class="questions" id="questions">

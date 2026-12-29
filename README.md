@@ -34,7 +34,7 @@ dotnet test
 dotnet publish src/CoreTune -c Release -o dist
 ```
 
-To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.5.0` builds a release on GitHub.
+To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.5.1` builds a release on GitHub.
 
 ## Website
 
