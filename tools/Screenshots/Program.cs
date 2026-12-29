@@ -25,12 +25,15 @@ static class Program
 
         var app = new App();
         app.InitializeComponent();
-        app.StartupUri = null;
         app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
         Exception? failure = null;
         app.Startup += async (_, _) =>
         {
-            try { await TakeAll(folder); }
+            try
+            {
+                while (app.MainWindow is not MainWindow { IsLoaded: true }) await Task.Delay(200);
+                await TakeAll((MainWindow)app.MainWindow, folder);
+            }
             catch (Exception e) { failure = e; }
             app.Shutdown();
         };
@@ -39,10 +42,9 @@ static class Program
         return failure is null ? 0 : 1;
     }
 
-    static async Task TakeAll(string folder)
+    static async Task TakeAll(MainWindow window, string folder)
     {
-        var window = new MainWindow { Width = 1000, Height = 700, WindowStartupLocation = WindowStartupLocation.Manual, Left = 0, Top = 0 };
-        window.Show();
+        (window.Width, window.Height, window.Left, window.Top) = (1000, 720, 0, 0);
         var vm = (MainViewModel)window.DataContext;
 
         async Task Ready()
