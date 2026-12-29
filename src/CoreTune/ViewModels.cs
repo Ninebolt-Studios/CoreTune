@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using CoreTune.Core;
 
@@ -50,7 +51,12 @@ public sealed class Page(string title, string intro) : Observable
     public Func<Page, Task>? Action { get; init; }
     public bool HasAction => Action is not null;
     public string? ActionText { get => _actionText; set => Set(ref _actionText, value); }
-    public IEnumerable<Row> Selected => Rows.Where(r => r.IsOn && r.CanChange);
+    /// <summary>What the action button works on. Normally the rows that are ticked.</summary>
+    public Func<Row, bool> Picks { get; init; } = r => r.IsOn;
+    public Func<Page, int, string> ActionLabel { get; init; } = (_, _) => "";
+    /// <summary>Shown at the bottom once the page has loaded.</summary>
+    public string? Status { get; set; }
+    public IEnumerable<Row> Selected => Rows.Where(r => r.CanChange && Picks(r));
 }
 
 public sealed class MainViewModel : Observable
@@ -72,15 +78,23 @@ public sealed class MainViewModel : Observable
         Pages =
         [
             new("Quick tune", "Pick a preset, change what you like, then apply. Only tweaks that are still off are listed.")
-                { HasPresets = true, Load = LoadQuick, Action = ApplySelected },
+                { HasPresets = true, Load = LoadQuick, Action = ApplySelected, ActionLabel = (_, n) => n == 1 ? "Apply 1 tweak" : $"Apply {n} tweaks" },
             Tweaks("Gaming", "Frame rate, latency and input.", Category.Gaming),
+            new("Graphics card", "A pack for your NVIDIA, AMD or Intel graphics. Apply it in one click, or pick single settings.")
+            {
+                Load = LoadGraphics, Action = ApplySelected,
+                Picks = r => !r.IsOn && r.Item is Tweak { InPack: true },
+                ActionLabel = (page, n) => n > 0 ? $"Apply my pack ({n})" : page.Rows.Any(r => r.CanChange) ? "Pack applied" : "No pack available"
+            },
+            Tweaks("Network", "Fewer lag spikes and drops on Wi-Fi and Ethernet. These can't make your internet connection itself faster.", Category.Network),
+            Tweaks("Processes", "Fewer programs and services running in the background. Turn off only what you don't use.", Category.Processes),
             Tweaks("Privacy", "Less tracking and fewer ads.", Category.Privacy),
             Tweaks("Background", "Services and features that use memory, CPU or bandwidth.", Category.Background),
             Tweaks("Look and feel", "Taskbar, Explorer and visual effects.", Category.Look),
             new("Startup apps", "Programs that open when you sign in. Turning one off does not uninstall it.") { Load = LoadStartup },
             new("Remove apps", "Uninstalls preinstalled apps for your account. Get them back from the Microsoft Store.")
-                { Load = LoadApps, Action = RemoveApps },
-            new("Clean up", "Files from the last 24 hours and files in use are kept.") { Load = LoadCleanup, Action = Clean },
+                { Load = LoadApps, Action = RemoveApps, ActionLabel = (_, n) => n == 1 ? "Remove 1 app" : $"Remove {n} apps" },
+            new("Clean up", "Files from the last 24 hours and files in use are kept.") { Load = LoadCleanup, Action = Clean, ActionLabel = (_, _) => "Clean selected" },
         ];
         _page = Pages[0];
     }
@@ -103,7 +117,7 @@ public sealed class MainViewModel : Observable
         finally { Idle = true; UpdateAction(); }
     }
 
-    public Task Open() => Busy("Loading...", async () => { await Page.Load(Page); return null; });
+    public Task Open() => Busy("Loading...", async () => { await Page.Load(Page); return Page.Status; });
     public Task Act() => Page.Action?.Invoke(Page) ?? Task.CompletedTask;
 
     string PendingText() =>
@@ -119,13 +133,7 @@ public sealed class MainViewModel : Observable
 
     void UpdateAction()
     {
-        var n = Page.Selected.Count();
-        Page.ActionText = Page.Title switch
-        {
-            "Quick tune" => n == 1 ? "Apply 1 tweak" : $"Apply {n} tweaks",
-            "Remove apps" => n == 1 ? "Remove 1 app" : $"Remove {n} apps",
-            _ => "Clean selected"
-        };
+        Page.ActionText = Page.ActionLabel(Page, Page.Selected.Count());
         Raise(nameof(CanAct));
     }
 
@@ -135,23 +143,49 @@ public sealed class MainViewModel : Observable
     {
         Load = async page =>
         {
-            var tweaks = Catalog.All.Where(t => t.Category == category).ToList();
-            var states = await Task.Run(() => tweaks.Select(_engine.TryGetStatus).ToList());
-            page.Rows.Clear();
-            foreach (var (t, s) in tweaks.Zip(states))
-            {
-                var row = new Row(t.Name, t.Description) { Tradeoff = t.Tradeoff, IsSwitch = true, Item = t, Changed = r => _ = Toggle(r, t) };
-                ShowStatus(row, s);
-                page.Rows.Add(row);
-            }
+            await LoadTweaks(page, Catalog.All.Where(t => t.Category == category));
+            if (category == Category.Processes) page.Status = await Task.Run(CountProcesses);
         }
     };
+
+    async Task LoadTweaks(Page page, IEnumerable<Tweak> which)
+    {
+        var tweaks = which.ToList();
+        var states = await Task.Run(() => tweaks.Select(_engine.TryGetStatus).ToList());
+        page.Rows.Clear();
+        foreach (var (t, s) in tweaks.Zip(states))
+        {
+            var row = new Row(t.Name, t.Description) { Tradeoff = t.Tradeoff, IsSwitch = true, Item = t, Changed = r => _ = Toggle(r, t) };
+            ShowStatus(row, s);
+            page.Rows.Add(row);
+        }
+    }
+
+    static string CountProcesses()
+    {
+        var all = Process.GetProcesses();
+        var hosts = all.Count(p => p.ProcessName.Equals("svchost", StringComparison.OrdinalIgnoreCase));
+        foreach (var p in all) p.Dispose();
+        return $"Running right now: {all.Length} processes, {hosts} of them Windows service groups.";
+    }
+
+    async Task LoadGraphics(Page page)
+    {
+        var cards = await Task.Run(() => Devices.InstalledGpus(_host).ToList());
+        var brands = cards.Select(c => c.Gpu).ToHashSet();
+        // Other brands are left out, because their settings can never apply here.
+        await LoadTweaks(page, Catalog.All.Where(t => t.Gpu is { } g && brands.Contains(g)));
+        if (cards.Count == 0) page.Rows.Add(new("No supported graphics card found", "CoreTune has packs for NVIDIA, AMD and Intel. Install the driver from the maker's website first.") { CanChange = false });
+        page.Status = cards.Count == 0 ? null : $"Found: {string.Join(", ", cards.Select(c => c.Name).Distinct())}.";
+    }
+
+    static string Brand(Gpu g) => g switch { Gpu.Nvidia => "NVIDIA", Gpu.Amd => "AMD", _ => "Intel" };
 
     static void ShowStatus(Row row, Status s)
     {
         row.Show(s == Status.On);
         row.CanChange = s != Status.Unavailable;
-        row.Note = s == Status.Unavailable ? "Not on this PC" : "";
+        row.Note = s == Status.Unavailable ? "Not on this PC" : row.Item is Tweak { Gpu: { } g } ? Brand(g) : "";
     }
 
     async Task Toggle(Row row, Tweak t)
@@ -193,7 +227,7 @@ public sealed class MainViewModel : Observable
     {
         var chosen = page.Selected.Select(r => (Tweak)r.Item!).ToList();
         var failed = await ForEach(chosen, t => t.Name, t => _engine.Apply(t), t => AddPending(t.Needs));
-        await LoadQuick(page);
+        await page.Load(page);
         return Summary("Applied", chosen.Count - failed.Count, failed) + " " + PendingText();
     });
 

@@ -10,6 +10,7 @@ public interface IHost
 {
     IRegistry Registry { get; }
     int Build { get; }
+    INvidiaSettings Nvidia { get; }
     CommandResult Run(string tool, params string[] args);
 }
 
@@ -27,6 +28,7 @@ public sealed class WindowsHost : IHost
 {
     public IRegistry Registry { get; } = new WindowsRegistry();
     public int Build { get; } = Environment.OSVersion.Version.Build;
+    public INvidiaSettings Nvidia { get; } = new NvidiaSettings();
 
     public CommandResult Run(string tool, params string[] args)
     {

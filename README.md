@@ -5,6 +5,9 @@ A free, open source tweaker for Windows 10 and 11. Faster games, less bloat, and
 ## What it does
 
 - **Quick tune:** pick the recommended or max performance preset, adjust it, and apply it in one click.
+- **Graphics card:** a one-click pack for NVIDIA, AMD or Intel. The NVIDIA pack changes the same settings as the NVIDIA Control Panel, through NVIDIA's own interface.
+- **Network:** fewer lag spikes and drops on Wi-Fi and Ethernet. Drivers only get values they say they support.
+- **Processes:** fewer background processes and services, with a live count.
 - **Gaming, Privacy, Background, Look and feel:** switches for single tweaks. Each one says what you give up, if anything.
 - **Startup apps:** turn off programs that open at sign-in, the same way Task Manager does.
 - **Remove apps:** uninstall preinstalled Store apps for your account.
@@ -14,7 +17,7 @@ CoreTune records your old settings before it changes them. Turn a switch off, or
 
 ## What it leaves out
 
-CoreTune skips tweaks that do nothing measurable, such as "RAM cleaners" and network registry folklore. It never turns off Windows Update, Defender or CPU security mitigations. The max preset does turn off Memory Integrity, a real security trade-off that is marked in the list. Untick it if you want to keep it.
+CoreTune skips tweaks that do nothing or backfire, such as "RAM cleaners", smaller mouse queues, or setting SystemResponsiveness to 0, which Windows reads as the default. If a tweak only helps some PCs, it says so. It never turns off Windows Update, Defender or CPU security mitigations. The max preset does turn off Memory Integrity, a real security trade-off that is marked in the list. Untick it if you want to keep it.
 
 ## Install
 
@@ -29,7 +32,7 @@ dotnet test
 dotnet publish src/CoreTune -c Release -o dist
 ```
 
-To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.3.0` builds a release on GitHub.
+To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover it automatically. Pushing a tag such as `v0.4.0` builds a release on GitHub.
 
 ## Website
 

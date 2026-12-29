@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace CoreTune.Core;
 
-public enum Category { Gaming, Privacy, Background, Look }
+public enum Category { Gaming, Graphics, Network, Processes, Privacy, Background, Look }
 /// <summary>Recommended is a subset of Max. Optional tweaks are in neither preset.</summary>
 public enum Preset { Optional, Max, Recommended }
 public enum Needs { Nothing, Explorer, SignOut, Reboot }
@@ -15,6 +15,10 @@ public sealed record Tweak(string Id, Category Category, string Name, string Des
     /// <summary>What you give up, if anything. Shown next to the tweak.</summary>
     public string? Tradeoff { get; init; }
     public int MinBuild { get; init; }
+    /// <summary>The graphics card brand it is for, if it is for one.</summary>
+    public Gpu? Gpu { get; init; }
+    /// <summary>Whether the one-click pack for that brand includes it.</summary>
+    public bool InPack { get; init; }
 }
 
 /// <summary>Remembers the state from before each tweak: tweak id, then target, then captured value.</summary>

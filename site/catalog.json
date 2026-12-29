@@ -184,6 +184,424 @@
       ]
     },
     {
+      "id": "usb-suspend",
+      "category": "Gaming",
+      "name": "USB devices stay awake",
+      "description": "Windows no longer puts idle USB devices to sleep, which can make a mouse, headset or controller cut out.",
+      "tradeoff": "Shorter battery life.",
+      "preset": "Max",
+      "needs": "Nothing",
+      "changes": [
+        "Active power plan: USB selective suspend = Off"
+      ]
+    },
+    {
+      "id": "pcie-power",
+      "category": "Gaming",
+      "name": "PCI Express power saving off",
+      "description": "The connection to the graphics card and SSD stays at full speed.",
+      "tradeoff": "Shorter battery life.",
+      "preset": "Max",
+      "needs": "Nothing",
+      "changes": [
+        "Active power plan: PCI Express link power saving = Off"
+      ]
+    },
+    {
+      "id": "nv-power",
+      "category": "Graphics",
+      "name": "Prefer maximum performance",
+      "description": "Holds the card at high clocks in games, so it doesn't slow down in light scenes and stutter back up.",
+      "tradeoff": "More power and heat while a game runs.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Nvidia",
+      "inPack": true,
+      "changes": [
+        "NVIDIA Control Panel, global: Power management mode = Prefer maximum performance"
+      ]
+    },
+    {
+      "id": "nv-latency",
+      "category": "Graphics",
+      "name": "Low latency mode",
+      "description": "Queues one frame instead of several, so what you see is closer to what you just did.",
+      "tradeoff": "Can cost a little FPS when the CPU is the limit. Games with Reflex already do this better.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Nvidia",
+      "inPack": true,
+      "changes": [
+        "NVIDIA Control Panel, global: Maximum pre-rendered frames = 1"
+      ]
+    },
+    {
+      "id": "nv-texture",
+      "category": "Graphics",
+      "name": "Texture filtering for speed",
+      "description": "The driver spends less work on smoothing textures.",
+      "tradeoff": "Slightly less sharp ground and walls in the distance.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Nvidia",
+      "inPack": true,
+      "changes": [
+        "NVIDIA Control Panel, global: Texture filtering quality = High performance",
+        "NVIDIA Control Panel, global: Anisotropic sample optimization = On"
+      ]
+    },
+    {
+      "id": "nv-cache",
+      "category": "Graphics",
+      "name": "Unlimited shader cache",
+      "description": "Keeps compiled shaders instead of throwing old ones away, so games compile and stutter less often.",
+      "tradeoff": "Can grow to many gigabytes on the system drive.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Nvidia",
+      "inPack": true,
+      "changes": [
+        "NVIDIA Control Panel, global: Shader cache size = Unlimited"
+      ]
+    },
+    {
+      "id": "nv-telemetry",
+      "category": "Graphics",
+      "name": "Turn off NVIDIA telemetry",
+      "description": "Opts out of usage reports and stops the old telemetry service if your driver still has it.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Nvidia",
+      "inPack": true,
+      "changes": [
+        "HKLM\\SOFTWARE\\NVIDIA Corporation\\NvControlPanel2\\Client\\OptInOrOutPreference = 0",
+        "Service NvTelemetryContainer: disabled"
+      ]
+    },
+    {
+      "id": "nv-pstate",
+      "category": "Graphics",
+      "name": "Lock the highest clocks all the time",
+      "description": "Never lets the card drop to a lower power state, not even on the desktop.",
+      "tradeoff": "Much higher idle power and heat. Not documented by NVIDIA, and some cards ignore it.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "gpu": "Nvidia",
+      "changes": [
+        "NVIDIA card, driver key: DisableDynamicPstate = 1"
+      ]
+    },
+    {
+      "id": "amd-ulps",
+      "category": "Graphics",
+      "name": "Turn off ultra low power state",
+      "description": "Stops the card from going into deep sleep. Fixes slow wake-ups, black screens and unstable overclocks.",
+      "tradeoff": "Slightly higher idle power.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "gpu": "Amd",
+      "inPack": true,
+      "changes": [
+        "AMD card, driver key: EnableUlps = 0"
+      ]
+    },
+    {
+      "id": "amd-texture",
+      "category": "Graphics",
+      "name": "Texture filtering for speed",
+      "description": "The driver spends less work on smoothing textures.",
+      "tradeoff": "Slightly less sharp ground and walls in the distance.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "gpu": "Amd",
+      "inPack": true,
+      "changes": [
+        "AMD card settings, driver key: TFQ = 3200"
+      ]
+    },
+    {
+      "id": "amd-cache",
+      "category": "Graphics",
+      "name": "Shader cache always on",
+      "description": "Keeps compiled shaders for every game, not only the ones AMD picked, so games stutter less often.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "gpu": "Amd",
+      "inPack": true,
+      "changes": [
+        "AMD card settings, driver key: ShaderCache = 3200"
+      ]
+    },
+    {
+      "id": "amd-telemetry",
+      "category": "Graphics",
+      "name": "Turn off AMD's User Experience Program",
+      "description": "Stops the program that collects and uploads usage data.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Amd",
+      "inPack": true,
+      "changes": [
+        "Service AUEPLauncher: disabled",
+        "Scheduled task \\StartAUEP: disabled"
+      ]
+    },
+    {
+      "id": "intel-power",
+      "category": "Graphics",
+      "name": "Maximum performance for Intel graphics",
+      "description": "Lets built-in Intel graphics run at full speed in the active power plan.",
+      "tradeoff": "Shorter battery life. Intel's own app can set it back.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Intel",
+      "inPack": true,
+      "changes": [
+        "Active power plan: Intel graphics = Maximum performance"
+      ]
+    },
+    {
+      "id": "intel-dimming",
+      "category": "Graphics",
+      "name": "Turn off adaptive dimming",
+      "description": "Stops the laptop screen from changing brightness and contrast with what is on it.",
+      "tradeoff": "Slightly shorter battery life.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "gpu": "Intel",
+      "inPack": true,
+      "changes": [
+        "Intel graphics, driver key: FeatureTestControl, bit 0x10 on"
+      ]
+    },
+    {
+      "id": "intel-telemetry",
+      "category": "Graphics",
+      "name": "Turn off Intel's Computing Improvement Program",
+      "description": "Stops the services that collect usage data. They are also known for using CPU in the background.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "gpu": "Intel",
+      "inPack": true,
+      "changes": [
+        "Service ESRV_SVC_QUEENCREEK: disabled",
+        "Service USER_ESRV_SVC_QUEENCREEK: disabled",
+        "Service SystemUsageReportSvc_QUEENCREEK: disabled"
+      ]
+    },
+    {
+      "id": "net-sleep",
+      "category": "Network",
+      "name": "Keep network adapters awake",
+      "description": "Windows no longer turns off Wi-Fi or Ethernet to save power, which can cause drops and lag spikes.",
+      "tradeoff": "Shorter battery life. The PC can't be woken over the network.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: PnPCapabilities = 24",
+        "Network adapter, driver key: *SelectiveSuspend = 0",
+        "Network adapter, driver key: *DeviceSleepOnDisconnect = 0"
+      ]
+    },
+    {
+      "id": "net-wifi-power",
+      "category": "Network",
+      "name": "Wi-Fi at full power",
+      "description": "The Wi-Fi card stays at full power in the active power plan. Changes most on battery, because it is usually like this when plugged in.",
+      "tradeoff": "Shorter battery life.",
+      "preset": "Max",
+      "needs": "Nothing",
+      "changes": [
+        "Active power plan: Wireless adapter = Maximum performance"
+      ]
+    },
+    {
+      "id": "net-wifi-driver",
+      "category": "Network",
+      "name": "Wi-Fi driver power saving off",
+      "description": "Keeps all antennas listening and delivers packets right away instead of in batches.",
+      "tradeoff": "Shorter battery life. Which settings exist depends on your Wi-Fi card.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: MIMOPowerSaveMode = 3",
+        "Network adapter, driver key: uAPSDSupport = 0",
+        "Network adapter, driver key: *PacketCoalescing = 0"
+      ]
+    },
+    {
+      "id": "net-roaming",
+      "category": "Network",
+      "name": "Stop looking for other access points",
+      "description": "The Wi-Fi card stays on its current access point instead of scanning for a better one, which can cause ping spikes.",
+      "tradeoff": "Bad if you walk around: it holds on to a weak signal. Intel cards only.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: RoamAggressiveness = 0"
+      ]
+    },
+    {
+      "id": "net-eee",
+      "category": "Network",
+      "name": "Ethernet power saving off",
+      "description": "Turns off Energy Efficient Ethernet and Green Ethernet, a known cause of short drops on some routers.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: *EEE = 0",
+        "Network adapter, driver key: EnableGreenEthernet = 0",
+        "Network adapter, driver key: EEELinkAdvertisement = 0"
+      ]
+    },
+    {
+      "id": "net-throttling",
+      "category": "Network",
+      "name": "No network throttling during sound and video",
+      "description": "Windows limits network traffic while something plays. This lifts the limit.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\NetworkThrottlingIndex = -1"
+      ]
+    },
+    {
+      "id": "net-interrupts",
+      "category": "Network",
+      "name": "Handle every packet at once",
+      "description": "The adapter stops grouping packets before it tells the CPU, which saves a fraction of a millisecond.",
+      "tradeoff": "More CPU work. Fast downloads can lower your FPS on a weak CPU.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: *InterruptModeration = 0"
+      ]
+    },
+    {
+      "id": "net-offload",
+      "category": "Network",
+      "name": "Don't bundle traffic in the adapter",
+      "description": "The adapter passes data on as it comes instead of collecting bigger pieces first.",
+      "tradeoff": "More CPU work during fast downloads and uploads. The gain is tiny on a modern PC.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "changes": [
+        "Network adapter, driver key: *LsoV2IPv4 = 0",
+        "Network adapter, driver key: *LsoV2IPv6 = 0",
+        "Network adapter, driver key: *RscIPv4 = 0",
+        "Network adapter, driver key: *RscIPv6 = 0"
+      ]
+    },
+    {
+      "id": "net-nagle",
+      "category": "Network",
+      "name": "Send small TCP packets right away",
+      "description": "Windows stops waiting to bundle small packets and confirmations.",
+      "tradeoff": "Only helps games that use TCP, such as some MMOs. Most shooters use UDP and won't notice.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "changes": [
+        "Network connection, driver key: TcpAckFrequency = 1",
+        "Network connection, driver key: TCPNoDelay = 1"
+      ]
+    },
+    {
+      "id": "proc-group",
+      "category": "Processes",
+      "name": "Group Windows services together",
+      "description": "Services share processes like they did before Windows 10 1703. This is the big one: often dozens fewer processes and some memory back.",
+      "tradeoff": "If one service crashes, the others in its group stop too.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SvcHostSplitThresholdInKB = 2147483647"
+      ]
+    },
+    {
+      "id": "proc-reserve",
+      "category": "Processes",
+      "name": "Reserve less CPU for background work",
+      "description": "Games and sound that use the Windows multimedia scheduler get 90% of the CPU instead of 80%.",
+      "preset": "Max",
+      "needs": "Reboot",
+      "changes": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\SystemResponsiveness = 10"
+      ]
+    },
+    {
+      "id": "proc-rare",
+      "category": "Processes",
+      "name": "Turn off services almost nobody uses",
+      "description": "Fax, shop demo mode, Insider builds, Wallet and repairing shortcuts to moved files.",
+      "tradeoff": "You can't join the Windows Insider Program until you turn it off again.",
+      "preset": "Max",
+      "needs": "Nothing",
+      "changes": [
+        "Service Fax: disabled",
+        "Service RetailDemo: disabled",
+        "Service wisvc: disabled",
+        "Service WalletService: disabled",
+        "Service TrkWks: disabled"
+      ]
+    },
+    {
+      "id": "proc-xbox",
+      "category": "Processes",
+      "name": "Turn off Xbox services",
+      "description": "Fewer services if you only play on Steam, Epic or similar.",
+      "tradeoff": "Breaks Game Pass, Xbox sign-in, cloud saves and some Xbox accessories.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "changes": [
+        "Service XblAuthManager: disabled",
+        "Service XblGameSave: disabled",
+        "Service XboxNetApiSvc: disabled",
+        "Service XboxGipSvc: disabled"
+      ]
+    },
+    {
+      "id": "proc-bluetooth",
+      "category": "Processes",
+      "name": "Turn off Bluetooth",
+      "description": "Fewer services if you have no Bluetooth devices.",
+      "tradeoff": "Bluetooth headsets, controllers, mice and keyboards stop working.",
+      "preset": "Optional",
+      "needs": "Reboot",
+      "changes": [
+        "Service bthserv: disabled",
+        "Service BTAGService: disabled",
+        "Service BthAvctpSvc: disabled"
+      ]
+    },
+    {
+      "id": "proc-smartcard",
+      "category": "Processes",
+      "name": "Turn off smart card services",
+      "description": "Fewer services if you never sign in with a card.",
+      "tradeoff": "Smart cards and some security keys and ID card readers stop working.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "changes": [
+        "Service SCardSvr: disabled",
+        "Service ScDeviceEnum: disabled",
+        "Service SCPolicySvc: disabled"
+      ]
+    },
+    {
+      "id": "proc-sensors",
+      "category": "Processes",
+      "name": "Turn off sensor services",
+      "description": "Fewer services on a desktop PC.",
+      "tradeoff": "No automatic rotation or brightness on laptops and tablets.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "changes": [
+        "Service SensrSvc: disabled",
+        "Service SensorService: disabled",
+        "Service SensorDataService: disabled"
+      ]
+    },
+    {
       "id": "telemetry",
       "category": "Privacy",
       "name": "Minimum diagnostic data",
@@ -192,7 +610,8 @@
       "needs": "Nothing",
       "changes": [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\AllowTelemetry = 0",
-        "Service DiagTrack: disabled"
+        "Service DiagTrack: disabled",
+        "Service dmwappushservice: disabled"
       ]
     },
     {
@@ -289,6 +708,17 @@
       "needs": "Nothing",
       "changes": [
         "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\IsDynamicSearchBoxEnabled = 0"
+      ]
+    },
+    {
+      "id": "search-history",
+      "category": "Privacy",
+      "name": "No search history on this device",
+      "description": "Windows search stops remembering what you looked for.",
+      "preset": "Recommended",
+      "needs": "Nothing",
+      "changes": [
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\IsDeviceSearchHistoryEnabled = 0"
       ]
     },
     {
@@ -456,7 +886,7 @@
     },
     {
       "id": "delivery-opt",
-      "category": "Background",
+      "category": "Network",
       "name": "Don't share updates with other PCs",
       "description": "Stops Windows from using your upload bandwidth to send updates to strangers.",
       "preset": "Recommended",
@@ -502,7 +932,7 @@
     },
     {
       "id": "search-index",
-      "category": "Background",
+      "category": "Processes",
       "name": "Turn off search indexing",
       "description": "Ends background indexing. Worth it on slow disks or weak CPUs.",
       "tradeoff": "File search gets much slower, and so does Outlook search.",
@@ -514,7 +944,7 @@
     },
     {
       "id": "sysmain",
-      "category": "Background",
+      "category": "Processes",
       "name": "Turn off SysMain",
       "description": "Stops preloading apps into memory. Can help with constant disk use on hard drives.",
       "tradeoff": "Apps may open slower. Rarely helps on an SSD.",
@@ -526,7 +956,7 @@
     },
     {
       "id": "print-spooler",
-      "category": "Background",
+      "category": "Processes",
       "name": "Turn off the print spooler",
       "description": "One less service if you never print.",
       "tradeoff": "Printing stops working, including Print to PDF.",
@@ -538,7 +968,7 @@
     },
     {
       "id": "offline-maps",
-      "category": "Background",
+      "category": "Processes",
       "name": "Turn off the offline maps service",
       "description": "Stops update checks for maps that hardly anyone downloads.",
       "preset": "Recommended",
@@ -572,6 +1002,18 @@
       "needs": "Nothing",
       "changes": [
         "powercfg /hibernate off"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "category": "Background",
+      "name": "Turn off automatic maintenance",
+      "description": "Stops the daily scans and clean-ups that can start while the PC is idle.",
+      "tradeoff": "Drives are no longer optimized on schedule, so run Optimize Drives yourself now and then.",
+      "preset": "Optional",
+      "needs": "Nothing",
+      "changes": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance\\MaintenanceDisabled = 1"
       ]
     },
     {
@@ -902,6 +1344,16 @@
     "Clipchamp",
     "Solitaire",
     "3D Viewer",
+    "3D Builder",
+    "Paint 3D",
+    "OneNote for Windows 10",
+    "Sticky Notes",
+    "Clock",
+    "Camera",
+    "Photos",
+    "Xbox",
+    "Xbox Console Companion",
+    "Game Bar",
     "Mixed Reality Portal",
     "LinkedIn",
     "TikTok",

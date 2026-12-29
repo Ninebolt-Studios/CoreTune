@@ -119,6 +119,68 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void Gpu_packs_only_touch_their_own_card()
+    {
+        var e = NewEngine();
+        foreach (var t in Catalog.All.Where(t => t.Gpu == Gpu.Amd)) e.Apply(t);
+        Assert.Empty(_host.Nvidia.Chosen);
+        Assert.Equal("512", _host.Registry.Get(Devices.Displays + @"\0002", "FeatureTestControl")!.Data);
+        Assert.Null(_host.Registry.Get(Devices.Displays + @"\0000", "EnableUlps"));
+        Assert.Null(_host.Registry.Get(Devices.Displays + @"\0000", "ShaderCache"));
+    }
+
+    [Fact]
+    public void Tweaks_for_a_missing_card_are_unavailable()
+    {
+        _host.Nvidia.Available = false;
+        _host.Registry.Set(Devices.Displays + @"\0000", "MatchingDeviceId", RegValue.Text("root\\basicdisplay"));
+        Assert.Equal(Status.Unavailable, NewEngine().GetStatus(T("nv-power")));
+        Assert.Equal(Status.Unavailable, NewEngine().GetStatus(T("nv-pstate")));
+        Assert.DoesNotContain(Devices.InstalledGpus(_host), g => g.Gpu == Gpu.Nvidia);
+    }
+
+    [Fact]
+    public void Bit_settings_keep_the_other_bits()
+    {
+        const string key = Devices.Displays + @"\0002";
+        NewEngine().Apply(T("intel-dimming"));
+        Assert.Equal("528", _host.Registry.Get(key, "FeatureTestControl")!.Data);
+        NewEngine().Revert(T("intel-dimming"));
+        Assert.Equal("512", _host.Registry.Get(key, "FeatureTestControl")!.Data);
+    }
+
+    [Fact]
+    public void Network_drivers_only_get_values_they_offer()
+    {
+        _host.Registry.Delete(FakeHost.WiFi + @"\Ndi\Params\MIMOPowerSaveMode\enum", "3");
+        NewEngine().Apply(T("net-wifi-driver"));
+        Assert.Equal("2", _host.Registry.Get(FakeHost.WiFi, "MIMOPowerSaveMode")!.Data);
+        Assert.Equal("0", _host.Registry.Get(FakeHost.WiFi, "uAPSDSupport")!.Data);
+        Assert.Null(_host.Registry.Get(FakeHost.Ethernet, "uAPSDSupport"));
+    }
+
+    [Fact]
+    public void Undo_skips_drivers_that_are_gone()
+    {
+        NewEngine().Apply(T("nv-pstate"));
+        foreach (var n in _host.Registry.ValueNames(Devices.Displays + @"\0000")) _host.Registry.Delete(Devices.Displays + @"\0000", n);
+        NewEngine().Revert(new Tweak("nv-pstate", Category.Graphics, "", "", [.. T("nv-pstate").Ops, .. T("mouse-accel").Ops]));
+        Assert.False(_host.Registry.KeyExists(Devices.Displays + @"\0000"));
+    }
+
+    [Fact]
+    public void Power_settings_go_back_in_the_plan_they_were_changed_in()
+    {
+        const string wifi = "12bbebe6-58d6-4636-95bb-3217ef867c1a";
+        NewEngine().Apply(T("net-wifi-power"));
+        Assert.Equal([0, 0], _host.Power[(FakeHost.Balanced, wifi)]);
+        NewEngine().Apply(T("ultimate-power"));
+        Assert.Equal(Status.Off, NewEngine().GetStatus(T("net-wifi-power")));
+        NewEngine().Revert(T("net-wifi-power"));
+        Assert.Equal([1, 2], _host.Power[(FakeHost.Balanced, wifi)]);
+    }
+
+    [Fact]
     public void Old_builds_and_missing_services_are_unavailable()
     {
         _host.Build = 19045;

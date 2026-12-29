@@ -35,6 +35,8 @@ public interface IRegistry
     void Delete(string path, string name);
     bool KeyExists(string path);
     IReadOnlyList<string> ValueNames(string path);
+    /// <summary>The names of the keys directly under a key.</summary>
+    IReadOnlyList<string> SubKeys(string path);
 }
 
 /// <param name="root">Optional HKCU subkey that every path is redirected under. Used by the tests.</param>
@@ -68,6 +70,8 @@ public sealed class WindowsRegistry(string? root = null) : IRegistry
     public bool KeyExists(string path) => Read(path, false, _ => true);
 
     public IReadOnlyList<string> ValueNames(string path) => Read<IReadOnlyList<string>>(path, [], k => k.GetValueNames());
+
+    public IReadOnlyList<string> SubKeys(string path) => Read<IReadOnlyList<string>>(path, [], k => k.GetSubKeyNames());
 
     public void Set(string path, string name, RegValue value)
     {
