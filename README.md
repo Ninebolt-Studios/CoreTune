@@ -33,13 +33,13 @@ To add a tweak, add one entry to `src/CoreTune.Core/Catalog.cs`. The tests cover
 
 ## Website
 
-The site is in `site/` and runs on Cloudflare Workers. It reads the tweak list from `Catalog.cs` when it builds.
+[coretune.cookielauncher.org](https://coretune.cookielauncher.org) is built from `site/`. It reads the tweak list from `Catalog.cs` when it builds. A Cloudflare Worker (`site/worker.js`) serves the built copy in `site/live`; see the README there for how to update it.
 
 ```
 cd site
 npm install
 npm run dev
-npm run deploy
+npm run build
 ```
 
 ## Undo data

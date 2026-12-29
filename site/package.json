@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "deploy": "vite build && cf deploy ./dist"
+    "build": "vite build"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.3",
