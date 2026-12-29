@@ -253,6 +253,19 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void Every_downside_has_a_kind() =>
+        Assert.All(Catalog.All, t => Assert.Equal(t.Tradeoff is null, t.Cost == Cost.None));
+
+    [Fact]
+    public void Presets_never_lower_security_and_spare_the_battery()
+    {
+        Assert.DoesNotContain(Catalog.All, t => t.Cost == Cost.Security && t.IsIn(Preset.Max, false));
+        Assert.DoesNotContain(Catalog.All, t => t.Cost == Cost.Battery && t.IsIn(Preset.Max, true));
+        Assert.True(T("ultimate-power").IsIn(Preset.Recommended, false));
+        Assert.False(T("proc-xbox").IsIn(Preset.Max, false));
+    }
+
+    [Fact]
     public void Website_list_is_up_to_date()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);

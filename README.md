@@ -19,7 +19,7 @@ CoreTune records your old settings before it changes them. Turn a switch off, or
 
 ## What it leaves out
 
-CoreTune skips tweaks that do nothing or backfire, such as "RAM cleaners", smaller mouse queues, or setting SystemResponsiveness to 0, which Windows reads as the default. If a tweak only helps some PCs, it says so. It never turns off Windows Update, Defender or CPU security mitigations. The max preset does turn off Memory Integrity, a real security trade-off that is marked in the list. Untick it if you want to keep it.
+CoreTune skips tweaks that do nothing or backfire, such as "RAM cleaners", smaller mouse queues, or setting SystemResponsiveness to 0, which Windows reads as the default. If a tweak only helps some PCs, it says so. It never turns off Windows Update, Defender or CPU security mitigations. Turning off Memory Integrity, a real security trade-off, is in no preset: you have to choose it yourself. On a laptop, the presets leave out tweaks that use more battery.
 
 ## Install
 

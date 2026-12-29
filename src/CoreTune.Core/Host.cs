@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace CoreTune.Core;
 
@@ -10,6 +11,8 @@ public interface IHost
 {
     IRegistry Registry { get; }
     int Build { get; }
+    /// <summary>True on laptops and tablets.</summary>
+    bool HasBattery { get; }
     INvidiaSettings Nvidia { get; }
     CommandResult Run(string tool, params string[] args);
 }
@@ -28,7 +31,15 @@ public sealed class WindowsHost : IHost
 {
     public IRegistry Registry { get; } = new WindowsRegistry();
     public int Build { get; } = Environment.OSVersion.Version.Build;
+    public bool HasBattery { get; } = GetSystemPowerStatus(out var power) && power.Battery is not (NoBattery or UnknownBattery);
     public INvidiaSettings Nvidia { get; } = new NvidiaSettings();
+
+    const byte NoBattery = 128, UnknownBattery = 255;
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct PowerStatus { public byte Mains, Battery, Percent, Saver; public int Seconds, FullSeconds; }
+
+    [DllImport("kernel32.dll")] static extern bool GetSystemPowerStatus(out PowerStatus status);
 
     public CommandResult Run(string tool, params string[] args)
     {

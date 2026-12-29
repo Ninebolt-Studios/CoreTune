@@ -40,6 +40,7 @@ public sealed class FakeHost : IHost, IDisposable
     readonly string _root = $@"Software\CoreTuneTests\{Guid.NewGuid():N}";
     public IRegistry Registry { get; }
     public int Build { get; set; } = 26100;
+    public bool HasBattery { get; set; }
     public FakeNvidia Nvidia { get; } = new();
     INvidiaSettings IHost.Nvidia => Nvidia;
     /// <summary>Plan, then setting, then the mains and battery values.</summary>

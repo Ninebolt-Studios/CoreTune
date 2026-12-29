@@ -4,6 +4,8 @@ public enum Category { Gaming, Graphics, Network, Processes, Privacy, Background
 /// <summary>Recommended is a subset of Max. Optional tweaks are in neither preset.</summary>
 public enum Preset { Optional, Max, Recommended }
 public enum Needs { Nothing, Explorer, SignOut, Reboot }
+/// <summary>The kind of downside, so that a serious one stands out from a small one.</summary>
+public enum Cost { None, Small, Feature, Battery, Security }
 public enum Status { Off, On, Unavailable }
 
 public sealed record Tweak(string Id, Category Category, string Name, string Description, Op[] Ops)
@@ -12,7 +14,12 @@ public sealed record Tweak(string Id, Category Category, string Name, string Des
     public Needs Needs { get; init; }
     /// <summary>What you give up, if anything. Shown next to the tweak.</summary>
     public string? Tradeoff { get; init; }
+    public Cost Cost { get; init; }
     public int MinBuild { get; init; }
+
+    /// <summary>Presets leave out what costs battery on a PC that has one.</summary>
+    public bool IsIn(Preset preset, bool hasBattery) => Preset != Preset.Optional && Preset >= preset && !(hasBattery && Cost == Cost.Battery);
+
     /// <summary>The graphics card brand it is for, if it is for one.</summary>
     public Gpu? Gpu { get; init; }
     /// <summary>Whether the one-click pack for that brand includes it.</summary>

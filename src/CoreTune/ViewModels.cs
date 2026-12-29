@@ -30,6 +30,7 @@ public sealed class Row(string name, string description) : Observable
     public string Description => description;
     public string? Tradeoff { get; init; }
     public bool HasTradeoff => Tradeoff is not null;
+    public bool IsSerious => Item is Tweak { Cost: Cost.Security };
     public bool IsSwitch { get; init; }
     public object? Item { get; init; }
     /// <summary>Called when the person changes it, but not after <see cref="Show"/>.</summary>
@@ -270,7 +271,7 @@ public sealed class MainViewModel : Observable
         page.Rows.Clear();
         foreach (var (t, s) in tweaks.Zip(states))
         {
-            var row = new Row(t.Name, t.Description) { Tradeoff = t.Tradeoff, IsSwitch = true, Item = t, Changed = r => _ = Toggle(r, t) };
+            var row = new Row(t.Name, t.Description) { Tradeoff = Downside(t), IsSwitch = true, Item = t, Changed = r => _ = Toggle(r, t) };
             ShowStatus(row, s);
             page.Rows.Add(row);
         }
@@ -293,6 +294,8 @@ public sealed class MainViewModel : Observable
         if (cards.Count == 0) page.Rows.Add(new("No supported graphics card found", "CoreTune has packs for NVIDIA, AMD and Intel. Install the driver from the maker's website first.") { CanChange = false });
         page.Status = cards.Count == 0 ? null : $"Found: {string.Join(", ", cards.Select(c => c.Name).Distinct())}.";
     }
+
+    static string? Downside(Tweak t) => t.Cost == Cost.Security ? $"Lowers security. {t.Tradeoff}" : t.Tradeoff;
 
     static string Brand(Gpu g) => g switch { Gpu.Nvidia => "NVIDIA", Gpu.Amd => "AMD", _ => "Intel" };
 
@@ -326,12 +329,17 @@ public sealed class MainViewModel : Observable
         page.Rows.Clear();
         foreach (var t in off)
         {
-            var row = new Row(t.Name, t.Description) { Tradeoff = t.Tradeoff, Item = t, Changed = _ => UpdateAction() };
-            row.Show(_setup is not null || t.Preset == Preset.Recommended);
+            var row = new Row(t.Name, t.Description) { Tradeoff = Downside(t), Item = t, Changed = _ => UpdateAction() };
+            row.Show(_setup is not null || t.IsIn(Preset.Recommended, _host.HasBattery));
             page.Rows.Add(row);
         }
+        page.Status = _setup is null ? LaptopNote() : null;
         if (off.Count == 0) page.Rows.Add(new("All tuned", _setup is null ? "Every preset tweak that works on this PC is on." : "Every tweak in this setup that works on this PC is on.") { CanChange = false });
     }
+
+    /// <summary>Says why some rows are not ticked on a laptop.</summary>
+    string? LaptopNote() => _host.HasBattery && Pages[0].Rows.Any(r => r is { IsOn: false, Item: Tweak { Cost: Cost.Battery } })
+        ? "This PC has a battery, so tweaks that use more of it are not ticked." : null;
 
     public async Task Select(Preset preset)
     {
@@ -340,7 +348,8 @@ public sealed class MainViewModel : Observable
             _setup = null;
             await Open();
         }
-        foreach (var r in Page.Rows) if (r.Item is Tweak t) r.Show(t.Preset >= preset);
+        foreach (var r in Page.Rows) if (r.Item is Tweak t) r.Show(t.IsIn(preset, _host.HasBattery));
+        if (LaptopNote() is { } note) Message = note;
         UpdateAction();
     }
 

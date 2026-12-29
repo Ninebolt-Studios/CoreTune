@@ -19,7 +19,7 @@ public static class CatalogExport
     {
         Tweaks = Catalog.All.Select(t => new
         {
-            t.Id, t.Category, t.Name, t.Description, t.Tradeoff, t.Preset, t.Needs, t.Gpu,
+            t.Id, t.Category, t.Name, t.Description, t.Tradeoff, t.Cost, t.Preset, t.Needs, t.Gpu,
             InPack = t.InPack ? true : (bool?)null,
             MinBuild = t.MinBuild == 0 ? (int?)null : t.MinBuild,
             Changes = t.Ops.Select(o => o.Change)

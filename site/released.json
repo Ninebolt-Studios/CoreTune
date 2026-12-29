@@ -1,0 +1,936 @@
+{
+ "version": "0.3.0",
+ "date": "2026-12-29",
+ "size": 61510316,
+ "sha256": "1b071ccc18575031a65c060fb3b9fa859932866627b22d118315a579b7df70ea",
+ "catalog": {
+  "tweaks": [
+   {
+    "id": "ultimate-power",
+    "category": "Gaming",
+    "name": "Ultimate Performance power plan",
+    "description": "Keeps the CPU at high clocks and stops it parking cores, which cuts latency spikes.",
+    "tradeoff": "More power and heat. Drains laptop batteries.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "Power plan: a copy of Ultimate Performance"
+    ]
+   },
+   {
+    "id": "game-mode",
+    "category": "Gaming",
+    "name": "Game Mode",
+    "description": "Gives the game priority and holds back Windows Update while you play.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\GameBar\\AutoGameModeEnabled = 1",
+     "HKCU\\Software\\Microsoft\\GameBar\\AllowAutoGameMode = 1"
+    ]
+   },
+   {
+    "id": "game-dvr",
+    "category": "Gaming",
+    "name": "Turn off background recording",
+    "description": "Stops Game Bar from constantly recording your gameplay, which costs GPU time.",
+    "tradeoff": "Game Bar clips stop working. OBS and GPU recorders are not affected.",
+    "preset": "Recommended",
+    "needs": "SignOut",
+    "changes": [
+     "HKCU\\System\\GameConfigStore\\GameDVR_Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\\AppCaptureEnabled = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\\AllowGameDVR = 0"
+    ]
+   },
+   {
+    "id": "hags",
+    "category": "Gaming",
+    "name": "Hardware-accelerated GPU scheduling",
+    "description": "Lets the GPU manage its own queue. Needed for DLSS Frame Generation.",
+    "preset": "Recommended",
+    "needs": "Reboot",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\HwSchMode = 2"
+    ]
+   },
+   {
+    "id": "windowed-opt",
+    "category": "Gaming",
+    "name": "Optimizations for windowed games",
+    "description": "Gives older DirectX 10 and 11 games in a window the same low latency as fullscreen.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "minBuild": 22000,
+    "changes": [
+     "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences\\DirectXUserGlobalSettings: SwapEffectUpgradeEnable=1"
+    ]
+   },
+   {
+    "id": "mouse-accel",
+    "category": "Gaming",
+    "name": "Turn off mouse acceleration",
+    "description": "Makes the pointer move the same distance for the same hand movement.",
+    "preset": "Recommended",
+    "needs": "SignOut",
+    "changes": [
+     "HKCU\\Control Panel\\Mouse\\MouseSpeed = \"0\"",
+     "HKCU\\Control Panel\\Mouse\\MouseThreshold1 = \"0\"",
+     "HKCU\\Control Panel\\Mouse\\MouseThreshold2 = \"0\""
+    ]
+   },
+   {
+    "id": "sticky-keys",
+    "category": "Gaming",
+    "name": "Turn off the Sticky Keys shortcut",
+    "description": "Pressing Shift five times no longer pulls you out of the game.",
+    "preset": "Recommended",
+    "needs": "SignOut",
+    "changes": [
+     "HKCU\\Control Panel\\Accessibility\\StickyKeys\\Flags = \"506\""
+    ]
+   },
+   {
+    "id": "power-throttling",
+    "category": "Gaming",
+    "name": "Turn off power throttling",
+    "description": "Stops Windows from slowing down programs it considers to be in the background.",
+    "tradeoff": "Shorter battery life on laptops.",
+    "preset": "Max",
+    "needs": "Reboot",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\\PowerThrottlingOff = 1"
+    ]
+   },
+   {
+    "id": "memory-integrity",
+    "category": "Gaming",
+    "name": "Turn off Memory Integrity",
+    "description": "Removes virtualization overhead. Often the biggest gain here for CPU-limited games.",
+    "tradeoff": "Less protection against malicious drivers. Some anti-cheats require it on.",
+    "preset": "Max",
+    "needs": "Reboot",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity\\Enabled = 0"
+    ]
+   },
+   {
+    "id": "vrr-windowed",
+    "category": "Gaming",
+    "name": "Variable refresh rate for windowed games",
+    "description": "Lets G-Sync and FreeSync screens match the frame rate in games that lack support for it.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences\\DirectXUserGlobalSettings: VRROptimizeEnable=1"
+    ]
+   },
+   {
+    "id": "key-shortcuts",
+    "category": "Gaming",
+    "name": "Turn off Filter Keys and Toggle Keys shortcuts",
+    "description": "Holding Shift or Num Lock no longer opens a pop-up during a game.",
+    "preset": "Recommended",
+    "needs": "SignOut",
+    "changes": [
+     "HKCU\\Control Panel\\Accessibility\\Keyboard Response\\Flags = \"122\"",
+     "HKCU\\Control Panel\\Accessibility\\ToggleKeys\\Flags = \"58\""
+    ]
+   },
+   {
+    "id": "controller-guide",
+    "category": "Gaming",
+    "name": "Stop controllers opening Game Bar",
+    "description": "The Xbox button no longer pops up Game Bar. Handy with Steam.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\GameBar\\UseNexusForGameBarEnabled = 0"
+    ]
+   },
+   {
+    "id": "fullscreen-opt",
+    "category": "Gaming",
+    "name": "Turn off fullscreen optimizations",
+    "description": "Older fullscreen games take full control of the screen. Try it if one stutters.",
+    "tradeoff": "Slower Alt+Tab. Many games run just as well with it on.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\System\\GameConfigStore\\GameDVR_FSEBehaviorMode = 2",
+     "HKCU\\System\\GameConfigStore\\GameDVR_HonorUserFSEBehaviorMode = 1",
+     "HKCU\\System\\GameConfigStore\\GameDVR_DXGIHonorFSEWindowsCompatible = 1"
+    ]
+   },
+   {
+    "id": "mpo",
+    "category": "Gaming",
+    "name": "Turn off multiplane overlay",
+    "description": "A fix for flickering, black flashes or stutter on some GPUs, mostly with several screens.",
+    "tradeoff": "Can add latency in windowed games. Use it only if you have the problem. Not every Windows build obeys it.",
+    "preset": "Optional",
+    "needs": "Reboot",
+    "changes": [
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\\OverlayTestMode = 5",
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\DisableOverlays = 1"
+    ]
+   },
+   {
+    "id": "global-timer",
+    "category": "Gaming",
+    "name": "System-wide timer resolution",
+    "description": "One program's precise timer applies to all programs again, like before Windows 10 2004.",
+    "tradeoff": "Uses more power. Most games see no difference.",
+    "preset": "Optional",
+    "needs": "Reboot",
+    "minBuild": 22000,
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\\GlobalTimerResolutionRequests = 1"
+    ]
+   },
+   {
+    "id": "telemetry",
+    "category": "Privacy",
+    "name": "Minimum diagnostic data",
+    "description": "Sets diagnostic data to the lowest level your edition allows and turns off the service that sends it.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\AllowTelemetry = 0",
+     "Service DiagTrack: disabled"
+    ]
+   },
+   {
+    "id": "telemetry-tasks",
+    "category": "Privacy",
+    "name": "Turn off telemetry tasks",
+    "description": "Stops the compatibility scan and usage reports, which are known for sudden CPU and disk load.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "Scheduled task \\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser: disabled",
+     "Scheduled task \\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator: disabled",
+     "Scheduled task \\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip: disabled"
+    ]
+   },
+   {
+    "id": "ads",
+    "category": "Privacy",
+    "name": "Turn off ads and suggestions",
+    "description": "No suggested apps, tips, lock screen ads or silently installed games.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\\Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\\TailoredExperiencesWithDiagnosticDataEnabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SilentInstalledAppsEnabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SystemPaneSuggestionsEnabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SoftLandingEnabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-310093Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338387Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338388Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338389Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338393Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353694Enabled = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353696Enabled = 0"
+    ]
+   },
+   {
+    "id": "web-search",
+    "category": "Privacy",
+    "name": "Turn off web results in Start",
+    "description": "Start search shows only your apps, files and settings, and responds faster.",
+    "preset": "Recommended",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\\DisableSearchBoxSuggestions = 1"
+    ]
+   },
+   {
+    "id": "activity",
+    "category": "Privacy",
+    "name": "Turn off activity history",
+    "description": "Windows stops collecting which apps and files you open.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\PublishUserActivities = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\UploadUserActivities = 0"
+    ]
+   },
+   {
+    "id": "recall",
+    "category": "Privacy",
+    "name": "Turn off Recall snapshots",
+    "description": "Blocks the Windows AI feature that saves pictures of your screen.",
+    "preset": "Recommended",
+    "needs": "Reboot",
+    "minBuild": 26100,
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableAIDataAnalysis = 1"
+    ]
+   },
+   {
+    "id": "start-ads",
+    "category": "Privacy",
+    "name": "Turn off Start and Explorer promotions",
+    "description": "No recommended apps in Start, OneDrive ads in Explorer or Microsoft account nags.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_IrisRecommendations = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_AccountNotifications = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShowSyncProviderNotifications = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications\\EnableAccountNotifications = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\\ScoobeSystemSettingEnabled = 0"
+    ]
+   },
+   {
+    "id": "search-highlights",
+    "category": "Privacy",
+    "name": "Turn off search highlights",
+    "description": "Removes the daily pictures and trending topics from Windows search.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\IsDynamicSearchBoxEnabled = 0"
+    ]
+   },
+   {
+    "id": "typing-data",
+    "category": "Privacy",
+    "name": "Don't collect typing and handwriting",
+    "description": "Windows stops building a personal dictionary from what you type and sending samples.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Input\\TIPC\\Enabled = 0",
+     "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitTextCollection = 1",
+     "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitInkCollection = 1",
+     "HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\\HarvestContacts = 0",
+     "HKCU\\Software\\Microsoft\\Personalization\\Settings\\AcceptedPrivacyPolicy = 0"
+    ]
+   },
+   {
+    "id": "feedback",
+    "category": "Privacy",
+    "name": "No feedback requests",
+    "description": "Windows stops asking what you think of it.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Siuf\\Rules\\NumberOfSIUFInPeriod = 0"
+    ]
+   },
+   {
+    "id": "language-list",
+    "category": "Privacy",
+    "name": "Hide your language list from websites",
+    "description": "One less detail that sites can use to recognize you.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Control Panel\\International\\User Profile\\HttpAcceptLanguageOptOut = 1"
+    ]
+   },
+   {
+    "id": "remote-assistance",
+    "category": "Privacy",
+    "name": "Turn off Remote Assistance",
+    "description": "Blocks the old remote help feature. Remote Desktop and Quick Assist are separate.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance\\fAllowToGetHelp = 0"
+    ]
+   },
+   {
+    "id": "speech",
+    "category": "Privacy",
+    "name": "Turn off online speech recognition",
+    "description": "Your voice is no longer sent to Microsoft for recognition.",
+    "tradeoff": "Voice typing with Win+H stops working.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\\HasAccepted = 0"
+    ]
+   },
+   {
+    "id": "app-tracking",
+    "category": "Privacy",
+    "name": "Don't track app launches",
+    "description": "Windows stops counting which apps you start.",
+    "tradeoff": "Start can no longer show your most used apps.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_TrackProgs = 0"
+    ]
+   },
+   {
+    "id": "location",
+    "category": "Privacy",
+    "name": "Turn off location",
+    "description": "No app or website can ask Windows where you are.",
+    "tradeoff": "Breaks Find my device, automatic time zone and local weather.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\\Value = \"Deny\""
+    ]
+   },
+   {
+    "id": "error-reporting",
+    "category": "Privacy",
+    "name": "Turn off error reporting",
+    "description": "Crash details stay on your PC.",
+    "tradeoff": "Crashes leave less information to troubleshoot with.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\Disabled = 1"
+    ]
+   },
+   {
+    "id": "edge-extras",
+    "category": "Privacy",
+    "name": "Quieter Edge",
+    "description": "Turns off the sidebar, shopping pop-ups, tips and ad personalization in Edge.",
+    "tradeoff": "Edge says it is managed by your organization.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\HubsSidebarEnabled = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\EdgeShoppingAssistantEnabled = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\ShowRecommendationsEnabled = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\PersonalizationReportingEnabled = 0"
+    ]
+   },
+   {
+    "id": "click-to-do",
+    "category": "Privacy",
+    "name": "Turn off Click to Do",
+    "description": "Removes the AI actions that read what is on your screen.",
+    "preset": "Optional",
+    "needs": "SignOut",
+    "minBuild": 26100,
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableClickToDo = 1"
+    ]
+   },
+   {
+    "id": "app-ai",
+    "category": "Privacy",
+    "name": "Turn off AI in Notepad and Paint",
+    "description": "Removes the writing and image generation buttons.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "minBuild": 22621,
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\WindowsNotepad\\DisableAIFeatures = 1",
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableCocreator = 1",
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableGenerativeFill = 1",
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableImageCreator = 1"
+    ]
+   },
+   {
+    "id": "widgets",
+    "category": "Background",
+    "name": "Turn off Widgets",
+    "description": "Removes the news and weather board along with the browser processes behind it.",
+    "preset": "Recommended",
+    "needs": "Reboot",
+    "minBuild": 22000,
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\\AllowNewsAndInterests = 0"
+    ]
+   },
+   {
+    "id": "edge-background",
+    "category": "Background",
+    "name": "Stop Edge running in the background",
+    "description": "Edge no longer preloads at sign-in or stays in memory after you close it.",
+    "tradeoff": "Edge says it is managed by your organization.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\StartupBoostEnabled = 0",
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\BackgroundModeEnabled = 0"
+    ]
+   },
+   {
+    "id": "delivery-opt",
+    "category": "Background",
+    "name": "Don't share updates with other PCs",
+    "description": "Stops Windows from using your upload bandwidth to send updates to strangers.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\DODownloadMode = 0"
+    ]
+   },
+   {
+    "id": "startup-delay",
+    "category": "Background",
+    "name": "No startup app delay",
+    "description": "Startup apps launch right after sign-in instead of being held back.",
+    "preset": "Max",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\\StartupDelayInMSec = 0"
+    ]
+   },
+   {
+    "id": "background-apps",
+    "category": "Background",
+    "name": "Block Store apps in the background",
+    "description": "Store apps run only while they are open.",
+    "tradeoff": "Notifications from closed Store apps stop, including alarms and mail.",
+    "preset": "Max",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\\LetAppsRunInBackground = 2"
+    ]
+   },
+   {
+    "id": "fast-startup",
+    "category": "Background",
+    "name": "Turn off Fast Startup",
+    "description": "Shutting down becomes a real shutdown, which fixes many odd driver problems.",
+    "tradeoff": "Slightly slower cold boot.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\\HiberbootEnabled = 0"
+    ]
+   },
+   {
+    "id": "search-index",
+    "category": "Background",
+    "name": "Turn off search indexing",
+    "description": "Ends background indexing. Worth it on slow disks or weak CPUs.",
+    "tradeoff": "File search gets much slower, and so does Outlook search.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "Service WSearch: disabled"
+    ]
+   },
+   {
+    "id": "sysmain",
+    "category": "Background",
+    "name": "Turn off SysMain",
+    "description": "Stops preloading apps into memory. Can help with constant disk use on hard drives.",
+    "tradeoff": "Apps may open slower. Rarely helps on an SSD.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "Service SysMain: disabled"
+    ]
+   },
+   {
+    "id": "print-spooler",
+    "category": "Background",
+    "name": "Turn off the print spooler",
+    "description": "One less service if you never print.",
+    "tradeoff": "Printing stops working, including Print to PDF.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "Service Spooler: disabled"
+    ]
+   },
+   {
+    "id": "offline-maps",
+    "category": "Background",
+    "name": "Turn off the offline maps service",
+    "description": "Stops update checks for maps that hardly anyone downloads.",
+    "preset": "Recommended",
+    "needs": "Nothing",
+    "changes": [
+     "Service MapsBroker: disabled"
+    ]
+   },
+   {
+    "id": "fast-shutdown",
+    "category": "Background",
+    "name": "Faster shutdown",
+    "description": "Closes hung apps and services after 2 seconds instead of 5 or more.",
+    "tradeoff": "Apps close without asking, so unsaved work is lost if you forget to save.",
+    "preset": "Optional",
+    "needs": "Reboot",
+    "changes": [
+     "HKCU\\Control Panel\\Desktop\\AutoEndTasks = \"1\"",
+     "HKCU\\Control Panel\\Desktop\\WaitToKillAppTimeout = \"2000\"",
+     "HKCU\\Control Panel\\Desktop\\HungAppTimeout = \"2000\"",
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WaitToKillServiceTimeout = \"2000\""
+    ]
+   },
+   {
+    "id": "hibernation",
+    "category": "Background",
+    "name": "Turn off hibernation",
+    "description": "Deletes the hibernation file, which frees several gigabytes on the system drive.",
+    "tradeoff": "No hibernate or Fast Startup. A laptop that runs empty while asleep loses open work.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "powercfg /hibernate off"
+    ]
+   },
+   {
+    "id": "driver-updates",
+    "category": "Background",
+    "name": "No drivers from Windows Update",
+    "description": "Stops Windows from replacing the GPU driver you installed.",
+    "tradeoff": "You have to update all drivers yourself.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\ExcludeWUDriversInQualityUpdate = 1"
+    ]
+   },
+   {
+    "id": "transparency",
+    "category": "Look",
+    "name": "Turn off transparency",
+    "description": "Solid taskbar and menus. Saves some GPU work.",
+    "preset": "Max",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\EnableTransparency = 0"
+    ]
+   },
+   {
+    "id": "animations",
+    "category": "Look",
+    "name": "Turn off window animations",
+    "description": "Windows and menus appear at once instead of sliding in.",
+    "preset": "Max",
+    "needs": "SignOut",
+    "changes": [
+     "HKCU\\Control Panel\\Desktop\\WindowMetrics\\MinAnimate = \"0\"",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarAnimations = 0",
+     "HKCU\\Control Panel\\Desktop\\MenuShowDelay = \"0\""
+    ]
+   },
+   {
+    "id": "dark-mode",
+    "category": "Look",
+    "name": "Dark mode",
+    "description": "Dark theme for Windows and apps.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\AppsUseLightTheme = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\SystemUsesLightTheme = 0"
+    ]
+   },
+   {
+    "id": "classic-menu",
+    "category": "Look",
+    "name": "Classic right-click menu",
+    "description": "The full Windows 10 menu, without \"Show more options\".",
+    "tradeoff": "Not supported by Microsoft, so an update can break it.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "minBuild": 22000,
+    "changes": [
+     "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\\(Default) = \"\"",
+     "HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32\\(Default) = \"\""
+    ]
+   },
+   {
+    "id": "taskbar-left",
+    "category": "Look",
+    "name": "Start button on the left",
+    "description": "Aligns the taskbar to the left, like Windows 10.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "minBuild": 22000,
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarAl = 0"
+    ]
+   },
+   {
+    "id": "task-view",
+    "category": "Look",
+    "name": "Hide the Task View button",
+    "description": "Win+Tab still works.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShowTaskViewButton = 0"
+    ]
+   },
+   {
+    "id": "search-box",
+    "category": "Look",
+    "name": "Hide the taskbar search box",
+    "description": "Open Start and type to search instead.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\\SearchboxTaskbarMode = 0"
+    ]
+   },
+   {
+    "id": "end-task",
+    "category": "Look",
+    "name": "End Task in the taskbar menu",
+    "description": "Right-click a frozen app on the taskbar to kill it.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "minBuild": 22631,
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\\TaskbarEndTask = 1"
+    ]
+   },
+   {
+    "id": "file-extensions",
+    "category": "Look",
+    "name": "Show file extensions",
+    "description": "See the difference between photo.jpg and photo.jpg.exe.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\HideFileExt = 0"
+    ]
+   },
+   {
+    "id": "hidden-files",
+    "category": "Look",
+    "name": "Show hidden files",
+    "description": "Shows hidden files and folders in Explorer.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Hidden = 1"
+    ]
+   },
+   {
+    "id": "this-pc",
+    "category": "Look",
+    "name": "Open Explorer to This PC",
+    "description": "Start at your drives instead of Home.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\LaunchTo = 1"
+    ]
+   },
+   {
+    "id": "clock-seconds",
+    "category": "Look",
+    "name": "Show seconds in the clock",
+    "description": "Adds seconds to the taskbar clock.",
+    "tradeoff": "Uses slightly more power.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShowSecondsInSystemClock = 1"
+    ]
+   },
+   {
+    "id": "never-combine",
+    "category": "Look",
+    "name": "Don't combine taskbar buttons",
+    "description": "Every window gets its own labeled button.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarGlomLevel = 2"
+    ]
+   },
+   {
+    "id": "snap-flyout",
+    "category": "Look",
+    "name": "Turn off the snap layout pop-up",
+    "description": "No layout menu when you point at the maximize button. Dragging to an edge still works.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "minBuild": 22000,
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\EnableSnapAssistFlyout = 0"
+    ]
+   },
+   {
+    "id": "snap-suggest",
+    "category": "Look",
+    "name": "No suggestions when you snap a window",
+    "description": "Snapping one window no longer offers others for the free space.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\SnapAssist = 0"
+    ]
+   },
+   {
+    "id": "compact-view",
+    "category": "Look",
+    "name": "Compact view in Explorer",
+    "description": "Less space between files, like Windows 10.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "minBuild": 22000,
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\UseCompactMode = 1"
+    ]
+   },
+   {
+    "id": "full-path",
+    "category": "Look",
+    "name": "Full path in the Explorer title",
+    "description": "Shows the whole folder path in the title.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState\\FullPath = 1"
+    ]
+   },
+   {
+    "id": "recent-files",
+    "category": "Look",
+    "name": "Hide recent files and folders",
+    "description": "Explorer stops listing what you opened lately.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ShowRecent = 0",
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ShowFrequent = 0"
+    ]
+   },
+   {
+    "id": "gallery",
+    "category": "Look",
+    "name": "Remove Gallery from Explorer",
+    "description": "Takes Gallery out of the sidebar. Your photos stay where they are.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "minBuild": 22631,
+    "changes": [
+     "HKCU\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}\\System.IsPinnedToNameSpaceTree = 0"
+    ]
+   },
+   {
+    "id": "shortcut-suffix",
+    "category": "Look",
+    "name": "No \"- Shortcut\" in new shortcut names",
+    "description": "New shortcuts keep the original name.",
+    "preset": "Optional",
+    "needs": "Explorer",
+    "changes": [
+     "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\NamingTemplates\\ShortcutNameTemplate = \"%s.lnk\""
+    ]
+   },
+   {
+    "id": "wallpaper-quality",
+    "category": "Look",
+    "name": "Full quality wallpaper",
+    "description": "Windows no longer compresses JPEG wallpapers. Set your wallpaper again afterwards.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKCU\\Control Panel\\Desktop\\JPEGImportQuality = 100"
+    ]
+   },
+   {
+    "id": "login-blur",
+    "category": "Look",
+    "name": "No blur on the sign-in screen",
+    "description": "Keeps the background picture sharp.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\DisableAcrylicBackgroundOnLogon = 1"
+    ]
+   },
+   {
+    "id": "startup-sound",
+    "category": "Look",
+    "name": "No startup sound",
+    "description": "Your PC starts silently.",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "minBuild": 22000,
+    "changes": [
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation\\DisableStartupSound = 1",
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\EditionOverrides\\UserSetting_DisableStartupSound = 1"
+    ]
+   },
+   {
+    "id": "verbose-status",
+    "category": "Look",
+    "name": "Detailed startup and shutdown messages",
+    "description": "Shows what Windows is waiting for instead of only \"Please wait\".",
+    "preset": "Optional",
+    "needs": "Nothing",
+    "changes": [
+     "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\VerboseStatus = 1"
+    ]
+   },
+   {
+    "id": "crash-details",
+    "category": "Look",
+    "name": "Technical details on crash screens",
+    "description": "Shows the error parameters, which help when you look up a crash.",
+    "preset": "Optional",
+    "needs": "Reboot",
+    "changes": [
+     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CrashControl\\DisplayParameters = 1"
+    ]
+   }
+  ],
+  "apps": [
+   "Copilot",
+   "Cortana",
+   "News",
+   "Weather",
+   "Get Help",
+   "Tips",
+   "Feedback Hub",
+   "Microsoft 365 hub",
+   "New Outlook",
+   "Mail and Calendar",
+   "Teams",
+   "Teams (old)",
+   "Skype",
+   "People",
+   "Phone Link",
+   "To Do",
+   "Power Automate",
+   "Dev Home",
+   "Maps",
+   "Movies & TV",
+   "Media Player",
+   "Clipchamp",
+   "Solitaire",
+   "3D Viewer",
+   "Mixed Reality Portal",
+   "LinkedIn",
+   "TikTok",
+   "Disney+",
+   "Candy Crush Saga",
+   "Candy Crush Soda"
+  ],
+  "cleanup": [
+   {
+    "name": "Temporary files",
+    "description": "Leftovers from apps and installers"
+   },
+   {
+    "name": "Windows Update downloads",
+    "description": "Installers for updates. Windows downloads again what it still needs"
+   },
+   {
+    "name": "Crash dumps and error reports",
+    "description": "Only useful if you are debugging a crash"
+   },
+   {
+    "name": "Thumbnail cache",
+    "description": "Explorer rebuilds it as you browse"
+   }
+  ]
+ }
+}

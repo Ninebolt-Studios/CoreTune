@@ -6,6 +6,7 @@
       "name": "Ultimate Performance power plan",
       "description": "Keeps the CPU at high clocks and stops it parking cores, which cuts latency spikes.",
       "tradeoff": "More power and heat. Drains laptop batteries.",
+      "cost": "Battery",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -17,6 +18,7 @@
       "category": "Gaming",
       "name": "Game Mode",
       "description": "Gives the game priority and holds back Windows Update while you play.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -30,6 +32,7 @@
       "name": "Turn off background recording",
       "description": "Stops Game Bar from constantly recording your gameplay, which costs GPU time.",
       "tradeoff": "Game Bar clips stop working. OBS and GPU recorders are not affected.",
+      "cost": "Feature",
       "preset": "Recommended",
       "needs": "SignOut",
       "changes": [
@@ -43,6 +46,7 @@
       "category": "Gaming",
       "name": "Hardware-accelerated GPU scheduling",
       "description": "Lets the GPU manage its own queue. Needed for DLSS Frame Generation.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Reboot",
       "changes": [
@@ -54,6 +58,7 @@
       "category": "Gaming",
       "name": "Optimizations for windowed games",
       "description": "Gives older DirectX 10 and 11 games in a window the same low latency as fullscreen.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "minBuild": 22000,
@@ -66,6 +71,7 @@
       "category": "Gaming",
       "name": "Turn off mouse acceleration",
       "description": "Makes the pointer move the same distance for the same hand movement.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "SignOut",
       "changes": [
@@ -79,6 +85,7 @@
       "category": "Gaming",
       "name": "Turn off the Sticky Keys shortcut",
       "description": "Pressing Shift five times no longer pulls you out of the game.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "SignOut",
       "changes": [
@@ -91,6 +98,7 @@
       "name": "Turn off power throttling",
       "description": "Stops Windows from slowing down programs it considers to be in the background.",
       "tradeoff": "Shorter battery life on laptops.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -101,9 +109,10 @@
       "id": "memory-integrity",
       "category": "Gaming",
       "name": "Turn off Memory Integrity",
-      "description": "Removes virtualization overhead. Often the biggest gain here for CPU-limited games.",
-      "tradeoff": "Less protection against malicious drivers. Some anti-cheats require it on.",
-      "preset": "Max",
+      "description": "Removes virtualization overhead, which can help games that are limited by the CPU. In no preset, because it turns off a Windows security feature.",
+      "tradeoff": "Less protection against malicious drivers and malware that hides in Windows. Some anti-cheats require it on.",
+      "cost": "Security",
+      "preset": "Optional",
       "needs": "Reboot",
       "changes": [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity\\Enabled = 0"
@@ -114,6 +123,7 @@
       "category": "Gaming",
       "name": "Variable refresh rate for windowed games",
       "description": "Lets G-Sync and FreeSync screens match the frame rate in games that lack support for it.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -125,6 +135,7 @@
       "category": "Gaming",
       "name": "Turn off Filter Keys and Toggle Keys shortcuts",
       "description": "Holding Shift or Num Lock no longer opens a pop-up during a game.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "SignOut",
       "changes": [
@@ -137,6 +148,7 @@
       "category": "Gaming",
       "name": "Stop controllers opening Game Bar",
       "description": "The Xbox button no longer pops up Game Bar. Handy with Steam.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -149,6 +161,7 @@
       "name": "Turn off fullscreen optimizations",
       "description": "Older fullscreen games take full control of the screen. Try it if one stutters.",
       "tradeoff": "Slower Alt+Tab. Many games run just as well with it on.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -163,6 +176,7 @@
       "name": "Turn off multiplane overlay",
       "description": "A fix for flickering, black flashes or stutter on some GPUs, mostly with several screens.",
       "tradeoff": "Can add latency in windowed games. Use it only if you have the problem. Not every Windows build obeys it.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -176,6 +190,7 @@
       "name": "System-wide timer resolution",
       "description": "One program's precise timer applies to all programs again, like before Windows 10 2004.",
       "tradeoff": "Uses more power. Most games see no difference.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Reboot",
       "minBuild": 22000,
@@ -189,6 +204,7 @@
       "name": "USB devices stay awake",
       "description": "Windows no longer puts idle USB devices to sleep, which can make a mouse, headset or controller cut out.",
       "tradeoff": "Shorter battery life.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -201,6 +217,7 @@
       "name": "PCI Express power saving off",
       "description": "The connection to the graphics card and SSD stays at full speed.",
       "tradeoff": "Shorter battery life.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -213,6 +230,7 @@
       "name": "Prefer maximum performance",
       "description": "Holds the card at high clocks in games, so it doesn't slow down in light scenes and stutter back up.",
       "tradeoff": "More power and heat while a game runs.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Nvidia",
@@ -227,6 +245,7 @@
       "name": "Low latency mode",
       "description": "Queues one frame instead of several, so what you see is closer to what you just did.",
       "tradeoff": "Can cost a little FPS when the CPU is the limit. Games with Reflex already do this better.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Nvidia",
@@ -241,6 +260,7 @@
       "name": "Texture filtering for speed",
       "description": "The driver spends less work on smoothing textures.",
       "tradeoff": "Slightly less sharp ground and walls in the distance.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Nvidia",
@@ -256,6 +276,7 @@
       "name": "Unlimited shader cache",
       "description": "Keeps compiled shaders instead of throwing old ones away, so games compile and stutter less often.",
       "tradeoff": "Can grow to many gigabytes on the system drive.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Nvidia",
@@ -269,6 +290,7 @@
       "category": "Graphics",
       "name": "Turn off NVIDIA telemetry",
       "description": "Opts out of usage reports and stops the old telemetry service if your driver still has it.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Nvidia",
@@ -284,6 +306,7 @@
       "name": "Lock the highest clocks all the time",
       "description": "Never lets the card drop to a lower power state, not even on the desktop.",
       "tradeoff": "Much higher idle power and heat. Not documented by NVIDIA, and some cards ignore it.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Reboot",
       "gpu": "Nvidia",
@@ -297,6 +320,7 @@
       "name": "Turn off ultra low power state",
       "description": "Stops the card from going into deep sleep. Fixes slow wake-ups, black screens and unstable overclocks.",
       "tradeoff": "Slightly higher idle power.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Reboot",
       "gpu": "Amd",
@@ -311,6 +335,7 @@
       "name": "Texture filtering for speed",
       "description": "The driver spends less work on smoothing textures.",
       "tradeoff": "Slightly less sharp ground and walls in the distance.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "gpu": "Amd",
@@ -324,6 +349,7 @@
       "category": "Graphics",
       "name": "Shader cache always on",
       "description": "Keeps compiled shaders for every game, not only the ones AMD picked, so games stutter less often.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Reboot",
       "gpu": "Amd",
@@ -337,6 +363,7 @@
       "category": "Graphics",
       "name": "Turn off AMD's User Experience Program",
       "description": "Stops the program that collects and uploads usage data.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Amd",
@@ -352,6 +379,7 @@
       "name": "Maximum performance for Intel graphics",
       "description": "Lets built-in Intel graphics run at full speed in the active power plan.",
       "tradeoff": "Shorter battery life. Intel's own app can set it back.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Intel",
@@ -366,6 +394,7 @@
       "name": "Turn off adaptive dimming",
       "description": "Stops the laptop screen from changing brightness and contrast with what is on it.",
       "tradeoff": "Slightly shorter battery life.",
+      "cost": "Battery",
       "preset": "Optional",
       "needs": "Reboot",
       "gpu": "Intel",
@@ -379,6 +408,7 @@
       "category": "Graphics",
       "name": "Turn off Intel's Computing Improvement Program",
       "description": "Stops the services that collect usage data. They are also known for using CPU in the background.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "gpu": "Intel",
@@ -395,6 +425,7 @@
       "name": "Keep network adapters awake",
       "description": "Windows no longer turns off Wi-Fi or Ethernet to save power, which can cause drops and lag spikes.",
       "tradeoff": "Shorter battery life. The PC can't be woken over the network.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -409,6 +440,7 @@
       "name": "Wi-Fi at full power",
       "description": "The Wi-Fi card stays at full power in the active power plan. Changes most on battery, because it is usually like this when plugged in.",
       "tradeoff": "Shorter battery life.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -421,6 +453,7 @@
       "name": "Wi-Fi driver power saving off",
       "description": "Keeps all antennas listening and delivers packets right away instead of in batches.",
       "tradeoff": "Shorter battery life. Which settings exist depends on your Wi-Fi card.",
+      "cost": "Battery",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -435,6 +468,7 @@
       "name": "Stop looking for other access points",
       "description": "The Wi-Fi card stays on its current access point instead of scanning for a better one, which can cause ping spikes.",
       "tradeoff": "Bad if you walk around: it holds on to a weak signal. Intel cards only.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -446,6 +480,7 @@
       "category": "Network",
       "name": "Ethernet power saving off",
       "description": "Turns off Energy Efficient Ethernet and Green Ethernet, a known cause of short drops on some routers.",
+      "cost": "None",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -459,6 +494,7 @@
       "category": "Network",
       "name": "No network throttling during sound and video",
       "description": "Windows limits network traffic while something plays. This lifts the limit.",
+      "cost": "None",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -471,6 +507,7 @@
       "name": "Handle every packet at once",
       "description": "The adapter stops grouping packets before it tells the CPU, which saves a fraction of a millisecond.",
       "tradeoff": "More CPU work. Fast downloads can lower your FPS on a weak CPU.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -483,6 +520,7 @@
       "name": "Don't bundle traffic in the adapter",
       "description": "The adapter passes data on as it comes instead of collecting bigger pieces first.",
       "tradeoff": "More CPU work during fast downloads and uploads. The gain is tiny on a modern PC.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -498,6 +536,7 @@
       "name": "Send small TCP packets right away",
       "description": "Windows stops waiting to bundle small packets and confirmations.",
       "tradeoff": "Only helps games that use TCP, such as some MMOs. Most shooters use UDP and won't notice.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -511,6 +550,7 @@
       "name": "Group Windows services together",
       "description": "Services share processes like they did before Windows 10 1703. This is the big one: often dozens fewer processes and some memory back.",
       "tradeoff": "If one service crashes, the others in its group stop too.",
+      "cost": "Small",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -522,6 +562,7 @@
       "category": "Processes",
       "name": "Reserve less CPU for background work",
       "description": "Games and sound that use the Windows multimedia scheduler get 90% of the CPU instead of 80%.",
+      "cost": "None",
       "preset": "Max",
       "needs": "Reboot",
       "changes": [
@@ -534,6 +575,7 @@
       "name": "Turn off services almost nobody uses",
       "description": "Fax, shop demo mode, Insider builds, Wallet and repairing shortcuts to moved files.",
       "tradeoff": "You can't join the Windows Insider Program until you turn it off again.",
+      "cost": "Feature",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -550,6 +592,7 @@
       "name": "Turn off Xbox services",
       "description": "Fewer services if you only play on Steam, Epic or similar.",
       "tradeoff": "Breaks Game Pass, Xbox sign-in, cloud saves and some Xbox accessories.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -565,6 +608,7 @@
       "name": "Turn off Bluetooth",
       "description": "Fewer services if you have no Bluetooth devices.",
       "tradeoff": "Bluetooth headsets, controllers, mice and keyboards stop working.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -579,6 +623,7 @@
       "name": "Turn off smart card services",
       "description": "Fewer services if you never sign in with a card.",
       "tradeoff": "Smart cards and some security keys and ID card readers stop working.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -593,6 +638,7 @@
       "name": "Turn off sensor services",
       "description": "Fewer services on a desktop PC.",
       "tradeoff": "No automatic rotation or brightness on laptops and tablets.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -606,6 +652,7 @@
       "category": "Privacy",
       "name": "Minimum diagnostic data",
       "description": "Sets diagnostic data to the lowest level your edition allows and turns off the service that sends it.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -619,6 +666,7 @@
       "category": "Privacy",
       "name": "Turn off telemetry tasks",
       "description": "Stops the compatibility scan and usage reports, which are known for sudden CPU and disk load.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -632,6 +680,7 @@
       "category": "Privacy",
       "name": "Turn off ads and suggestions",
       "description": "No suggested apps, tips, lock screen ads or silently installed games.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -654,6 +703,7 @@
       "category": "Privacy",
       "name": "Turn off web results in Start",
       "description": "Start search shows only your apps, files and settings, and responds faster.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Explorer",
       "changes": [
@@ -665,6 +715,7 @@
       "category": "Privacy",
       "name": "Turn off activity history",
       "description": "Windows stops collecting which apps and files you open.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -677,6 +728,7 @@
       "category": "Privacy",
       "name": "Turn off Recall snapshots",
       "description": "Blocks the Windows AI feature that saves pictures of your screen.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Reboot",
       "minBuild": 26100,
@@ -689,6 +741,7 @@
       "category": "Privacy",
       "name": "Turn off Start and Explorer promotions",
       "description": "No recommended apps in Start, OneDrive ads in Explorer or Microsoft account nags.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -704,6 +757,7 @@
       "category": "Privacy",
       "name": "Turn off search highlights",
       "description": "Removes the daily pictures and trending topics from Windows search.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -715,6 +769,7 @@
       "category": "Privacy",
       "name": "No search history on this device",
       "description": "Windows search stops remembering what you looked for.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -726,6 +781,7 @@
       "category": "Privacy",
       "name": "Don't collect typing and handwriting",
       "description": "Windows stops building a personal dictionary from what you type and sending samples.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -741,6 +797,7 @@
       "category": "Privacy",
       "name": "No feedback requests",
       "description": "Windows stops asking what you think of it.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -752,6 +809,7 @@
       "category": "Privacy",
       "name": "Hide your language list from websites",
       "description": "One less detail that sites can use to recognize you.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -763,6 +821,7 @@
       "category": "Privacy",
       "name": "Turn off Remote Assistance",
       "description": "Blocks the old remote help feature. Remote Desktop and Quick Assist are separate.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -775,6 +834,7 @@
       "name": "Turn off online speech recognition",
       "description": "Your voice is no longer sent to Microsoft for recognition.",
       "tradeoff": "Voice typing with Win+H stops working.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -787,6 +847,7 @@
       "name": "Don't track app launches",
       "description": "Windows stops counting which apps you start.",
       "tradeoff": "Start can no longer show your most used apps.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -799,6 +860,7 @@
       "name": "Turn off location",
       "description": "No app or website can ask Windows where you are.",
       "tradeoff": "Breaks Find my device, automatic time zone and local weather.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -811,6 +873,7 @@
       "name": "Turn off error reporting",
       "description": "Crash details stay on your PC.",
       "tradeoff": "Crashes leave less information to troubleshoot with.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -823,6 +886,7 @@
       "name": "Quieter Edge",
       "description": "Turns off the sidebar, shopping pop-ups, tips and ad personalization in Edge.",
       "tradeoff": "Edge says it is managed by your organization.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -837,6 +901,7 @@
       "category": "Privacy",
       "name": "Turn off Click to Do",
       "description": "Removes the AI actions that read what is on your screen.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "SignOut",
       "minBuild": 26100,
@@ -849,6 +914,7 @@
       "category": "Privacy",
       "name": "Turn off AI in Notepad and Paint",
       "description": "Removes the writing and image generation buttons.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "minBuild": 22621,
@@ -864,6 +930,7 @@
       "category": "Background",
       "name": "Turn off Widgets",
       "description": "Removes the news and weather board along with the browser processes behind it.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Reboot",
       "minBuild": 22000,
@@ -877,6 +944,7 @@
       "name": "Stop Edge running in the background",
       "description": "Edge no longer preloads at sign-in or stays in memory after you close it.",
       "tradeoff": "Edge says it is managed by your organization.",
+      "cost": "Small",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -889,6 +957,7 @@
       "category": "Network",
       "name": "Don't share updates with other PCs",
       "description": "Stops Windows from using your upload bandwidth to send updates to strangers.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -900,6 +969,7 @@
       "category": "Background",
       "name": "No startup app delay",
       "description": "Startup apps launch right after sign-in instead of being held back.",
+      "cost": "None",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -912,6 +982,7 @@
       "name": "Block Store apps in the background",
       "description": "Store apps run only while they are open.",
       "tradeoff": "Notifications from closed Store apps stop, including alarms and mail.",
+      "cost": "Feature",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -924,6 +995,7 @@
       "name": "Turn off Fast Startup",
       "description": "Shutting down becomes a real shutdown, which fixes many odd driver problems.",
       "tradeoff": "Slightly slower cold boot.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -936,6 +1008,7 @@
       "name": "Turn off search indexing",
       "description": "Ends background indexing. Worth it on slow disks or weak CPUs.",
       "tradeoff": "File search gets much slower, and so does Outlook search.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -948,6 +1021,7 @@
       "name": "Turn off SysMain",
       "description": "Stops preloading apps into memory. Can help with constant disk use on hard drives.",
       "tradeoff": "Apps may open slower. Rarely helps on an SSD.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -960,6 +1034,7 @@
       "name": "Turn off the print spooler",
       "description": "One less service if you never print.",
       "tradeoff": "Printing stops working, including Print to PDF.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -971,6 +1046,7 @@
       "category": "Processes",
       "name": "Turn off the offline maps service",
       "description": "Stops update checks for maps that hardly anyone downloads.",
+      "cost": "None",
       "preset": "Recommended",
       "needs": "Nothing",
       "changes": [
@@ -983,6 +1059,7 @@
       "name": "Faster shutdown",
       "description": "Closes hung apps and services after 2 seconds instead of 5 or more.",
       "tradeoff": "Apps close without asking, so unsaved work is lost if you forget to save.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [
@@ -998,6 +1075,7 @@
       "name": "Turn off hibernation",
       "description": "Deletes the hibernation file, which frees several gigabytes on the system drive.",
       "tradeoff": "No hibernate or Fast Startup. A laptop that runs empty while asleep loses open work.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1010,6 +1088,7 @@
       "name": "Turn off automatic maintenance",
       "description": "Stops the daily scans and clean-ups that can start while the PC is idle.",
       "tradeoff": "Drives are no longer optimized on schedule, so run Optimize Drives yourself now and then.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1022,6 +1101,7 @@
       "name": "No drivers from Windows Update",
       "description": "Stops Windows from replacing the GPU driver you installed.",
       "tradeoff": "You have to update all drivers yourself.",
+      "cost": "Feature",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1033,6 +1113,7 @@
       "category": "Look",
       "name": "Turn off transparency",
       "description": "Solid taskbar and menus. Saves some GPU work.",
+      "cost": "None",
       "preset": "Max",
       "needs": "Nothing",
       "changes": [
@@ -1044,6 +1125,7 @@
       "category": "Look",
       "name": "Turn off window animations",
       "description": "Windows and menus appear at once instead of sliding in.",
+      "cost": "None",
       "preset": "Max",
       "needs": "SignOut",
       "changes": [
@@ -1057,6 +1139,7 @@
       "category": "Look",
       "name": "Dark mode",
       "description": "Dark theme for Windows and apps.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1070,6 +1153,7 @@
       "name": "Classic right-click menu",
       "description": "The full Windows 10 menu, without \"Show more options\".",
       "tradeoff": "Not supported by Microsoft, so an update can break it.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Explorer",
       "minBuild": 22000,
@@ -1083,6 +1167,7 @@
       "category": "Look",
       "name": "Start button on the left",
       "description": "Aligns the taskbar to the left, like Windows 10.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "minBuild": 22000,
@@ -1095,6 +1180,7 @@
       "category": "Look",
       "name": "Hide the Task View button",
       "description": "Win+Tab still works.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1106,6 +1192,7 @@
       "category": "Look",
       "name": "Hide the taskbar search box",
       "description": "Open Start and type to search instead.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1117,6 +1204,7 @@
       "category": "Look",
       "name": "End Task in the taskbar menu",
       "description": "Right-click a frozen app on the taskbar to kill it.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "minBuild": 22631,
@@ -1129,6 +1217,7 @@
       "category": "Look",
       "name": "Show file extensions",
       "description": "See the difference between photo.jpg and photo.jpg.exe.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1140,6 +1229,7 @@
       "category": "Look",
       "name": "Show hidden files",
       "description": "Shows hidden files and folders in Explorer.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1151,6 +1241,7 @@
       "category": "Look",
       "name": "Open Explorer to This PC",
       "description": "Start at your drives instead of Home.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1163,6 +1254,7 @@
       "name": "Show seconds in the clock",
       "description": "Adds seconds to the taskbar clock.",
       "tradeoff": "Uses slightly more power.",
+      "cost": "Small",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1174,6 +1266,7 @@
       "category": "Look",
       "name": "Don't combine taskbar buttons",
       "description": "Every window gets its own labeled button.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1185,6 +1278,7 @@
       "category": "Look",
       "name": "Turn off the snap layout pop-up",
       "description": "No layout menu when you point at the maximize button. Dragging to an edge still works.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "minBuild": 22000,
@@ -1197,6 +1291,7 @@
       "category": "Look",
       "name": "No suggestions when you snap a window",
       "description": "Snapping one window no longer offers others for the free space.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1208,6 +1303,7 @@
       "category": "Look",
       "name": "Compact view in Explorer",
       "description": "Less space between files, like Windows 10.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "minBuild": 22000,
@@ -1220,6 +1316,7 @@
       "category": "Look",
       "name": "Full path in the Explorer title",
       "description": "Shows the whole folder path in the title.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1231,6 +1328,7 @@
       "category": "Look",
       "name": "Hide recent files and folders",
       "description": "Explorer stops listing what you opened lately.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1243,6 +1341,7 @@
       "category": "Look",
       "name": "Remove Gallery from Explorer",
       "description": "Takes Gallery out of the sidebar. Your photos stay where they are.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "minBuild": 22631,
@@ -1255,6 +1354,7 @@
       "category": "Look",
       "name": "No \"- Shortcut\" in new shortcut names",
       "description": "New shortcuts keep the original name.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Explorer",
       "changes": [
@@ -1266,6 +1366,7 @@
       "category": "Look",
       "name": "Full quality wallpaper",
       "description": "Windows no longer compresses JPEG wallpapers. Set your wallpaper again afterwards.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1277,6 +1378,7 @@
       "category": "Look",
       "name": "No blur on the sign-in screen",
       "description": "Keeps the background picture sharp.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1288,6 +1390,7 @@
       "category": "Look",
       "name": "No startup sound",
       "description": "Your PC starts silently.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "minBuild": 22000,
@@ -1301,6 +1404,7 @@
       "category": "Look",
       "name": "Detailed startup and shutdown messages",
       "description": "Shows what Windows is waiting for instead of only \"Please wait\".",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Nothing",
       "changes": [
@@ -1312,6 +1416,7 @@
       "category": "Look",
       "name": "Technical details on crash screens",
       "description": "Shows the error parameters, which help when you look up a crash.",
+      "cost": "None",
       "preset": "Optional",
       "needs": "Reboot",
       "changes": [

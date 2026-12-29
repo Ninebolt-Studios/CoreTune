@@ -27,8 +27,13 @@
           <StackPanel>
             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding Description}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
-            <TextBlock Text="{Binding Tradeoff}" Foreground="{StaticResource Warn}" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Visibility="{Binding HasTradeoff, Converter={StaticResource Vis}}"/>
+            <TextBlock Text="{Binding Tradeoff}" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="{Binding HasTradeoff, Converter={StaticResource Vis}}">
+              <TextBlock.Style><Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource Warn}"/>
+                <Style.Triggers><DataTrigger Binding="{Binding IsSerious}" Value="True">
+                  <Setter Property="Foreground" Value="#FF8A80"/><Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger></Style.Triggers></Style></TextBlock.Style>
+            </TextBlock>
           </StackPanel>
         </DockPanel>
       </Border>

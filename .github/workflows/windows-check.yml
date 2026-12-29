@@ -1,0 +1,46 @@
+# Applies and undoes both presets on real, throwaway Windows machines, and takes the website's pictures of the app.
+name: Windows check
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tools/**", ".github/workflows/windows-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  undo:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The server versions of Windows 10 and Windows 11
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      CORETUNE_THROWAWAY_PC: "yes"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project tools/WindowsCheck -c Release
+  pictures:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      CORETUNE_THROWAWAY_PC: "yes"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project tools/Screenshots -c Release -- site/public/app
+      - shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/app
+          git diff --cached --quiet && exit 0
+          git commit -m "Update the pictures of the app"
+          git pull --rebase origin main
+          git push origin HEAD:main
