@@ -35,20 +35,23 @@ a { color: inherit; text-underline-offset: .2em; }
 .stage { order: 2; }
 .pc { position: relative; width: 100%; aspect-ratio: 1; }
 .pc svg { display: block; width: 100%; height: 100%; }
-.lit { position: absolute; } .lit b { display: block; height: 100%; }
+.lit { position: absolute; }
 .captions { display: grid; gap: 44px; }
 .cap p { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.5; max-width: 30em; margin-top: 20px; }
-.motion .tour { height: 370vh; height: 370lvh; }
-.motion .pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 0; overflow: clip; }
-.motion .stage { position: absolute; order: 0; inset: 0 0 0 46%; }
-/* The camera is a point in the middle of the stage, and the picture hangs around it. */
-.motion .m1 { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-.motion .pc { position: absolute; width: 1500px; left: -750px; top: -750px; }
-.motion .captions { position: relative; z-index: 1; gap: 0; }
-.motion .cap { grid-area: 1 / 1; align-self: center; }
-@media (min-width: 901px) { .motion .cap:not(.c0) p { max-width: 21em; } }
-.soon { font-size: .95rem !important; }
-.motion .c1, .motion .c2, .motion .c3, .motion .c4 { opacity: 0; pointer-events: none; }
+
+/* The same condition is in main.js. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .tour { height: 370vh; height: 370lvh; overflow: clip; }
+  .pin { --stacked: 0; position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 0; }
+  .stage { position: absolute; order: 0; inset: 0; }
+  .pc { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; opacity: 0; transition: opacity .35s; }
+  .pc.ready { opacity: 1; }
+  .lit { will-change: opacity; opacity: 0; }
+  .captions { z-index: 1; gap: 0; }
+  .cap { grid-area: 1 / 1; align-self: center; will-change: transform, opacity; }
+  .cap:not(.c0) { opacity: 0; }
+  .cap:not(.c0) p { max-width: 21em; }
+}
 
 /* Packs */
 .packs { padding: clamp(56px, 6vw, 96px) var(--gutter) 0; max-width: 1500px; margin: auto; }
@@ -99,19 +102,32 @@ footer { background: var(--sun); padding: 36px var(--gutter); display: flex; fle
 footer p a { margin-right: 20px; } footer p:last-child { margin-left: auto; }
 .lost { background: var(--sun); min-height: 100vh; display: grid; place-content: center; padding: 24px; } .lost main { display: grid; gap: 28px; }
 
+.packs > .soon { margin-top: 10px; font-weight: 550; color: var(--ink); }
+
 @media (max-width: 900px) {
-  .pin, .questions { grid-template-columns: minmax(0, 1fr); }
-  .stage { order: 0; }
-  .motion .stage { inset: 46% 0 0; }
-  .motion .pc { width: 1000px; left: -500px; top: -500px; }
-  .motion .captions { align-self: start; padding-top: 96px; }
-  .motion .cap { align-self: start; }
-  .cap p { margin-top: 14px; }
+  .questions { grid-template-columns: minmax(0, 1fr); }
   footer p:last-child { margin-left: 0; }
+}
+/* Text above the picture. A phone on its side has the room for both beside each other. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .pin { grid-template-columns: minmax(0, 1fr); --stacked: 1 !important; }
+  .stage { order: 0; }
+  .cap p { margin-top: 14px; }
+}
+@media (max-width: 900px) and (orientation: portrait) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .captions { align-self: start; padding-top: clamp(76px, 12vh, 110px); }
+  .cap { align-self: start; }
+  .cap:not(.c0) p { max-width: 30em; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  h1 { font-size: 2rem; } h2 { font-size: 1.8rem; }
+  .cap p { font-size: 1rem; line-height: 1.4; margin-top: 10px; }
+  .button { min-height: 46px; }
+  .c0 { padding-top: 60px; } .c0 .actions .line { display: none; }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
-  h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); }
+  h1 { font-size: clamp(1.9rem, 9.4vw, 2.6rem); }
   .cap p { font-size: 1rem; line-height: 1.45; }
   .c0 .actions .line { display: none; }
   .top nav a:not(:last-child) { display: none; }

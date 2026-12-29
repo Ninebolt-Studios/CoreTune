@@ -36,4 +36,4 @@ const lit = {
 
 export const pc = `<svg viewBox="0 0 1000 1000" aria-hidden="true">${base}</svg>` +
   Object.entries(lit).map(([name, [x, y, w, h, art]]) =>
-    `<i class="lit ${name}" style="left:${x / 10}%;top:${y / 10}%;width:${w / 10}%;height:${h / 10}%"><b><svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true">${art}</svg></b></i>`).join("");
+    `<i class="lit ${name}" style="left:${x / 10}%;top:${y / 10}%;width:${w / 10}%;height:${h / 10}%"><svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true">${art}</svg></i>`).join("");
