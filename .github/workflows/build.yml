@@ -57,3 +57,10 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Show $GITHUB_REF_NAME on the website"
           git push origin main
+  scan:
+    needs: site
+    uses: ./.github/workflows/scan.yml
+    permissions:
+      contents: write
+    secrets:
+      VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}

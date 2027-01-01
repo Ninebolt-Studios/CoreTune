@@ -51,7 +51,7 @@ npm run publish-site
 
 After changing a tweak, run `dotnet run --project tools/ExportCatalog` in the root folder. It updates `site/catalog.json`, and a test fails if you forget.
 
-After a release, scan its `CoreTune.exe` on VirusTotal. If nothing is found, add its checksum and the date to `site/scans.json`, and the site says so for that exact file.
+After each release, GitHub scans the app on VirusTotal (`.github/workflows/scan.yml`). If nothing is found, the site says so for that exact file. If something is found, the site stays silent and the job fails, so you get an email. It needs a free VirusTotal key in the repository secret `VIRUSTOTAL_API_KEY`.
 
 ## Checks on real Windows
 
