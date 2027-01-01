@@ -17,7 +17,11 @@ const older = (a, b) => a.localeCompare(b, "en", { numeric: true }) < 0;
 const soonIn = short(nextVersion);
 const has = (version) => !older(released.version, version);
 const size = `About ${Math.round(released.size / 1e7) * 10} MB`;
-const day = new Date(`${released.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const longDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const day = longDate(released.date);
+// Files that VirusTotal found nothing in, by checksum. A new release is not in the list until somebody has scanned it.
+const scanned = JSON.parse(read("scans.json"))[released.sha256];
+const report = `https://www.virustotal.com/gui/file/${released.sha256}`;
 
 const areas = { Gaming: "Gaming", Graphics: "Graphics card", Network: "Network", Processes: "Processes", Privacy: "Privacy", Background: "Background", Look: "Look and feel" };
 const brands = { Nvidia: "NVIDIA", Amd: "AMD", Intel: "Intel" };
@@ -162,12 +166,13 @@ const home = () => page({
       <div>
         <h2>Download</h2>
         <p class="actions">${getIt()}</p>
+        ${scanned ? `<p class="scan"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-7"/></svg><span>No detections on VirusTotal on ${longDate(scanned)}. <a href="${report}">See the report</a></span></p>` : ""}
         <dl>
           <div><dt>Version</dt><dd>${released.version}, an early version</dd></div>
           <div><dt>Released</dt><dd>${day}. <a href="${notes}">What's new</a></dd></div>
           <div><dt>Size</dt><dd>${size}. One file, nothing to install</dd></div>
           <div><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-          <div><dt>SHA-256</dt><dd><code>${released.sha256}</code> <button class="plain" type="button" data-copy="${released.sha256}">Copy</button><br><a href="https://www.virustotal.com/gui/file/${released.sha256}">Look it up on VirusTotal</a></dd></div>
+          <div><dt>SHA-256</dt><dd><code>${released.sha256}</code> <button class="plain" type="button" data-copy="${released.sha256}">Copy</button>${scanned ? "" : `<br><a href="${report}">Look it up on VirusTotal</a>`}</dd></div>
         </dl>
       </div>
       <ol>

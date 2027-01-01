@@ -51,6 +51,8 @@ npm run publish-site
 
 After changing a tweak, run `dotnet run --project tools/ExportCatalog` in the root folder. It updates `site/catalog.json`, and a test fails if you forget.
 
+After a release, scan its `CoreTune.exe` on VirusTotal. If nothing is found, add its checksum and the date to `site/scans.json`, and the site says so for that exact file.
+
 ## Checks on real Windows
 
 `tools/WindowsCheck` turns every tweak on and off again and compares all settings. GitHub runs it on Windows Server 2022 and 2025, the server versions of Windows 10 and 11. Never run it on a PC you use.
